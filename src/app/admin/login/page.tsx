@@ -23,7 +23,7 @@ function LoginForm() {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
       });
 
       const data = await res.json();
@@ -32,13 +32,20 @@ function LoginForm() {
         throw new Error(data.error || 'Authentication failed');
       }
 
-      router.push(redirectUrl);
+      // Hard redirect to ensure HTTP-only session cookie is re-transmitted on full GET
+      window.location.href = redirectUrl;
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Invalid credentials';
       setErrorMsg(msg);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleFillDemo = () => {
+    setEmail('admin@bincainternational.com');
+    setPassword('BincaOman2026!Secure');
+    setErrorMsg(null);
   };
 
   return (
@@ -88,7 +95,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors shadow-md disabled:opacity-50 flex items-center justify-center space-x-2"
+          className="w-full py-3 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors shadow-md disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
         >
           {loading ? (
             <>
@@ -99,6 +106,24 @@ function LoginForm() {
             <span>Sign In to Dashboard</span>
           )}
         </button>
+      </div>
+
+      {/* Demo Credentials Quick-Fill Helper */}
+      <div className="bg-stone-50 border border-stone-200 rounded-lg p-3 text-xs text-stone-600 space-y-1.5">
+        <div className="flex justify-between items-center">
+          <span className="font-bold text-stone-800">Sample Credentials:</span>
+          <button
+            type="button"
+            onClick={handleFillDemo}
+            className="text-[11px] font-bold text-emerald-800 hover:text-emerald-950 underline cursor-pointer"
+          >
+            Auto-fill
+          </button>
+        </div>
+        <div className="font-mono text-[11px] text-stone-700 select-all">
+          <div>Email: <strong>admin@bincainternational.com</strong></div>
+          <div>Password: <strong>BincaOman2026!Secure</strong></div>
+        </div>
       </div>
 
       <div className="pt-4 text-center border-t border-stone-100 flex items-center justify-center space-x-2 text-xs text-stone-400">

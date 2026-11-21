@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/db';
 import { AdminUser } from '@/models/AdminUser';
-import { verifyPassword, signAdminToken, setAdminSessionCookie } from '@/lib/auth';
+import { verifyPassword, signAdminToken, setAdminSessionCookie, COOKIE_NAME } from '@/lib/auth';
 import { AdminLoginSchema } from '@/lib/validations';
 import { recordAuditLog } from '@/lib/audit';
 
@@ -48,6 +48,8 @@ export async function POST(request: NextRequest) {
       role: admin.role,
     });
 
+    const isHttps = process.env.NEXT_PUBLIC_SITE_URL?.startsWith('https') || false;
+
     await setAdminSessionCookie(token);
 
     await recordAuditLog({
@@ -60,7 +62,7 @@ export async function POST(request: NextRequest) {
       userAgent: request.headers.get('user-agent') || '',
     });
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       user: {
         id: admin._id,
@@ -69,6 +71,16 @@ export async function POST(request: NextRequest) {
         role: admin.role,
       },
     });
+
+    response.cookies.set(COOKIE_NAME, token, {
+      httpOnly: true,
+      secure: isHttps,
+      sameSite: 'lax',
+      maxAge: 60 * 60 * 24, // 24 hours
+      path: '/',
+    });
+
+    return response;
   } catch (error) {
     console.error('Login error:', error);
     return NextResponse.json(

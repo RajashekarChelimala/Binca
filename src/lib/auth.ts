@@ -3,7 +3,7 @@ import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 
-const COOKIE_NAME = 'binca_admin_token';
+export const COOKIE_NAME = 'binca_admin_token';
 const JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'binca-secure-default-jwt-secret-key-32chars!';
 const SECRET_KEY = new TextEncoder().encode(JWT_SECRET);
 
@@ -68,9 +68,10 @@ export async function getCurrentAdmin(): Promise<AdminSessionPayload | null> {
  */
 export async function setAdminSessionCookie(token: string) {
   const cookieStore = await cookies();
+  const isHttps = process.env.NEXT_PUBLIC_SITE_URL?.startsWith('https') || false;
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttps,
     sameSite: 'lax',
     maxAge: 60 * 60 * 24, // 24 hours
     path: '/',

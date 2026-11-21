@@ -30,7 +30,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       fetch('/api/auth/me')
         .then((res) => {
           if (!res.ok) {
-            router.push('/admin/login');
+            window.location.href = '/admin/login';
           } else {
             return res.json();
           }
@@ -41,17 +41,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           }
         })
         .catch(() => {
-          router.push('/admin/login');
+          window.location.href = '/admin/login';
         });
     }
-  }, [pathname, isLoginPage, router]);
+  }, [pathname, isLoginPage]);
 
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
-      router.push('/admin/login');
+      window.location.href = '/admin/login';
     } catch {
-      router.push('/admin/login');
+      window.location.href = '/admin/login';
     }
   };
 
