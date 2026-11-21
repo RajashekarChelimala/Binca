@@ -1,0 +1,79 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { connectToDatabase } from '@/lib/db';
+import { AdminUser } from '@/models/AdminUser';
+import { verifyPassword, signAdminToken, setAdminSessionCookie } from '@/lib/auth';
+import { AdminLoginSchema } from '@/lib/validations';
+import { recordAuditLog } from '@/lib/audit';
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const result = AdminLoginSchema.safeParse(body);
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: 'Invalid login details', details: result.error.format() },
+        { status: 400 }
+      );
+    }
+
+    const { email, password } = result.data;
+    await connectToDatabase();
+
+    const admin = await AdminUser.findOne({ email: email.toLowerCase() });
+
+    if (!admin || !admin.isActive) {
+      return NextResponse.json(
+        { error: 'Invalid email or password' },
+        { status: 401 }
+      );
+    }
+
+    const isMatch = await verifyPassword(password, admin.passwordHash);
+    if (!isMatch) {
+      return NextResponse.json(
+        { error: 'Invalid email or password' },
+        { status: 401 }
+      );
+    }
+
+    // Update last login
+    admin.lastLoginAt = new Date();
+    await admin.save();
+
+    const token = await signAdminToken({
+      userId: admin._id.toString(),
+      email: admin.email,
+      name: admin.name,
+      role: admin.role,
+    });
+
+    await setAdminSessionCookie(token);
+
+    await recordAuditLog({
+      action: 'ADMIN_LOGIN',
+      adminId: admin._id.toString(),
+      adminEmail: admin.email,
+      entityType: 'AdminUser',
+      entityId: admin._id.toString(),
+      ipAddress: request.headers.get('x-forwarded-for') || 'local',
+      userAgent: request.headers.get('user-agent') || '',
+    });
+
+    return NextResponse.json({
+      success: true,
+      user: {
+        id: admin._id,
+        email: admin.email,
+        name: admin.name,
+        role: admin.role,
+      },
+    });
+  } catch (error) {
+    console.error('Login error:', error);
+    return NextResponse.json(
+      { error: 'Authentication service temporarily unavailable' },
+      { status: 500 }
+    );
+  }
+}
