@@ -143,14 +143,15 @@ export async function getProductBySlug(slug: string): Promise<IProduct | null> {
 /**
  * Fetch related products from the same category
  */
-export async function getRelatedProducts(categoryId: string, excludeProductId: string): Promise<IProduct[]> {
+export async function getRelatedProducts(categoryId: string | any, excludeProductId: string): Promise<IProduct[]> {
   try {
     const isConnected = await isDatabaseConnected();
     if (!isConnected) return [];
     await connectToDatabase();
+    const catId = typeof categoryId === 'object' && categoryId?._id ? categoryId._id : categoryId;
     const products = await Product.find({
       isPublished: true,
-      categoryId,
+      categoryId: catId,
       _id: { $ne: excludeProductId },
     })
       .limit(3)
