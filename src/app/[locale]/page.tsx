@@ -245,7 +245,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="space-y-6">
               <div className="inline-flex items-center space-x-2 rtl:space-x-reverse bg-emerald-900 px-3 py-1 rounded-full text-xs text-amber-400 font-semibold">
                 <Thermometer className="w-4 h-4 text-amber-400" />
-                <span>{isArabic ? 'سلسلة التبريد المتطورة' : 'Cold Storage Infrastructure'}</span>
+                <span>{isArabic ? 'سلسلة تبريد معتمدة ومراقبة' : 'Certified Cold Chain Integrity'}</span>
               </div>
 
               <h2 className="font-serif font-black text-3xl sm:text-4xl text-stone-50 leading-tight">
@@ -273,8 +273,8 @@ export default async function HomePage({ params }: HomePageProps) {
                   <CheckCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                   <span>
                     {isArabic
-                      ? 'غرف تبريد وتجميد منفصلة للأنواع المختلفة لضمان المعايير الصحية'
-                      : 'Segregated cold rooms for chilled meats and flash-frozen goods'}
+                      ? 'حجرات تجميد وتبريد مخصصة ومستأجرة لضمان المعايير الصحية'
+                      : 'Dedicated leased freezer compartments adhering to strict sanitary codes'}
                   </span>
                 </div>
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
@@ -292,7 +292,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   href={`/${locale}/cold-storage`}
                   className="inline-flex items-center space-x-2 rtl:space-x-reverse px-6 py-3 rounded-lg text-sm font-bold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors shadow"
                 >
-                  <span>{isArabic ? 'تفاصيل التخزين المبرد' : 'View Cold Chain Capabilities'}</span>
+                  <span>{isArabic ? 'معايير سلسلة التبريد' : 'View Cold Chain Standards'}</span>
                   <ArrowIcon className="w-4 h-4" />
                 </Link>
               </div>

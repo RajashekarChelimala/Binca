@@ -26,8 +26,8 @@ export async function generateMetadata({
     : settings.seoDefaults?.metaTitle?.en || 'Binca International | Raw Meat & Food Import Supply in Oman';
 
   const description = isArabic
-    ? settings.seoDefaults?.metaDescription?.ar || 'تستورد بينكا إنترناشيونال اللحوم النيئة والأغذية الفاخرة مع مرافق تخزين مبردة متطورة لتوريد المطاعم والشركات في سلطنة عمان.'
-    : settings.seoDefaults?.metaDescription?.en || 'Binca International imports premium raw meat and food products, operating modern cold storage facilities to supply restaurants and commercial buyers across Oman.';
+    ? settings.seoDefaults?.metaDescription?.ar || 'تستورد بينكا إنترناشيونال اللحوم النيئة والأغذية الفاخرة مع توفير حجرات تجميد مبردة معتمدة ومخصصة لتوريد المطاعم والشركات في سلطنة عمان.'
+    : settings.seoDefaults?.metaDescription?.en || 'Binca International imports premium raw meat and food products, utilizing certified leased commercial cold storage to supply restaurants and commercial buyers across Oman.';
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bincainternational.com';
 

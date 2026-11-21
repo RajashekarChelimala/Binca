@@ -69,8 +69,8 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
       ar: { type: String, default: 'بينكا إنترناشيونال' },
     },
     tagline: {
-      en: { type: String, default: 'Premium International Food Import & Cold Storage Supply in Oman' },
-      ar: { type: String, default: 'استيراد الأغذية الدولية الفاخرة وتوريد التخزين المبرد في سلطنة عمان' },
+      en: { type: String, default: 'Premium International Food Import & Cold Chain Supply in Oman' },
+      ar: { type: String, default: 'استيراد الأغذية الدولية الفاخرة وسلسلة التبريد المعتمدة في سلطنة عمان' },
     },
     contact: {
       email: { type: String, default: 'info@bincainternational.com' },
@@ -120,12 +120,12 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
         en: {
           type: String,
           default:
-            'Binca International imports premium raw meat and food products, operating modern cold storage facilities to supply restaurants and commercial buyers across Oman.',
+            'Binca International imports premium raw meat and food products, utilizing certified leased commercial cold storage to supply restaurants and commercial buyers across Oman.',
         },
         ar: {
           type: String,
           default:
-            'تستورد بينكا إنترناشيونال أجود أنواع اللحوم النيئة والمنتجات الغذائية مع توفير مرافق تخزين مبردة متطورة لتوريد المطاعم والشركات في سلطنة عمان.',
+            'تستورد بينكا إنترناشيونال أجود أنواع اللحوم النيئة والمنتجات الغذائية مع توفير حجرات تجميد مبردة معتمدة ومخصصة لتوريد المطاعم والشركات في سلطنة عمان.',
         },
       },
       ogImageUrl: { type: String, default: '' },

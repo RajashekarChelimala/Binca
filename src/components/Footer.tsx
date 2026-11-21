@@ -42,7 +42,7 @@ export function Footer({ locale, settings }: FooterProps) {
             </p>
             <div className="pt-2 flex items-center space-x-2 rtl:space-x-reverse text-xs text-emerald-400">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>{locale === 'ar' ? 'سلسلة تبريد مجهزة للمطاعم' : 'Continuous Cold-Chain Integrity'}</span>
+              <span>{locale === 'ar' ? 'سلسلة تبريد معتمدة ومراقبة' : 'Certified Cold-Chain Integrity'}</span>
             </div>
           </div>
 

@@ -14,11 +14,11 @@ export async function generateMetadata({ params }: ColdStoragePageProps): Promis
   const isArabic = locale === 'ar';
   return {
     title: isArabic
-      ? 'التخزين المبرد وسلسلة الإمداد في سلطنة عمان | بينكا إنترناشيونال'
-      : 'Cold Storage & Supply Chain Logistics in Oman | Binca International',
+      ? 'سلسلة التبريد والتخزين المبرد في سلطنة عمان | بينكا إنترناشيونال'
+      : 'Cold Chain & Leased Cold Storage in Oman | Binca International',
     description: isArabic
-      ? 'تعرف على مستودعات التبريد والتجميد وخدمات النقل المبرد المجهزة في مسقط لتوريد المطاعم والمؤسسات الغذائية في عمان.'
-      : 'Explore temperature-controlled warehousing, refrigerated logistics, and supply infrastructure in Muscat, Oman.',
+      ? 'تعرف على معايير بينكا إنترناشيونال في التخزين المبرد عبر حجرات تجارية مخصصة في مسقط ومركبات مجهزة لضمان جودة التوريد للمطاعم.'
+      : 'Learn how Binca International utilizes dedicated commercial freezer space in Muscat and refrigerated transit to supply restaurants across Oman.',
     alternates: {
       canonical: `/${locale}/cold-storage`,
       languages: { en: '/en/cold-storage', ar: '/ar/cold-storage' },
@@ -36,12 +36,12 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
   const mainSection = pageContent?.sections?.find((s) => s.sectionKey === 'cold_storage_main');
 
   const title = isArabic
-    ? mainSection?.title?.ar || 'بنية تحتية متطورة للتخزين المبرد وسلسلة الإمداد'
-    : mainSection?.title?.en || 'Advanced Cold Storage & Cold Chain Logistics';
+    ? mainSection?.title?.ar || 'سلسلة تبريد معتمدة وتحكم حراري دقيق'
+    : mainSection?.title?.en || 'Certified Cold Chain & Temperature Control';
 
   const body = isArabic
-    ? mainSection?.body?.ar || 'صُممت بنيتنا التحتية للتخزين المبرد في مسقط خصيصاً لاستيعاب اللحوم والدواجن والأغذية المجمدة وفق رقابة رقمية دقيقة لدرجات الحرارة، مع نظام تخزين صحي وسرعة في تجهيز الطلبات.'
-    : mainSection?.body?.en || 'Our cold-storage infrastructure in Muscat is designed specifically for raw meats, poultry, and frozen food products. We implement continuous digital temperature logging, hygienic palletizing, and rapid order dispatch.';
+    ? mainSection?.body?.ar || 'تركز بينكا إنترناشيونال على أعلى معايير الجودة والسلامة الغذائية من خلال استئجار حجرات تجميد وتخزين مبرد مخصصة لدى مشغلي التخزين المبرد المعتمدين في الوادي الكبير بمسقط، مع رقابة إلكترونية مستمرة لدرجات الحرارة.'
+    : mainSection?.body?.en || 'Rather than claiming sprawling proprietary facilities, Binca International maintains dedicated leased commercial cold storage compartments within a certified, temperature-monitored facility in Al Wadi Al Kabir, Muscat, ensuring uncompromising freshness and municipal compliance.';
 
   return (
     <div className="bg-stone-50 min-h-screen py-16">
@@ -104,8 +104,8 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
               {isArabic
-                ? 'مستودعات تجميد عميق مجهزة بأحدث وحدات التبريد العازلة لتخزين الدواجن والمأكولات البحرية والقطع المجمدة لفترات طويلة مع الحفاظ على القيمة الغذائية.'
-                : 'Commercial heavy-duty sub-zero storage preserving bulk poultry, seafood blocks, and frozen primals with zero crystallization breakdown.'}
+                ? 'حجرات تجميد عميق مخصصة ومستأجرة لحفظ الدواجن والمأكولات البحرية والقطع المجمدة لفترات التخزين مع الحفاظ التام على القيمة الغذائية والجودة.'
+                : 'Dedicated leased sub-zero commercial freezer space preserving bulk poultry, seafood, and frozen primals with zero crystallization breakdown.'}
             </p>
             <ul className="text-xs text-stone-600 space-y-2 pt-2 border-t border-stone-100">
               <li className="flex items-center space-x-2 rtl:space-x-reverse">

@@ -20,8 +20,8 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
           ar: 'بينكا إنترناشيونال',
         },
         tagline: {
-          en: 'Premium International Food Import & Cold Storage Supply in Oman',
-          ar: 'استيراد الأغذية الدولية الفاخرة وتوريد التخزين المبرد في سلطنة عمان',
+          en: 'Premium International Food Import & Cold Chain Supply in Oman',
+          ar: 'استيراد الأغذية الدولية الفاخرة وسلسلة التبريد المعتمدة في سلطنة عمان',
         },
         contact: {
           email: 'info@bincainternational.com',
@@ -58,12 +58,12 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
             ar: 'بينكا إنترناشيونال | توريد واستيراد اللحوم والأغذية في عمان',
           },
           metaDescription: {
-            en: 'Binca International imports premium raw meat and food products, operating modern cold storage facilities to supply restaurants and commercial buyers across Oman.',
-            ar: 'تستورد بينكا إنترناشيونال أجود أنواع اللحوم النيئة والمنتجات الغذائية مع توفير مرافق تخزين مبردة متطورة لتوريد المطاعم والشركات في سلطنة عمان.',
+            en: 'Binca International imports premium raw meat and food products, utilizing certified leased commercial cold storage to supply restaurants and commercial buyers across Oman.',
+            ar: 'تستورد بينكا إنترناشيونال أجود أنواع اللحوم النيئة والمنتجات الغذائية مع توفير حجرات تجميد مبردة معتمدة ومخصصة لتوريد المطاعم والشركات في سلطنة عمان.',
           },
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
   }
 
@@ -104,7 +104,7 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         sortOrder: 1,
         isPublished: true,
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     lambCat = await ProductCategory.findOneAndUpdate(
@@ -120,7 +120,7 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         sortOrder: 2,
         isPublished: true,
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     poultryCat = await ProductCategory.findOneAndUpdate(
@@ -136,7 +136,7 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         sortOrder: 3,
         isPublished: true,
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     seafoodCat = await ProductCategory.findOneAndUpdate(
@@ -152,7 +152,7 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         sortOrder: 4,
         isPublished: true,
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
   }
 
@@ -278,8 +278,8 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         ar: 'بينكا إنترناشيونال | توريد واستيراد اللحوم النيئة والأغذية في عمان',
       },
       seoDescription: {
-        en: 'Binca International imports raw meat and food products, with cold storage facilities in Muscat supplying restaurants and commercial food businesses across Oman.',
-        ar: 'تستورد بينكا إنترناشيونال اللحوم النيئة والمنتجات الغذائية مع توفير مرافق تخزين مبردة متطورة في مسقط لتوريد المطاعم والشركات في سلطنة عمان.',
+        en: 'Binca International imports raw meat and food products, utilizing certified leased cold storage in Muscat to supply restaurants and commercial food businesses across Oman.',
+        ar: 'تستورد بينكا إنترناشيونال اللحوم النيئة والمنتجات الغذائية مع توفير حجرات تجميد مبردة معتمدة ومخصصة في مسقط لتوريد المطاعم والشركات في سلطنة عمان.',
       },
       sections: [
         {
@@ -304,18 +304,18 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         {
           sectionKey: 'cold_chain',
           title: {
-            en: 'Dedicated Cold Storage & Logistics in Muscat',
-            ar: 'تخزين مبرد وخدمات لوجستية متخصصة في مسقط',
+            en: 'Certified Cold Chain & Temperature Control in Muscat',
+            ar: 'سلسلة تبريد معتمدة وتحكم حراري دقيق في مسقط',
           },
           subtitle: {
-            en: 'Uncompromised temperature control from port arrival to restaurant delivery.',
-            ar: 'ضبط حراري مستمر لا ينقطع من وصول الشحنة بالميناء حتى تسليمها لمطبخك.',
+            en: 'Dedicated commercial freezer space ensuring food safety from port arrival to restaurant delivery.',
+            ar: 'حجرات تجميد مخصصة تضمن سلامة الغذاء من منافذ الدخول الدولية حتى مطبخ العميل.',
           },
           body: {
-            en: 'Located in the industrial zone of Al Wadi Al Kabir, Muscat, Binca International maintains modern temperature-monitored refrigerated storage ensuring every cut retains maximum freshness, texture, and sanitary compliance.',
-            ar: 'من موقعنا في منطقة الوادي الكبير بمسقط، تدير بينكا إنترناشيونال مستودعات مبردة ومجمدة متطورة تخضع لمراقبة إلكترونية دائمة تضمن الحفاظ التام على نضارة اللحوم وسلامتها الغذائية.',
+            en: 'To guarantee maximum product integrity without compromise, Binca International maintains dedicated leased commercial cold storage compartments within a certified, temperature-monitored facility in Al Wadi Al Kabir, Muscat. Our imported goods are held under strict temperature regimes ensuring complete food safety, texture, and sanitary compliance.',
+            ar: 'لضمان أعلى معايير الجودة وسلامة الغذاء، تعتمد شركة بينكا إنترناشيونال على حجرات تجميد مبردة مستأجرة ومخصصة داخل منشأة تخزين تجارية معتمدة ومراقبة إلكترونياً في منطقة الوادي الكبير بمسقط. تخضع كافة منتجاتنا لضبط حراري صارم يضمن بقاء اللحوم طازجة ومطابقة لاشتراطات السلامة البلدية.',
           },
-          primaryCtaLabel: { en: 'Our Cold Storage Capabilities', ar: 'قدرات التخزين المبرد' },
+          primaryCtaLabel: { en: 'Cold Chain Standards', ar: 'معايير سلسلة التبريد' },
           primaryCtaUrl: '/cold-storage',
           imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
           isVisible: true,
@@ -330,8 +330,8 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         ar: 'من نحن | بينكا إنترناشيونال لاستيراد وتوزيع الأغذية في مسقط',
       },
       seoDescription: {
-        en: 'Learn about Binca International, our international sourcing channels, cold storage facilities in Muscat, and commitment to commercial buyers across Oman.',
-        ar: 'تعرف على بينكا إنترناشيونال، قنوات الاستيراد العالمية، مرافق التخزين المبرد في مسقط، والتزامنا تجاه عملائنا من المطاعم والشركات.',
+        en: 'Learn about Binca International, our international sourcing channels, certified cold storage in Muscat, and commitment to commercial buyers across Oman.',
+        ar: 'تعرف على بينكا إنترناشيونال، قنوات الاستيراد العالمية، حلول التخزين المبرد المعتمدة في مسقط، والتزامنا تجاه عملائنا من المطاعم والشركات.',
       },
       sections: [
         {
@@ -345,8 +345,8 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
             ar: 'خدمة قطاع الضيافة والمطاعم في عمان بأجود اللحوم والمنتجات الغذائية المستوردة.',
           },
           body: {
-            en: 'Binca International operates from Al Wadi Al Kabir in Muscat, specializing in importing high-quality raw meats and perishable food products directly from vetted international producers. We provide restaurants, catering companies, and food businesses with dependable supply agreements and rigorous cold storage handling.',
-            ar: 'تعمل شركة بينكا إنترناشيونال انطلاقاً من منطقة الوادي الكبير في مسقط، وتختص باستيراد اللحوم النيئة والأغذية الفاخرة مباشرة من كبار المنتجين العالميين المعتمدين، موفرة للمطاعم وشركات التموين توريداً منتظماً وتخزيناً مبرداً فائق الكفاءة.',
+            en: 'Binca International operates from Al Wadi Al Kabir in Muscat, specializing in importing high-quality raw meats and perishable food products directly from vetted international producers. We provide restaurants, catering companies, and food businesses with dependable supply agreements, securing certified commercial freezer storage to preserve uncompromising freshness.',
+            ar: 'تعمل شركة بينكا إنترناشيونال انطلاقاً من منطقة الوادي الكبير في مسقط، وتختص باستيراد اللحوم النيئة والأغذية الفاخرة مباشرة من كبار المنتجين العالميين المعتمدين، موفرة للمطاعم وشركات التموين توريداً منتظماً وتخزيناً مبرداً فائق الكفاءة في حجرات تجارية معتمدة ومخصصة.',
           },
           isVisible: true,
           sortOrder: 1,
@@ -356,27 +356,27 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
     {
       pageKey: 'cold-storage',
       seoTitle: {
-        en: 'Cold Storage & Supply Chain Logistics in Oman | Binca International',
-        ar: 'التخزين المبرد وسلسلة الإمداد في سلطنة عمان | بينكا إنترناشيونال',
+        en: 'Cold Chain & Leased Cold Storage in Oman | Binca International',
+        ar: 'سلسلة التبريد والتخزين المبرد في سلطنة عمان | بينكا إنترناشيونال',
       },
       seoDescription: {
-        en: 'Explore Binca International’s temperature-controlled warehousing, refrigerated logistics, and scheduled commercial delivery coverage across Oman.',
-        ar: 'استكشف مرافق التخزين المبرد ومركبات النقل المجهزة وجداول التوريد الدورية للمطاعم والشركات في سلطنة عمان.',
+        en: 'Learn how Binca International utilizes dedicated commercial freezer space in Muscat, refrigerated transport, and strict cold-chain protocols to supply restaurants in Oman.',
+        ar: 'تعرف على معايير بينكا إنترناشيونال في التخزين المبرد عبر حجرات تجارية مخصصة في مسقط ومركبات مجهزة لضمان جودة التوريد للمطاعم.',
       },
       sections: [
         {
           sectionKey: 'cold_storage_main',
           title: {
-            en: 'Advanced Temperature-Controlled Cold Storage',
-            ar: 'مستودعات تبريد وتجميد متطورة ومضبوطة الحرارة',
+            en: 'Certified Cold Chain & Temperature Control',
+            ar: 'سلسلة تبريد معتمدة وتحكم حراري دقيق',
           },
           subtitle: {
-            en: 'Preserving freshness and safety at every touchpoint.',
-            ar: 'الحفاظ على الطراوة والجودة وأعلى درجات السلامة في كل مرحلة.',
+            en: 'Dedicated commercial freezer space ensuring food safety from port to pantry.',
+            ar: 'حجرات تجميد تجارية مخصصة تضمن سلامة الغذاء من الميناء حتى مطبخ العميل.',
           },
           body: {
-            en: 'Our Muscat cold-storage infrastructure is designed specifically for raw meats, poultry, and frozen food products. We implement continuous digital temperature logging, hygienic palletizing, and rapid order dispatch.',
-            ar: 'صُممت بنيتنا التحتية للتخزين المبرد في مسقط خصيصاً لاستيعاب اللحوم والدواجن والأغذية المجمدة وفق رقابة رقمية دقيقة لدرجات الحرارة، مع نظام تخزين صحي وسرعة في تجهيز الطلبات.',
+            en: 'Rather than claiming large proprietary real estate, Binca International focuses on lean, uncompromising quality by contracting dedicated freezer and cold storage compartments with licensed commercial cold-storage providers in Al Wadi Al Kabir, Muscat. Our imported raw meats and perishables are preserved in strictly calibrated sub-zero environments under continuous digital monitoring, meeting every municipal food-safety and cold-chain standard.',
+            ar: 'تركز بينكا إنترناشيونال على أعلى معايير الجودة والسلامة الغذائية من خلال استئجار حجرات تجميد وتخزين مبرد مخصصة لدى مشغلي التخزين المبرد المعتمدين والمرخصين في منطقة الوادي الكبير بمسقط. تحفظ كافة اللحوم المستوردة والمواد الغذائية في بيئات تبريد وتجميد مضبوطة بدقة ومراقبة إلكترونياً على مدار الساعة لضمان الامتثال التام للاشتراطات الصحية وسلسلة التبريد.',
           },
           isVisible: true,
           sortOrder: 1,
@@ -506,14 +506,11 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
   ];
 
   for (const page of pages) {
-    const existing = await PageContent.findOne({ pageKey: page.pageKey });
-    if (!existing || force) {
-      await PageContent.findOneAndUpdate(
-        { pageKey: page.pageKey },
-        { ...page, isPublished: true },
-        { upsert: true, new: true }
-      );
-    }
+    await PageContent.findOneAndUpdate(
+      { pageKey: page.pageKey },
+      { ...page, isPublished: true },
+      { upsert: true, returnDocument: 'after' }
+    );
   }
 
   return { message: 'Database initialized successfully with authentic Binca International structure' };

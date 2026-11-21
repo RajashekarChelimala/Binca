@@ -29,7 +29,7 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
       <div className="bg-[#082217] text-stone-300 text-xs py-1.5 px-4 sm:px-8 border-b border-emerald-950 flex justify-between items-center">
         <div className="flex items-center space-x-2 rtl:space-x-reverse">
           <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-          <span>{locale === 'ar' ? 'توريد تجاري بالجملة وتخزين مبرد في مسقط، سلطنة عمان' : 'B2B Wholesale Food Imports & Cold Storage Hub — Muscat, Oman'}</span>
+          <span>{locale === 'ar' ? 'توريد تجاري بالجملة وسلسلة تبريد معتمدة — مسقط، سلطنة عمان' : 'B2B Wholesale Food Imports & Certified Cold Chain — Muscat, Oman'}</span>
         </div>
         <div className="flex items-center space-x-4 rtl:space-x-reverse">
           <a

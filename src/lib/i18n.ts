@@ -206,18 +206,18 @@ export const dictionaries: Record<Locale, Translations> = {
         'Connecting top global producers with Oman’s leading restaurants, hotels, and commercial food businesses through specialized temperature-controlled logistics.',
       ctaPrimary: 'Request Commercial Quote',
       ctaSecondary: 'Browse Product Catalog',
-      statsYears: 'Muscat Logistics Hub',
+      statsYears: 'Muscat Cold Chain Hub',
       statsColdChain: 'Continuous Cold Chain',
       statsSourcing: 'Verified Global Imports',
       statsDeliveries: 'Scheduled Commercial Supply',
       categoriesTitle: 'Wholesale Product Range',
       categoriesSubtitle:
         'Internationally sourced raw meat cuts and specialized food products handled under strict food safety and cold storage standards.',
-      coldChainTitle: 'Dedicated Cold Storage & Supply Chain',
+      coldChainTitle: 'Certified Cold Chain & Temperature Control',
       coldChainSubtitle:
-        'Preserving product integrity from international ports of entry directly to your restaurant kitchen.',
+        'Dedicated commercial freezer space ensuring food safety from port arrival to restaurant delivery.',
       coldChainDesc:
-        'Operating in Muscat, Oman, our warehousing and logistics guarantee strict temperature preservation at every stage of the cold chain.',
+        'Utilizing dedicated commercial freezer compartments in a certified cold storage facility in Muscat, Binca guarantees strict temperature preservation and food safety at every step.',
       whyChooseTitle: 'Why Commercial Buyers Choose Binca',
       whyChooseSubtitle:
         'Built for the demands of high-volume restaurants, catering operations, and institutional food service.',
@@ -231,7 +231,7 @@ export const dictionaries: Record<Locale, Translations> = {
     },
     footer: {
       aboutText:
-        'Binca International is a registered foodstuff import and cold-storage distribution company based in Al Wadi Al Kabir, Muscat, supplying premium meat and food products to restaurants and businesses across the Sultanate of Oman.',
+        'Binca International is a registered foodstuff import company based in Al Wadi Al Kabir, Muscat, utilizing certified leased cold-storage facilities to supply premium meat and food products to restaurants and commercial kitchens across Oman.',
       contactInfo: 'Contact & Location',
       quickLinks: 'Navigation',
       categories: 'Products',
@@ -332,11 +332,11 @@ export const dictionaries: Record<Locale, Translations> = {
       categoriesTitle: 'مجموعة المنتجات بالجملة',
       categoriesSubtitle:
         'تشكيلة مختارة من اللحوم النيئة والأغذية المستوردة بعناية، مخزنة وموزعة بأعلى معايير السلامة والتبريد.',
-      coldChainTitle: 'مرافق تخزين مبردة وسلسلة إمداد مخصصة',
+      coldChainTitle: 'تخزين مبرد معتمد وتحكم حراري دقيق',
       coldChainSubtitle:
-        'الحفاظ على جودة المنتجات وسلامتها من منافذ الدخول الدولية مباشرة إلى مطبخ مطعمك.',
+        'حجرات تجميد مخصصة تضمن سلامة الغذاء من منافذ الدخول الدولية حتى مطبخ العميل.',
       coldChainDesc:
-        'انطلاقاً من مسقط، تضمن مستودعاتنا ومركباتنا التوزيعية ضبط درجات الحرارة بدقة تامة في كل مرحلة من مراحل سلسلة التبريد.',
+        'من خلال حجرات تجميد مخصصة ومستأجرة داخل منشأة تخزين مبرد معتمدة في مسقط، تضمن بينكا الحفاظ التام على درجات الحرارة واشتراطات سلامة الأغذية في كل مرحلة.',
       whyChooseTitle: 'لماذا يختارنا مشترو الأغذية والمطاعم؟',
       whyChooseSubtitle:
         'مصممون لتلبية متطلبات المطاعم الكبرى، وشركات التموين، وخدمات الإعاشة المؤسسية بأعلى درجات الالتزام.',
@@ -350,7 +350,7 @@ export const dictionaries: Record<Locale, Translations> = {
     },
     footer: {
       aboutText:
-        'بينكا إنترناشيونال شركة مسجلة لاستيراد المواد الغذائية والتوزيع المبرد مقرها في الوادي الكبير، مسقط، وتختص بتوريد اللحوم الفاخرة والمنتجات الغذائية للمطاعم والشركات في كافة أنحاء سلطنة عمان.',
+        'بينكا إنترناشيونال شركة مسجلة لاستيراد المواد الغذائية مقرها في الوادي الكبير، مسقط، تعتمد على حجرات تجميد مبردة معتمدة ومخصصة لتوريد اللحوم الفاخرة والمنتجات الغذائية للمطاعم والشركات في سلطنة عمان.',
       contactInfo: 'التواصل والموقع',
       quickLinks: 'روابط الموقع',
       categories: 'المنتجات',

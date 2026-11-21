@@ -30,7 +30,7 @@ interface PageData {
 const PAGE_KEYS = [
   { key: 'home', label: 'Homepage' },
   { key: 'about', label: 'About Us' },
-  { key: 'cold-storage', label: 'Cold Storage & Logistics' },
+  { key: 'cold-storage', label: 'Cold Chain & Storage' },
   { key: 'industries', label: 'Industries We Serve' },
   { key: 'contact', label: 'Contact Us' },
   { key: 'quote', label: 'Quotation Request' },

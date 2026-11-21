@@ -85,12 +85,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
               <Warehouse className="w-6 h-6" />
             </div>
             <h3 className="font-serif font-bold text-xl text-stone-900">
-              {isArabic ? 'مقر لوجستي في مسقط' : 'Muscat Cold Storage Hub'}
+              {isArabic ? 'حجرات تجميد مخصصة في مسقط' : 'Dedicated Leased Cold Storage'}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
               {isArabic
-                ? 'مركز تخزين مجهز في منطقة الوادي الكبير بمسقط يضمن الحفظ السليم وسرعة الوصول لكافة مناطق العاصمة وسلطنة عمان.'
-                : 'Our dedicated cold-storage infrastructure in Al Wadi Al Kabir, Muscat, provides immediate access and rapid order fulfillment.'}
+                ? 'نستأجر حجرات تجميد وتبريد مخصصة لدى منشأة تخزين تجارية مرخصة في الوادي الكبير بمسقط لضمان الحفظ السليم وسرعة تلبية طلبات المطاعم.'
+                : 'We maintain dedicated leased cold storage space within a licensed commercial facility in Al Wadi Al Kabir, Muscat, ensuring rapid fulfillment and certified food safety.'}
             </p>
           </div>
 
