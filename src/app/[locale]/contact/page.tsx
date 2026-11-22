@@ -48,12 +48,12 @@ export default async function ContactPage({ params }: ContactPageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
             <span>{dict.nav.contact}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {isArabic ? 'تواصل مع مكتب التوريد التجاري في مسقط' : 'Connect With Our Muscat Supply Desk'}
           </h1>
           <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
@@ -67,13 +67,13 @@ export default async function ContactPage({ params }: ContactPageProps) {
           {/* Direct Details & Contact Cards */}
           <div className="space-y-6 lg:col-span-1">
             <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
-              <h2 className="font-serif font-bold text-xl text-stone-900 border-b border-stone-100 pb-3">
+              <h2 className="font-serif font-bold text-xl text-[#0a1c3d] border-b border-stone-100 pb-3">
                 {dict.footer.contactInfo}
               </h2>
 
               <div className="space-y-5 text-xs sm:text-sm">
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <MapPin className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#c84824] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-stone-900 block">{dict.common.address}</span>
                     <span className="text-stone-600 mt-1 block leading-relaxed">{address}</span>
@@ -82,12 +82,12 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <Phone className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-[#c84824] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-stone-900 block">{dict.common.phone}</span>
                     <a
                       href={`tel:${phone.replace(/\s+/g, '')}`}
-                      className="text-emerald-800 font-semibold hover:underline mt-1 block"
+                      className="text-[#0a1c3d] font-semibold hover:text-[#c84824] hover:underline mt-1 block"
                       dir="ltr"
                     >
                       {phone}
@@ -96,14 +96,14 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <MessageSquare className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <MessageSquare className="w-5 h-5 text-[#0e683d] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-stone-900 block">WhatsApp Commercial Hotline</span>
                     <a
                       href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-emerald-800 font-semibold hover:underline mt-1 block"
+                      className="text-[#0e683d] font-semibold hover:underline mt-1 block"
                       dir="ltr"
                     >
                       {whatsapp}
@@ -112,17 +112,17 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <Mail className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#c84824] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-stone-900 block">{dict.common.email}</span>
-                    <a href={`mailto:${email}`} className="text-stone-600 hover:text-emerald-800 mt-1 block">
+                    <a href={`mailto:${email}`} className="text-stone-600 hover:text-[#c84824] mt-1 block">
                       {email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <Clock className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-[#c84824] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-stone-900 block">{dict.common.workingHours}</span>
                     <span className="text-stone-600 mt-1 block leading-relaxed">{hours}</span>
@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
               </div>
 
               <div className="pt-4 border-t border-stone-100 flex items-center space-x-2 rtl:space-x-reverse text-xs text-stone-500">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#0e683d] shrink-0" />
                 <span>{isArabic ? 'شركة مسجلة في سلطنة عمان' : 'Registered Business in Muscat, Oman'}</span>
               </div>
             </div>

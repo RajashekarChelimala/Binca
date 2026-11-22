@@ -48,12 +48,12 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
             <span>{dict.nav.coldStorage}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {title}
           </h1>
           <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
@@ -64,14 +64,14 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
         {/* Temperature Zones Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {/* Chilled Zone */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0e683d] bg-[#eaf5ef] px-3 py-1 rounded-full border border-[#0e683d]/20">
                 {isArabic ? 'منطقة التبريد' : 'Chilled Cold Room'}
               </span>
-              <span className="font-serif font-black text-2xl text-emerald-800">0°C to +2°C</span>
+              <span className="font-serif font-black text-2xl text-[#0e683d]">0°C to +2°C</span>
             </div>
-            <h3 className="font-serif font-bold text-xl text-stone-900">
+            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
               {isArabic ? 'اللحوم النيئة المبردة والذبائح' : 'Chilled Raw Meat & Fresh Carcasses'}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -81,25 +81,25 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
             </p>
             <ul className="text-xs text-stone-600 space-y-2 pt-2 border-t border-stone-100">
               <li className="flex items-center space-x-2 rtl:space-x-reverse">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 text-[#0e683d]" />
                 <span>{isArabic ? 'مراقبة الرطوبة والتهوية المعقمة' : 'Controlled relative humidity & positive air filtration'}</span>
               </li>
               <li className="flex items-center space-x-2 rtl:space-x-reverse">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 text-[#0e683d]" />
                 <span>{isArabic ? 'تجهيز سريع للطلبات اليومية' : 'Direct daily dispatch for kitchen prep shifts'}</span>
               </li>
             </ul>
           </div>
 
           {/* Deep Freeze Zone */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0a1c3d]/40 transition-colors">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0a1c3d] bg-[#e8edf7] px-3 py-1 rounded-full border border-[#0a1c3d]/20">
                 {isArabic ? 'منطقة التجميد العميق' : 'Deep Freeze Storage'}
               </span>
-              <span className="font-serif font-black text-2xl text-blue-800">-18°C to -22°C</span>
+              <span className="font-serif font-black text-2xl text-[#0a1c3d]">-18°C to -22°C</span>
             </div>
-            <h3 className="font-serif font-bold text-xl text-stone-900">
+            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
               {isArabic ? 'المنتجات المجمدة والأسماك والدواجن' : 'Frozen Primals, Poultry & Seafood'}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -109,11 +109,11 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
             </p>
             <ul className="text-xs text-stone-600 space-y-2 pt-2 border-t border-stone-100">
               <li className="flex items-center space-x-2 rtl:space-x-reverse">
-                <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                <CheckCircle2 className="w-4 h-4 text-[#0a1c3d]" />
                 <span>{isArabic ? 'أجهزة إنذار رقمية عند تغير الحرارة' : 'Redundant backup generators & instant telemetry alarms'}</span>
               </li>
               <li className="flex items-center space-x-2 rtl:space-x-reverse">
-                <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                <CheckCircle2 className="w-4 h-4 text-[#0a1c3d]" />
                 <span>{isArabic ? 'تنظيم طبلي قياسي لسهولة التتبع' : 'Standardized barcode pallet tracking'}</span>
               </li>
             </ul>
@@ -124,11 +124,11 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
         <div className="bg-white rounded-2xl border border-stone-200 p-8 sm:p-12 mb-16 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5">
-              <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+              <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] bg-[#eaf5ef] border border-[#0e683d]/20 px-3 py-1 rounded-full">
                 <Truck className="w-3.5 h-3.5" />
                 <span>{isArabic ? 'أسطول التوزيع المبرد' : 'Refrigerated Transit Fleet'}</span>
               </div>
-              <h2 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 leading-tight">
+              <h2 className="font-serif font-black text-2xl sm:text-3xl text-[#0a1c3d] leading-tight">
                 {isArabic
                   ? 'توصيل مبرد للمطاعم في مسقط ومختلف مناطق عمان'
                   : 'Temperature-Maintained Commercial Deliveries Across Oman'}
@@ -141,7 +141,7 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
               <div className="pt-2">
                 <Link
                   href={`/${locale}/quote`}
-                  className="inline-flex items-center space-x-2 rtl:space-x-reverse px-6 py-3 rounded-lg text-xs font-bold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors shadow"
+                  className="inline-flex items-center space-x-2 rtl:space-x-reverse px-6 py-3 rounded-lg text-xs font-bold bg-[#c84824] text-white hover:bg-[#b03c1b] transition-colors shadow"
                 >
                   <span>{dict.common.requestAQuote}</span>
                   <ArrowIcon className="w-3.5 h-3.5" />

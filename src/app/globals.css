@@ -1,10 +1,27 @@
 @import "tailwindcss";
 
+@theme {
+  --color-binca-navy: #0a1c3d;
+  --color-binca-navy-dark: #050f24;
+  --color-binca-navy-light: #132c5e;
+  --color-binca-navy-tint: #eef3fa;
+
+  --color-binca-green: #0e683d;
+  --color-binca-green-dark: #0a4c2c;
+  --color-binca-green-light: #14834e;
+  --color-binca-green-tint: #eaf5ef;
+
+  --color-binca-orange: #c84824;
+  --color-binca-orange-hover: #b03c1b;
+  --color-binca-orange-tint: #fdf2ee;
+}
+
 :root {
-  --primary: #0d3826;
-  --primary-dark: #082217;
-  --accent: #d4af37;
-  --accent-hover: #c49b45;
+  --primary: #0a1c3d;
+  --primary-dark: #050f24;
+  --accent: #c84824;
+  --accent-hover: #b03c1b;
+  --secondary: #0e683d;
 }
 
 html[dir="rtl"], [dir="rtl"] {
@@ -16,7 +33,7 @@ html[dir="ltr"], [dir="ltr"] {
 }
 
 body {
-  background-color: #fafaf9;
-  color: #1c1917;
+  background-color: #f8f9fa;
+  color: #1e293b;
   overflow-x: hidden;
 }

@@ -78,12 +78,12 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
             <span>{dict.nav.industries}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {title}
           </h1>
           <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
@@ -98,17 +98,17 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
             return (
               <div
                 key={i}
-                className="bg-white p-8 sm:p-10 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-amber-400 transition-colors"
+                className="bg-white p-8 sm:p-10 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#c84824] transition-colors"
               >
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800">
+                <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-serif font-bold text-xl text-stone-900">{seg.title}</h3>
+                <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">{seg.title}</h3>
                 <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{seg.desc}</p>
                 <div className="pt-2">
                   <Link
                     href={`/${locale}/quote`}
-                    className="inline-flex items-center space-x-1 rtl:space-x-reverse text-xs font-bold text-emerald-800 hover:text-emerald-950"
+                    className="inline-flex items-center space-x-1 rtl:space-x-reverse text-xs font-bold text-[#c84824] hover:text-[#b03c1b]"
                   >
                     <span>{dict.common.requestAQuote}</span>
                     <ArrowIcon className="w-3.5 h-3.5" />
@@ -120,11 +120,11 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
         </div>
 
         {/* Bottom Banner */}
-        <div className="bg-[#0d3826] text-white rounded-2xl p-8 sm:p-12 text-center space-y-6">
-          <h2 className="font-serif font-black text-2xl sm:text-3xl text-stone-50">
+        <div className="bg-[#050f24] text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 border border-[#132c5e] shadow-xl">
+          <h2 className="font-serif font-black text-2xl sm:text-3xl text-white">
             {isArabic ? 'هل تدير منشأة غذائية أو سلسلة مطاعم في عمان؟' : 'Managing a Foodservice Operation in Oman?'}
           </h2>
-          <p className="text-xs sm:text-sm text-stone-200 max-w-xl mx-auto leading-relaxed font-light">
+          <p className="text-xs sm:text-sm text-stone-300 max-w-xl mx-auto leading-relaxed font-light">
             {isArabic
               ? 'تواصل معنا لمناقشة عينات المنتجات، ومواصفات التقطيع الخاصة، وجداول التوريد الدورية المتوافقة مع احتياجاتك.'
               : 'Contact our commercial wholesale desk today to request cut samples, discuss customized trimming parameters, and set up standing delivery cycles.'}
@@ -132,7 +132,7 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
           <div className="pt-2">
             <Link
               href={`/${locale}/quote`}
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-md transition-colors"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md transition-colors"
             >
               {dict.common.requestAQuote}
             </Link>

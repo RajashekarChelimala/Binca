@@ -129,7 +129,7 @@ export default function AdminCategoriesPage() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow transition-colors"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Category</span>
@@ -317,7 +317,7 @@ export default function AdminCategoriesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold transition-colors disabled:opacity-50"
+                  className="px-6 py-2 rounded-lg bg-[#c84824] hover:bg-[#b03c1b] text-white font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? 'Saving...' : 'Save Category'}
                 </button>

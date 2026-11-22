@@ -415,7 +415,7 @@ export default function AdminSettingsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-8 py-3 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-md transition-colors disabled:opacity-50 flex items-center space-x-2"
+              className="px-8 py-3 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md transition-colors disabled:opacity-50 flex items-center space-x-2 cursor-pointer"
             >
               {saving ? (
                 <>

@@ -124,7 +124,7 @@ export default function AdminContentPage() {
             onClick={() => setSelectedPage(p.key)}
             className={`px-4 py-2 rounded-xl whitespace-nowrap transition-colors ${
               selectedPage === p.key
-                ? 'bg-emerald-800 text-white font-bold shadow-sm'
+                ? 'bg-[#0a1c3d] text-white font-bold shadow-sm'
                 : 'bg-white text-stone-700 hover:bg-stone-200 border border-stone-200'
             }`}
           >
@@ -435,7 +435,7 @@ export default function AdminContentPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors shadow disabled:opacity-50 flex items-center space-x-2"
+              className="px-6 py-2.5 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white transition-colors shadow disabled:opacity-50 flex items-center space-x-2 cursor-pointer"
             >
               {saving ? (
                 <>

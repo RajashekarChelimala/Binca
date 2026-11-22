@@ -188,7 +188,7 @@ function InquiriesManager() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors uppercase text-[11px] ${
                 statusFilter === st
-                  ? 'bg-emerald-800 text-white font-bold'
+                  ? 'bg-[#0a1c3d] text-white font-bold'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >
@@ -265,7 +265,7 @@ function InquiriesManager() {
                       <button
                         type="button"
                         onClick={() => handleOpenDetail(inq)}
-                        className="px-3 py-1.5 rounded bg-emerald-800 text-white font-bold text-[11px] hover:bg-emerald-900"
+                        className="px-3 py-1.5 rounded bg-[#0a1c3d] text-white font-bold text-[11px] hover:bg-[#132c5e] cursor-pointer"
                       >
                         Review
                       </button>
@@ -418,7 +418,7 @@ function InquiriesManager() {
                 type="button"
                 disabled={statusUpdating}
                 onClick={handleUpdateInquiry}
-                className="w-full py-2.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold transition-colors disabled:opacity-50"
+                className="w-full py-2.5 rounded-lg bg-[#c84824] hover:bg-[#b03c1b] text-white font-bold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {statusUpdating ? 'Updating Record...' : 'Save Status & Notes'}
               </button>

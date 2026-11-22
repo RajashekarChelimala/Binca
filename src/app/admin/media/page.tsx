@@ -186,7 +186,7 @@ export default function AdminMediaPage() {
             accept="image/*"
             onChange={handleFileUpload}
             disabled={uploading}
-            className="block w-full text-xs text-stone-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-800 file:text-white hover:file:bg-emerald-900 cursor-pointer disabled:opacity-50"
+            className="block w-full text-xs text-stone-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0a1c3d] file:text-white hover:file:bg-[#132c5e] cursor-pointer disabled:opacity-50"
           />
           {uploading && (
             <div className="flex items-center space-x-2 text-xs text-emerald-800 font-bold mt-2">

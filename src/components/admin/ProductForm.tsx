@@ -161,7 +161,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow transition-colors disabled:opacity-50"
+          className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors disabled:opacity-50"
         >
           {loading ? (
             <>
@@ -474,7 +474,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
           <button
             type="button"
             onClick={handleAddSpecification}
-            className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-900"
+            className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0a1c3d] text-white hover:bg-[#132c5e]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Row</span>
@@ -582,7 +582,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
               type="checkbox"
               checked={formData.isPublished}
               onChange={(e) => setFormData({ ...formData, isPublished: e.target.checked })}
-              className="w-4 h-4 text-emerald-800 rounded border-stone-300 focus:ring-amber-500"
+              className="w-4 h-4 text-[#c84824] rounded border-stone-300 focus:ring-[#c84824]"
             />
             <span className="text-xs font-bold text-stone-800">
               Published to Public Website
@@ -594,7 +594,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
               type="checkbox"
               checked={formData.isFeatured}
               onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-              className="w-4 h-4 text-emerald-800 rounded border-stone-300 focus:ring-amber-500"
+              className="w-4 h-4 text-[#c84824] rounded border-stone-300 focus:ring-[#c84824]"
             />
             <span className="text-xs font-bold text-stone-800">
               Featured on Homepage Showcase
@@ -608,7 +608,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="px-8 py-3 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-md transition-colors disabled:opacity-50"
+          className="px-8 py-3 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md transition-colors disabled:opacity-50"
         >
           {loading ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Product'}
         </button>

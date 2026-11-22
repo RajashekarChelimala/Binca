@@ -61,12 +61,12 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold uppercase tracking-wider text-[#0e683d] mb-2">
             <span>{dict.nav.products}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-4xl text-stone-900 tracking-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-4xl text-[#0a1c3d] tracking-tight">
             {activeCategory
               ? isArabic
                 ? activeCategory.name.ar
@@ -94,7 +94,7 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
               href={`/${locale}/products`}
               className={`px-3.5 py-2 rounded-lg whitespace-nowrap transition-colors ${
                 !category
-                  ? 'bg-emerald-800 text-white shadow-sm'
+                  ? 'bg-[#0a1c3d] text-white shadow-sm'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
             >
@@ -106,7 +106,7 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
                 href={`/${locale}/products?category=${cat.slug}`}
                 className={`px-3.5 py-2 rounded-lg whitespace-nowrap transition-colors ${
                   category === cat.slug
-                    ? 'bg-emerald-800 text-white shadow-sm'
+                    ? 'bg-[#0a1c3d] text-white shadow-sm'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                 }`}
               >
@@ -123,7 +123,7 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
               name="search"
               defaultValue={search || ''}
               placeholder={dict.common.search}
-              className="w-full pl-9 pr-4 rtl:pr-9 rtl:pl-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full pl-9 pr-4 rtl:pr-9 rtl:pl-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824]"
             />
             <Search className="w-4 h-4 text-stone-400 absolute left-3 rtl:left-auto rtl:right-3 top-2.5" />
           </form>

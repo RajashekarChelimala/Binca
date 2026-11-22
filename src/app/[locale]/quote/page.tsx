@@ -36,12 +36,12 @@ export default async function QuotePage({ params, searchParams }: QuotePageProps
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
             <span>{dict.nav.requestQuote}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {dict.quoteForm.title}
           </h1>
           <p className="mt-4 text-sm text-stone-600 leading-relaxed font-light">
@@ -51,20 +51,20 @@ export default async function QuotePage({ params, searchParams }: QuotePageProps
 
         {/* Feature Pills */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-xs">
-          <div className="bg-white p-4 rounded-xl border border-stone-200 flex items-center space-x-3 rtl:space-x-reverse">
-            <Clock className="w-5 h-5 text-amber-500 shrink-0" />
+          <div className="bg-white p-4 rounded-xl border border-stone-200 flex items-center space-x-3 rtl:space-x-reverse shadow-sm">
+            <Clock className="w-5 h-5 text-[#c84824] shrink-0" />
             <span className="text-stone-700 font-medium">
               {isArabic ? 'استجابة سريعة لطلبات التوريد' : 'Fast response within business hours'}
             </span>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-stone-200 flex items-center space-x-3 rtl:space-x-reverse">
-            <FileText className="w-5 h-5 text-amber-500 shrink-0" />
+          <div className="bg-white p-4 rounded-xl border border-stone-200 flex items-center space-x-3 rtl:space-x-reverse shadow-sm">
+            <FileText className="w-5 h-5 text-[#c84824] shrink-0" />
             <span className="text-stone-700 font-medium">
               {isArabic ? 'عروض أسعار تجارية مفصلة' : 'Transparent wholesale price sheets'}
             </span>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-stone-200 flex items-center space-x-3 rtl:space-x-reverse">
-            <ShieldCheck className="w-5 h-5 text-amber-500 shrink-0" />
+          <div className="bg-white p-4 rounded-xl border border-stone-200 flex items-center space-x-3 rtl:space-x-reverse shadow-sm">
+            <ShieldCheck className="w-5 h-5 text-[#0e683d] shrink-0" />
             <span className="text-stone-700 font-medium">
               {isArabic ? 'سلسلة تبريد مضمونة من مسقط' : 'Guaranteed cold storage supply in Oman'}
             </span>

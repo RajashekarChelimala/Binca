@@ -82,7 +82,7 @@ export default function AdminProductsPage() {
         </div>
         <Link
           href="/admin/products/new"
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow transition-colors"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Product</span>
@@ -95,9 +95,9 @@ export default function AdminProductsPage() {
           <button
             type="button"
             onClick={() => setStatusFilter('all')}
-            className={`px-3 py-1.5 rounded-lg ${
+            className={`px-3 py-1.5 rounded-lg transition-colors ${
               statusFilter === 'all'
-                ? 'bg-emerald-800 text-white'
+                ? 'bg-[#0a1c3d] text-white shadow-sm'
                 : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
             }`}
           >
@@ -106,9 +106,9 @@ export default function AdminProductsPage() {
           <button
             type="button"
             onClick={() => setStatusFilter('published')}
-            className={`px-3 py-1.5 rounded-lg ${
+            className={`px-3 py-1.5 rounded-lg transition-colors ${
               statusFilter === 'published'
-                ? 'bg-emerald-800 text-white'
+                ? 'bg-[#0a1c3d] text-white shadow-sm'
                 : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
             }`}
           >
@@ -117,9 +117,9 @@ export default function AdminProductsPage() {
           <button
             type="button"
             onClick={() => setStatusFilter('draft')}
-            className={`px-3 py-1.5 rounded-lg ${
+            className={`px-3 py-1.5 rounded-lg transition-colors ${
               statusFilter === 'draft'
-                ? 'bg-emerald-800 text-white'
+                ? 'bg-[#0a1c3d] text-white shadow-sm'
                 : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
             }`}
           >
@@ -223,7 +223,7 @@ export default function AdminProductsPage() {
                         </Link>
                         <Link
                           href={`/admin/products/${prod._id}`}
-                          className="p-1.5 text-stone-600 hover:text-emerald-800 inline-block"
+                          className="p-1.5 text-stone-600 hover:text-[#c84824] inline-block"
                           title="Edit Product"
                         >
                           <Edit2 className="w-4 h-4" />

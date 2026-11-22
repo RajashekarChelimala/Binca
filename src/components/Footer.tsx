@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Locale, getDictionary } from '@/lib/i18n';
 import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck } from 'lucide-react';
 import { ISiteSettings } from '@/models/SiteSettings';
@@ -24,61 +25,62 @@ export function Footer({ locale, settings }: FooterProps) {
       : settings?.businessHours?.en || 'Sunday – Thursday: 8:00 AM – 5:00 PM';
 
   return (
-    <footer className="bg-[#081f15] text-stone-300 border-t border-emerald-950">
+    <footer className="bg-[#050f24] text-stone-300 border-t border-[#0a1c3d]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Company Brief */}
+          {/* Company Brief with Official Logo */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-3 rtl:space-x-reverse">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-serif text-stone-950 font-black text-lg shadow-md border border-amber-300">
-                B
-              </div>
-              <span className="font-serif font-black tracking-wider text-xl text-white uppercase">
-                Binca
-              </span>
-            </div>
-            <p className="text-xs text-stone-400 leading-relaxed">
+            <Link href={`/${locale}`} className="inline-block bg-white p-2.5 rounded-xl shadow-sm">
+              <Image
+                src="/images/brand/binca-logo.png"
+                alt="Binca International — Enjoy Our Service"
+                width={170}
+                height={48}
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
+            <p className="text-xs text-stone-400 leading-relaxed pt-1">
               {dict.footer.aboutText}
             </p>
-            <div className="pt-2 flex items-center space-x-2 rtl:space-x-reverse text-xs text-emerald-400">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>{locale === 'ar' ? 'سلسلة تبريد معتمدة ومراقبة' : 'Certified Cold-Chain Integrity'}</span>
+            <div className="pt-2 flex items-center space-x-2 rtl:space-x-reverse text-xs text-[#0e683d]">
+              <ShieldCheck className="w-4 h-4 text-[#0e683d]" />
+              <span className="text-[#0e683d] font-semibold">{locale === 'ar' ? 'سلسلة تبريد معتمدة ومراقبة' : 'Certified Cold-Chain Integrity'}</span>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold tracking-wider uppercase text-amber-400 mb-4">
+            <h3 className="text-sm font-bold tracking-wider uppercase text-[#c84824] mb-4">
               {dict.footer.quickLinks}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href={`/${locale}/products`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/products`} className="hover:text-[#c84824] transition-colors">
                   {dict.nav.products}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/cold-storage`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/cold-storage`} className="hover:text-[#c84824] transition-colors">
                   {dict.nav.coldStorage}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/industries`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/industries`} className="hover:text-[#c84824] transition-colors">
                   {dict.nav.industries}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/about`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/about`} className="hover:text-[#c84824] transition-colors">
                   {dict.nav.about}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/contact`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/contact`} className="hover:text-[#c84824] transition-colors">
                   {dict.nav.contact}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/quote`} className="hover:text-amber-400 transition-colors font-medium text-amber-300">
+                <Link href={`/${locale}/quote`} className="hover:text-[#c84824] transition-colors font-bold text-[#c84824]">
                   {dict.nav.requestQuote}
                 </Link>
               </li>
@@ -87,27 +89,27 @@ export function Footer({ locale, settings }: FooterProps) {
 
           {/* Product Categories */}
           <div>
-            <h3 className="text-sm font-bold tracking-wider uppercase text-amber-400 mb-4">
+            <h3 className="text-sm font-bold tracking-wider uppercase text-[#c84824] mb-4">
               {dict.footer.categories}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href={`/${locale}/products?category=beef`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/products?category=beef`} className="hover:text-[#c84824] transition-colors">
                   {locale === 'ar' ? 'لحوم الأبقار المستوردة' : 'Imported Beef Cuts'}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products?category=lamb-mutton`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/products?category=lamb-mutton`} className="hover:text-[#c84824] transition-colors">
                   {locale === 'ar' ? 'لحوم الضأن والغنم' : 'Lamb & Mutton Carcasses'}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products?category=poultry`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/products?category=poultry`} className="hover:text-[#c84824] transition-colors">
                   {locale === 'ar' ? 'الدواجن المجمدة والمبردة' : 'Commercial Poultry'}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products?category=seafood`} className="hover:text-amber-400 transition-colors">
+                <Link href={`/${locale}/products?category=seafood`} className="hover:text-[#c84824] transition-colors">
                   {locale === 'ar' ? 'المأكولات البحرية والأسماك' : 'Imported Seafood'}
                 </Link>
               </li>
@@ -116,40 +118,40 @@ export function Footer({ locale, settings }: FooterProps) {
 
           {/* Contact & Location Details */}
           <div>
-            <h3 className="text-sm font-bold tracking-wider uppercase text-amber-400 mb-4">
+            <h3 className="text-sm font-bold tracking-wider uppercase text-[#c84824] mb-4">
               {dict.footer.contactInfo}
             </h3>
             <ul className="space-y-3 text-xs leading-relaxed">
               <li className="flex items-start space-x-2.5 rtl:space-x-reverse">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#c84824] shrink-0 mt-0.5" />
                 <span>{address}</span>
               </li>
               <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="hover:text-amber-300" dir="ltr">
+                <Phone className="w-4 h-4 text-[#c84824] shrink-0" />
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="hover:text-[#c84824]" dir="ltr">
                   {phone}
                 </a>
               </li>
               <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                <MessageSquare className="w-4 h-4 text-amber-400 shrink-0" />
+                <MessageSquare className="w-4 h-4 text-[#c84824] shrink-0" />
                 <a
                   href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-amber-300"
+                  className="hover:text-[#c84824]"
                   dir="ltr"
                 >
                   WhatsApp: {whatsapp}
                 </a>
               </li>
               <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`mailto:${email}`} className="hover:text-amber-300">
+                <Mail className="w-4 h-4 text-[#c84824] shrink-0" />
+                <a href={`mailto:${email}`} className="hover:text-[#c84824]">
                   {email}
                 </a>
               </li>
               <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                <Clock className="w-4 h-4 text-[#c84824] shrink-0" />
                 <span>{businessHours}</span>
               </li>
             </ul>
@@ -157,7 +159,7 @@ export function Footer({ locale, settings }: FooterProps) {
         </div>
 
         {/* Bottom Bar: Copyright & Legal */}
-        <div className="mt-12 pt-8 border-t border-emerald-950/80 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
+        <div className="mt-12 pt-8 border-t border-[#0a1c3d] flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
           <div>
             © {new Date().getFullYear()} Binca International SPC. {dict.common.rightsReserved}
           </div>
@@ -168,7 +170,7 @@ export function Footer({ locale, settings }: FooterProps) {
             <Link href={`/${locale}/terms`} className="hover:text-stone-300 transition-colors">
               {dict.footer.termsConditions}
             </Link>
-            <Link href="/admin" className="hover:text-amber-400 transition-colors font-medium">
+            <Link href="/admin" className="hover:text-[#c84824] transition-colors font-medium">
               {dict.footer.adminPortal}
             </Link>
           </div>

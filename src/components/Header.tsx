@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Locale, getDictionary } from '@/lib/i18n';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Menu, X, PhoneCall, ShieldCheck } from 'lucide-react';
@@ -24,24 +25,24 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0d3826] border-b border-emerald-900/60 shadow-lg text-white">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm text-stone-900 transition-all">
       {/* Top Bar for B2B Trust & Direct Supply Hotline */}
-      <div className="bg-[#082217] text-stone-300 text-xs py-1.5 px-4 sm:px-8 border-b border-emerald-950 flex justify-between items-center">
+      <div className="bg-[#050f24] text-stone-300 text-xs py-1.5 px-4 sm:px-8 border-b border-[#0a1c3d] flex justify-between items-center">
         <div className="flex items-center space-x-2 rtl:space-x-reverse">
-          <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#0e683d]" />
           <span>{locale === 'ar' ? 'توريد تجاري بالجملة وسلسلة تبريد معتمدة — مسقط، سلطنة عمان' : 'B2B Wholesale Food Imports & Certified Cold Chain — Muscat, Oman'}</span>
         </div>
         <div className="flex items-center space-x-4 rtl:space-x-reverse">
           <a
             href={`tel:${phone.replace(/\s+/g, '')}`}
-            className="flex items-center space-x-1 rtl:space-x-reverse hover:text-amber-400 transition-colors"
+            className="flex items-center space-x-1 rtl:space-x-reverse hover:text-[#c84824] transition-colors"
           >
-            <PhoneCall className="w-3 h-3 text-amber-400" />
+            <PhoneCall className="w-3 h-3 text-[#c84824]" />
             <span dir="ltr">{phone}</span>
           </a>
           <Link
             href="/admin"
-            className="text-stone-400 hover:text-stone-200 transition-colors hidden sm:inline"
+            className="text-stone-400 hover:text-stone-100 transition-colors hidden sm:inline"
           >
             {dict.nav.adminLogin}
           </Link>
@@ -51,28 +52,25 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          {/* Logo / Brand Wordmark */}
-          <Link href={`/${locale}`} className="flex items-center space-x-3 rtl:space-x-reverse group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-serif text-stone-950 font-black text-xl shadow-md border border-amber-300">
-              B
-            </div>
-            <div>
-              <span className="block font-serif font-black tracking-wider text-xl sm:text-2xl text-white group-hover:text-amber-300 transition-colors uppercase">
-                Binca
-              </span>
-              <span className="block text-[10px] tracking-widest text-emerald-300 uppercase font-medium">
-                International • Oman
-              </span>
-            </div>
+          {/* Logo with Authentic Brand Artwork */}
+          <Link href={`/${locale}`} className="flex items-center space-x-3 rtl:space-x-reverse group py-1.5">
+            <Image
+              src="/images/brand/binca-logo.png"
+              alt="Binca International — Enjoy Our Service"
+              width={220}
+              height={60}
+              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-7 rtl:space-x-reverse text-sm font-medium">
+          <nav className="hidden lg:flex items-center space-x-7 rtl:space-x-reverse text-sm font-semibold">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-stone-200 hover:text-amber-400 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all"
+                className="text-[#0a1c3d] hover:text-[#c84824] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#c84824] hover:after:w-full after:transition-all"
               >
                 {link.label}
               </Link>
@@ -84,7 +82,7 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
             <LanguageSwitcher currentLocale={locale} />
             <Link
               href={`/${locale}/quote`}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-md text-sm font-semibold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 shadow-md hover:shadow-amber-500/20 transition-all active:scale-[0.98]"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md hover:shadow-orange-900/20 transition-all active:scale-[0.98]"
             >
               {dict.nav.requestQuote}
             </Link>
@@ -96,7 +94,7 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-stone-300 hover:text-white hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="p-2 rounded-md text-[#0a1c3d] hover:text-[#c84824] hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-[#0a1c3d]"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -107,24 +105,24 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a291c] border-b border-emerald-900 px-4 pt-3 pb-6 space-y-3">
+        <div className="lg:hidden bg-white border-b border-stone-200 px-4 pt-3 pb-6 space-y-3 shadow-lg">
           <nav className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-md text-base font-medium text-stone-200 hover:text-amber-400 hover:bg-emerald-900/60"
+                className="px-3 py-2.5 rounded-md text-base font-semibold text-[#0a1c3d] hover:text-[#c84824] hover:bg-stone-50 transition-colors"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="pt-2 border-t border-emerald-900/80">
+          <div className="pt-2 border-t border-stone-200">
             <Link
               href={`/${locale}/quote`}
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center block px-4 py-3 rounded-md text-base font-semibold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors shadow"
+              className="w-full text-center block px-4 py-3 rounded-lg text-base font-bold bg-[#c84824] text-white hover:bg-[#b03c1b] transition-colors shadow"
             >
               {dict.nav.requestQuote}
             </Link>

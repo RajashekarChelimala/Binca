@@ -70,12 +70,12 @@ export function QuoteForm({
 
   if (success) {
     return (
-      <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center shadow-sm">
-        <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto mb-4" />
-        <h3 className="text-xl font-bold font-serif text-emerald-950 mb-2">
+      <div className="bg-[#eaf5ef] border border-[#a3d8bc] rounded-xl p-8 text-center shadow-xs">
+        <CheckCircle2 className="w-14 h-14 text-[#0e683d] mx-auto mb-4" />
+        <h3 className="text-xl font-bold font-serif text-[#0a1c3d] mb-2">
           {dict.quoteForm.successMessage}
         </h3>
-        <p className="text-sm text-emerald-800 leading-relaxed max-w-lg mx-auto mb-6">
+        <p className="text-sm text-[#0a4c2c] leading-relaxed max-w-lg mx-auto mb-6">
           {dict.quoteForm.successSub}
         </p>
         <button
@@ -96,7 +96,7 @@ export function QuoteForm({
               consentPrivacy: true,
             });
           }}
-          className="px-6 py-2.5 rounded-md text-sm font-semibold bg-emerald-800 text-white hover:bg-emerald-900 transition-colors"
+          className="px-6 py-2.5 rounded-lg text-sm font-bold bg-[#0a1c3d] text-white hover:bg-[#050f24] transition-colors shadow-xs"
         >
           {locale === 'ar' ? 'إرسال طلب استفسار آخر' : 'Submit Another Request'}
         </button>
@@ -124,7 +124,7 @@ export function QuoteForm({
             required
             value={formData.customerName}
             onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'مثال: أحمد المعمري' : 'e.g. John Smith'}
           />
         </div>
@@ -139,7 +139,7 @@ export function QuoteForm({
             required
             value={formData.companyName}
             onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'اسم المطعم أو المنشأة' : 'e.g. Grand Muscat Hotel & Kitchen'}
           />
         </div>
@@ -154,7 +154,7 @@ export function QuoteForm({
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder="procurement@company.com"
           />
         </div>
@@ -169,7 +169,7 @@ export function QuoteForm({
             required
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder="+968 9XXXXXXX"
             dir="ltr"
           />
@@ -184,7 +184,7 @@ export function QuoteForm({
             type="text"
             value={formData.countryOrArea}
             onChange={(e) => setFormData({ ...formData, countryOrArea: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'مسقط، صحار، صلالة، إلخ' : 'Muscat, Sohar, Salalah, etc.'}
           />
         </div>
@@ -198,7 +198,7 @@ export function QuoteForm({
             type="text"
             value={formData.productOrCategoryInterest}
             onChange={(e) => setFormData({ ...formData, productOrCategoryInterest: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'لحوم بقر، ضأن، دواجن، مأكولات بحرية' : 'Beef Ribeye, Lamb Carcass, Poultry, etc.'}
           />
         </div>
@@ -212,7 +212,7 @@ export function QuoteForm({
             type="text"
             value={formData.estimatedQuantity}
             onChange={(e) => setFormData({ ...formData, estimatedQuantity: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={dict.quoteForm.quantityPlaceholder}
           />
         </div>
@@ -226,7 +226,7 @@ export function QuoteForm({
             type="text"
             value={formData.preferredPackaging}
             onChange={(e) => setFormData({ ...formData, preferredPackaging: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={dict.quoteForm.packagingPlaceholder}
           />
         </div>
@@ -242,7 +242,7 @@ export function QuoteForm({
           rows={4}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full px-4 py-3 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+          className="w-full px-4 py-3 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
           placeholder={dict.quoteForm.messagePlaceholder}
         />
       </div>
@@ -255,7 +255,7 @@ export function QuoteForm({
           required
           checked={formData.consentPrivacy}
           onChange={(e) => setFormData({ ...formData, consentPrivacy: e.target.checked })}
-          className="mt-0.5 rounded border-stone-300 text-emerald-800 focus:ring-amber-500 h-4 w-4"
+          className="mt-0.5 rounded border-stone-300 text-[#c84824] focus:ring-[#c84824] h-4 w-4"
         />
         <label htmlFor="consentPrivacy">
           {dict.quoteForm.privacyConsent}
@@ -267,7 +267,7 @@ export function QuoteForm({
         <button
           type="submit"
           disabled={loading}
-          className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-emerald-800 hover:bg-emerald-900 text-white shadow-md hover:shadow-lg transition-all disabled:opacity-50"
+          className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md hover:shadow-orange-900/20 transition-all disabled:opacity-50"
         >
           {loading ? (
             <>

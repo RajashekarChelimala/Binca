@@ -51,12 +51,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
             <span>{dict.nav.about}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-stone-900 tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {title}
           </h1>
           <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
@@ -66,11 +66,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
         {/* Feature Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800">
+          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
               <Globe className="w-6 h-6" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-stone-900">
+            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
               {isArabic ? 'استيراد دولي مباشر' : 'International Sourcing'}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -80,11 +80,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
             </p>
           </div>
 
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800">
+          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
               <Warehouse className="w-6 h-6" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-stone-900">
+            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
               {isArabic ? 'حجرات تجميد مخصصة في مسقط' : 'Dedicated Leased Cold Storage'}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -94,11 +94,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
             </p>
           </div>
 
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800">
+          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
               <Award className="w-6 h-6" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-stone-900">
+            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
               {isArabic ? 'التزام مع قطاع الضيافة' : 'Foodservice Commitment'}
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -110,34 +110,34 @@ export default async function AboutPage({ params }: AboutPageProps) {
         </div>
 
         {/* Corporate Commitment Section */}
-        <div className="bg-[#0d3826] text-white rounded-3xl p-8 sm:p-14 mb-16 shadow-xl">
+        <div className="bg-[#050f24] text-white rounded-3xl p-8 sm:p-14 mb-16 shadow-xl border border-[#132c5e]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-6">
-              <h2 className="font-serif font-black text-2xl sm:text-4xl text-stone-50 leading-tight">
+              <h2 className="font-serif font-black text-2xl sm:text-4xl text-white leading-tight">
                 {isArabic ? 'مبادئ الشفافية والسلامة الغذائية' : 'Our Quality & Safety Commitments'}
               </h2>
-              <p className="text-sm text-stone-200 leading-relaxed font-light">
+              <p className="text-sm text-stone-300 leading-relaxed font-light">
                 {isArabic
                   ? 'ندرك في بينكا إنترناشيونال أن جودة الطبق الذي يقدمه المطعم تبدأ من سلامة المنتج وظروف نقله وتخزينه. لذلك نطبق إجراءات صارمة لسلامة الأغذية وسلسلة تبريد غير منقطعة من بلد المنشأ حتى التسليم.'
                   : 'At Binca International, we recognize that culinary reputation depends on product integrity and cold-chain stability. Every shipment is tracked, temperature-controlled, and hygienically stored.'}
               </p>
               <div className="space-y-3 text-xs text-stone-200 pt-2">
                 <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                  <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-[#c84824] shrink-0" />
                   <span>{isArabic ? 'سجلات درجات حرارة رقمية لجميع الشحنات' : 'Digital temperature records maintained across all shipments'}</span>
                 </div>
                 <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                  <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-[#c84824] shrink-0" />
                   <span>{isArabic ? 'تنسيق مرن لمواعيد التوريد لتفادي تكدس المستودعات' : 'Flexible delivery schedules matching kitchen prep windows'}</span>
                 </div>
                 <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                  <CheckCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-[#c84824] shrink-0" />
                   <span>{isArabic ? 'خدمة عملاء مباشرة عبر الهاتف وواتساب في مسقط' : 'Direct local commercial support team in Muscat'}</span>
                 </div>
               </div>
             </div>
 
-            <div className="relative h-80 rounded-2xl overflow-hidden border border-emerald-800">
+            <div className="relative h-80 rounded-2xl overflow-hidden border border-[#132c5e]">
               <Image
                 src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
                 alt="Binca food inspection"
@@ -152,7 +152,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="text-center">
           <Link
             href={`/${locale}/quote`}
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-md transition-colors"
+            className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md transition-colors"
           >
             {dict.common.requestAQuote}
           </Link>

@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useState } from 'react';
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ShieldCheck, Lock, Mail, Loader2, AlertCircle } from 'lucide-react';
 
@@ -67,7 +68,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder="admin@bincainternational.com"
           />
           <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
@@ -84,7 +85,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder="••••••••••••"
           />
           <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
@@ -95,7 +96,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-colors shadow-md disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
+          className="w-full py-3 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white transition-colors shadow-md disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
         >
           {loading ? (
             <>
@@ -115,7 +116,7 @@ function LoginForm() {
           <button
             type="button"
             onClick={handleFillDemo}
-            className="text-[11px] font-bold text-emerald-800 hover:text-emerald-950 underline cursor-pointer"
+            className="text-[11px] font-bold text-[#0e683d] hover:text-[#0a1c3d] underline cursor-pointer"
           >
             Auto-fill
           </button>
@@ -127,7 +128,7 @@ function LoginForm() {
       </div>
 
       <div className="pt-4 text-center border-t border-stone-100 flex items-center justify-center space-x-2 text-xs text-stone-400">
-        <ShieldCheck className="w-4 h-4 text-emerald-600" />
+        <ShieldCheck className="w-4 h-4 text-[#0e683d]" />
         <span>Encrypted Server-Side Session Auth</span>
       </div>
     </form>
@@ -136,17 +137,21 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen bg-[#081f15] flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden">
+    <div className="min-h-screen bg-[#050f24] flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#132c5e] overflow-hidden">
         {/* Header */}
-        <div className="bg-[#0d3826] p-8 text-center text-white space-y-2 border-b border-emerald-950">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 mx-auto flex items-center justify-center font-serif text-stone-950 font-black text-2xl shadow-md border border-amber-300">
-            B
+        <div className="bg-[#050f24] p-8 text-center text-white space-y-3 border-b border-[#132c5e]">
+          <div className="bg-white rounded-xl p-3 inline-block shadow-md">
+            <Image
+              src="/images/brand/binca-logo.png"
+              alt="Binca International — Enjoy Our Service"
+              width={160}
+              height={40}
+              className="h-9 w-auto object-contain"
+              priority
+            />
           </div>
-          <h1 className="font-serif font-black tracking-wider text-xl uppercase">
-            Binca International
-          </h1>
-          <p className="text-xs text-emerald-300 font-medium tracking-wide">
+          <p className="text-xs text-[#0e683d] font-bold uppercase tracking-wider">
             Commercial Admin CMS Portal
           </p>
         </div>

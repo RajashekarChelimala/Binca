@@ -146,11 +146,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               {/* Product Specifications & Details */}
               <div className="space-y-6">
                 <div>
-                  <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] bg-[#eaf5ef] border border-[#0e683d]/20 px-3 py-1 rounded-full mb-3">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#0e683d]" />
                     <span>{origin || (isArabic ? 'استيراد دولي معتمد' : 'Verified Commercial Import')}</span>
                   </div>
-                  <h1 className="font-serif font-black text-2xl sm:text-4xl text-stone-900 leading-tight">
+                  <h1 className="font-serif font-black text-2xl sm:text-4xl text-[#0a1c3d] leading-tight">
                     {title}
                   </h1>
                 </div>
@@ -205,7 +205,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                   <Link
                     href={`/${locale}/quote?productId=${product._id}&productName=${encodeURIComponent(title)}`}
-                    className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-md transition-colors"
+                    className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md transition-colors"
                   >
                     {dict.common.requestAQuote}
                   </Link>

@@ -88,7 +88,7 @@ export default async function LocaleLayout({ children, params }: RootLayoutProps
 
   return (
     <html lang={locale} dir={dir}>
-      <body className="min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased selection:bg-amber-500 selection:text-stone-950 font-sans">
+      <body className="min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased selection:bg-[#c84824] selection:text-white font-sans">
         <Header locale={locale} phone={settings.contact?.phone} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} settings={settings} />

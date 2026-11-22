@@ -85,13 +85,13 @@ export default function AdminDashboardPage() {
         <div className="flex items-center space-x-3">
           <Link
             href="/admin/products/new"
-            className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-800 hover:bg-emerald-900 text-white shadow transition-colors"
+            className="px-4 py-2 rounded-lg text-xs font-bold bg-[#0a1c3d] hover:bg-[#132c5e] text-white shadow transition-colors"
           >
             + Add New Product
           </Link>
           <Link
             href="/admin/inquiries"
-            className="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 shadow transition-colors"
+            className="px-4 py-2 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors"
           >
             View All Inquiries
           </Link>
@@ -103,12 +103,12 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
           <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
             <span>Total Inquiries</span>
-            <Inbox className="w-4 h-4 text-emerald-800" />
+            <Inbox className="w-4 h-4 text-[#0a1c3d]" />
           </div>
           <div className="text-3xl font-serif font-black text-stone-900">
             {loading ? '...' : stats?.totalInquiries ?? 0}
           </div>
-          <div className="text-xs text-emerald-700 font-semibold flex items-center space-x-1">
+          <div className="text-xs text-[#0e683d] font-semibold flex items-center space-x-1">
             <TrendingUp className="w-3.5 h-3.5" />
             <span>{stats?.newInquiries ?? 0} new waiting review</span>
           </div>
@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
           <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
             <span>Active Products</span>
-            <Package className="w-4 h-4 text-emerald-800" />
+            <Package className="w-4 h-4 text-[#0a1c3d]" />
           </div>
           <div className="text-3xl font-serif font-black text-stone-900">
             {loading ? '...' : stats?.publishedProducts ?? 0}
@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
           <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
             <span>Product Categories</span>
-            <Layers className="w-4 h-4 text-emerald-800" />
+            <Layers className="w-4 h-4 text-[#0a1c3d]" />
           </div>
           <div className="text-3xl font-serif font-black text-stone-900">
             {loading ? '...' : stats?.totalCategories ?? 0}
@@ -141,7 +141,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
           <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
             <span>Media Library</span>
-            <ImageIcon className="w-4 h-4 text-emerald-800" />
+            <ImageIcon className="w-4 h-4 text-[#0a1c3d]" />
           </div>
           <div className="text-3xl font-serif font-black text-stone-900">
             {loading ? '...' : stats?.totalMediaAssets ?? 0}
@@ -214,7 +214,7 @@ export default function AdminDashboardPage() {
           </div>
           <Link
             href="/admin/inquiries"
-            className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 flex items-center space-x-1"
+            className="text-xs font-semibold text-[#c84824] hover:text-[#b03c1b] flex items-center space-x-1"
           >
             <span>Manage All Inquiries</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -263,7 +263,7 @@ export default function AdminDashboardPage() {
                     <td className="px-6 py-4 text-right">
                       <Link
                         href={`/admin/inquiries?view=${inq._id}`}
-                        className="text-emerald-800 hover:text-emerald-950 font-bold"
+                        className="text-[#0a1c3d] hover:text-[#c84824] font-bold"
                       >
                         Review
                       </Link>

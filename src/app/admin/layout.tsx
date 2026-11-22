@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -72,19 +73,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-stone-100 flex flex-col md:flex-row text-stone-900 font-sans">
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-[#0d3826] text-white p-4 flex items-center justify-between border-b border-emerald-950">
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 rounded bg-amber-500 text-stone-950 font-bold flex items-center justify-center font-serif text-sm">
-            B
+      <div className="md:hidden bg-[#050f24] text-white p-4 flex items-center justify-between border-b border-[#132c5e]">
+        <div className="flex items-center space-x-3">
+          <div className="h-9 px-2 py-1 bg-white rounded-lg flex items-center shadow-sm">
+            <Image
+              src="/images/brand/binca-logo.png"
+              alt="Binca International"
+              width={100}
+              height={26}
+              className="h-6 w-auto object-contain"
+            />
           </div>
-          <span className="font-serif font-black tracking-wider text-base uppercase">
-            Binca CMS
+          <span className="font-serif font-black tracking-wider text-xs uppercase text-stone-300">
+            CMS Portal
           </span>
         </div>
         <button
           type="button"
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="p-1.5 rounded text-stone-300 hover:text-white hover:bg-emerald-900"
+          className="p-1.5 rounded text-stone-300 hover:text-white hover:bg-[#0a1c3d]"
         >
           {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -94,19 +101,24 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside
         className={`${
           sidebarOpen ? 'block' : 'hidden'
-        } md:block w-full md:w-64 bg-[#0a261a] text-stone-200 border-r border-emerald-950 shrink-0 flex flex-col justify-between`}
+        } md:block w-full md:w-64 bg-[#050f24] text-stone-200 border-r border-[#132c5e] shrink-0 flex flex-col justify-between`}
       >
         <div>
           {/* Brand header */}
-          <div className="p-6 border-b border-emerald-900/60 hidden md:flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 text-stone-950 font-black flex items-center justify-center font-serif text-lg shadow border border-amber-300">
-              B
+          <div className="p-6 border-b border-[#132c5e] hidden md:block">
+            <div className="bg-white rounded-xl p-3 inline-block shadow-sm">
+              <Image
+                src="/images/brand/binca-logo.png"
+                alt="Binca International — Enjoy Our Service"
+                width={160}
+                height={40}
+                className="h-9 w-auto object-contain"
+                priority
+              />
             </div>
-            <div>
-              <span className="font-serif font-black tracking-wider text-lg text-white uppercase block">
-                Binca Admin
-              </span>
-              <span className="text-[10px] text-emerald-400 font-semibold tracking-wider block">
+            <div className="mt-3 flex items-center space-x-2">
+              <div className="w-2 h-2 rounded-full bg-[#0e683d] animate-pulse"></div>
+              <span className="text-[11px] text-[#0e683d] font-bold tracking-wider uppercase">
                 Oman CMS Portal
               </span>
             </div>
@@ -128,11 +140,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'bg-amber-500 text-stone-950 shadow-sm font-bold'
-                      : 'text-stone-300 hover:text-white hover:bg-emerald-900/50'
+                      ? 'bg-[#c84824] text-white shadow-md font-bold'
+                      : 'text-stone-300 hover:text-white hover:bg-[#0a1c3d]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-stone-950' : 'text-amber-400'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#0e683d]'}`} />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -141,7 +153,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {/* User profile & actions */}
-        <div className="p-4 border-t border-emerald-900/60 space-y-3">
+        <div className="p-4 border-t border-[#132c5e] space-y-3">
           {adminUser && (
             <div className="px-2">
               <span className="text-xs font-bold text-white block truncate">{adminUser.name}</span>
@@ -153,16 +165,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Link
               href="/en"
               target="_blank"
-              className="flex items-center space-x-2 px-2.5 py-2 rounded text-xs text-stone-300 hover:text-white hover:bg-emerald-900/50"
+              className="flex items-center space-x-2 px-2.5 py-2 rounded text-xs text-stone-300 hover:text-white hover:bg-[#0a1c3d]"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#c84824]" />
               <span>View Public Website</span>
             </Link>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full flex items-center space-x-2 px-2.5 py-2 rounded text-xs text-red-300 hover:text-red-100 hover:bg-red-950/40 transition-colors"
+              className="w-full flex items-center space-x-2 px-2.5 py-2 rounded text-xs text-red-300 hover:text-red-100 hover:bg-red-950/40 transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5 text-red-400" />
               <span>Sign Out</span>
