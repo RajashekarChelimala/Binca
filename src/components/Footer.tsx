@@ -34,9 +34,9 @@ export function Footer({ locale, settings }: FooterProps) {
               <Image
                 src="/images/brand/binca-logo.png"
                 alt="Binca International — Enjoy Our Service"
-                width={170}
-                height={48}
-                className="h-10 w-auto object-contain"
+                width={220}
+                height={121}
+                className="h-11 w-auto object-contain"
               />
             </Link>
             <p className="text-xs text-stone-400 leading-relaxed pt-1">

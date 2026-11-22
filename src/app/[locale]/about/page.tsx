@@ -47,61 +47,61 @@ export default async function AboutPage({ params }: AboutPageProps) {
     : overviewSection?.body?.en || 'Binca International operates from Muscat, specializing in importing high-quality raw meats and perishable food products directly from vetted international producers. We provide restaurants, catering companies, and food businesses with dependable supply agreements and rigorous cold storage handling.';
 
   return (
-    <div className="bg-stone-50 min-h-screen py-16">
+    <div className="bg-[#fbfbfd] min-h-screen py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-[#0e683d] uppercase tracking-[0.2em] mb-3">
             <span>{dict.nav.about}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl lg:text-6xl text-[#0a1c3d] tracking-tight leading-tight">
             {title}
           </h1>
-          <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
+          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-normal">
             {body}
           </p>
         </div>
 
         {/* Feature Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
-              <Globe className="w-6 h-6" />
+          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 space-y-5 hover:border-[#0e683d]/40 transition-all duration-300">
+            <div className="w-14 h-14 rounded-2xl bg-[#0e683d]/10 border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
+              <Globe className="w-7 h-7" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
+            <h3 className="font-serif font-bold text-2xl text-[#0a1c3d]">
               {isArabic ? 'استيراد دولي مباشر' : 'International Sourcing'}
             </h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {isArabic
                 ? 'نتعامل مع منتجين عالميين معتمدين لتوفير لحوم نيئة تخضع لرقابة جودة صارمة وشهادات مطابقة قياسية.'
                 : 'Direct commercial import partnerships with certified international abattoirs and food processors upholding high sanitary standards.'}
             </p>
           </div>
 
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
-              <Warehouse className="w-6 h-6" />
+          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 space-y-5 hover:border-[#0e683d]/40 transition-all duration-300">
+            <div className="w-14 h-14 rounded-2xl bg-[#0e683d]/10 border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
+              <Warehouse className="w-7 h-7" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
+            <h3 className="font-serif font-bold text-2xl text-[#0a1c3d]">
               {isArabic ? 'حجرات تجميد مخصصة في مسقط' : 'Dedicated Leased Cold Storage'}
             </h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {isArabic
                 ? 'نستأجر حجرات تجميد وتبريد مخصصة لدى منشأة تخزين تجارية مرخصة في الوادي الكبير بمسقط لضمان الحفظ السليم وسرعة تلبية طلبات المطاعم.'
                 : 'We maintain dedicated leased cold storage space within a licensed commercial facility in Al Wadi Al Kabir, Muscat, ensuring rapid fulfillment and certified food safety.'}
             </p>
           </div>
 
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
-              <Award className="w-6 h-6" />
+          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 space-y-5 hover:border-[#0e683d]/40 transition-all duration-300">
+            <div className="w-14 h-14 rounded-2xl bg-[#0e683d]/10 border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
+              <Award className="w-7 h-7" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
+            <h3 className="font-serif font-bold text-2xl text-[#0a1c3d]">
               {isArabic ? 'التزام مع قطاع الضيافة' : 'Foodservice Commitment'}
             </h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {isArabic
                 ? 'نعمل جنباً إلى جنب مع الطهاة ومدراء الأغذية لتقديم حلول توريد تلبي احتياجات القوائم المتخصصة وثبات التكلفة.'
                 : 'Dedicated to supporting culinary chefs and procurement directors with dependable specifications and transparent commercial terms.'}
@@ -152,7 +152,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="text-center">
           <Link
             href={`/${locale}/quote`}
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-md transition-colors"
+            className="inline-flex items-center justify-center px-9 py-4 rounded-xl text-sm font-bold bg-gradient-to-r from-[#c84824] to-[#b03c1b] hover:from-[#d95b36] hover:to-[#c84824] text-white shadow-xl shadow-[#c84824]/25 hover:shadow-[#c84824]/40 hover:-translate-y-0.5 transition-all"
           >
             {dict.common.requestAQuote}
           </Link>

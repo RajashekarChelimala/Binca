@@ -1,10 +1,32 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Plus_Jakarta_Sans, Playfair_Display, Cairo } from 'next/font/google';
 import { LOCALES, Locale, getDir } from '@/lib/i18n';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { getSiteSettings } from '@/lib/cms-client';
 import '@/app/globals.css';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800'],
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+  weight: ['600', '700', '800', '900'],
+});
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-cairo',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800', '900'],
+});
 
 interface RootLayoutProps {
   children: React.ReactNode;
@@ -87,8 +109,12 @@ export default async function LocaleLayout({ children, params }: RootLayoutProps
   const settings = await getSiteSettings();
 
   return (
-    <html lang={locale} dir={dir}>
-      <body className="min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased selection:bg-[#c84824] selection:text-white font-sans">
+    <html
+      lang={locale}
+      dir={dir}
+      className={`${plusJakarta.variable} ${playfair.variable} ${cairo.variable} scroll-smooth`}
+    >
+      <body className="min-h-screen flex flex-col bg-[#fbfbfd] text-stone-900 antialiased selection:bg-[#c84824] selection:text-white font-sans">
         <Header locale={locale} phone={settings.contact?.phone} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} settings={settings} />

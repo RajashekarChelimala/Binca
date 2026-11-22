@@ -57,9 +57,9 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
             <Image
               src="/images/brand/binca-logo.png"
               alt="Binca International — Enjoy Our Service"
-              width={220}
-              height={60}
-              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              width={260}
+              height={143}
+              className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-[1.02]"
               priority
             />
           </Link>

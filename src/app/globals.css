@@ -3,8 +3,9 @@
 @theme {
   --color-binca-navy: #0a1c3d;
   --color-binca-navy-dark: #050f24;
+  --color-binca-navy-midnight: #030b1e;
   --color-binca-navy-light: #132c5e;
-  --color-binca-navy-tint: #eef3fa;
+  --color-binca-navy-tint: #f0f4fa;
 
   --color-binca-green: #0e683d;
   --color-binca-green-dark: #0a4c2c;
@@ -14,6 +15,9 @@
   --color-binca-orange: #c84824;
   --color-binca-orange-hover: #b03c1b;
   --color-binca-orange-tint: #fdf2ee;
+
+  --font-sans: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
 }
 
 :root {
@@ -24,16 +28,52 @@
   --secondary: #0e683d;
 }
 
-html[dir="rtl"], [dir="rtl"] {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Tajawal', 'Cairo', sans-serif;
+/* LTR Typography - Ultra-Premium Plus Jakarta Sans & Playfair Display */
+html[dir="ltr"], [dir="ltr"] {
+  font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.011em;
 }
 
-html[dir="ltr"], [dir="ltr"] {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+/* RTL Typography - Prestigious Cairo Modern Arabic */
+html[dir="rtl"], [dir="rtl"] {
+  font-family: var(--font-cairo), 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .font-serif,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-family: var(--font-cairo), 'Cairo', sans-serif !important;
+  letter-spacing: normal !important;
 }
 
 body {
-  background-color: #f8f9fa;
+  background-color: #fbfbfd;
   color: #1e293b;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury UI Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-panel-dark {
+  background: rgba(5, 15, 36, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #c84824 0%, #e07248 50%, #c84824 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

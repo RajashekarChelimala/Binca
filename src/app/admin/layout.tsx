@@ -79,9 +79,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Image
               src="/images/brand/binca-logo.png"
               alt="Binca International"
-              width={100}
-              height={26}
-              className="h-6 w-auto object-contain"
+              width={160}
+              height={88}
+              className="h-7 w-auto object-contain"
             />
           </div>
           <span className="font-serif font-black tracking-wider text-xs uppercase text-stone-300">
@@ -110,9 +110,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Image
                 src="/images/brand/binca-logo.png"
                 alt="Binca International — Enjoy Our Service"
-                width={160}
-                height={40}
-                className="h-9 w-auto object-contain"
+                width={220}
+                height={121}
+                className="h-10 w-auto object-contain"
                 priority
               />
             </div>

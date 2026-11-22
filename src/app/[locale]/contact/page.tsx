@@ -44,11 +44,11 @@ export default async function ContactPage({ params }: ContactPageProps) {
       : settings?.businessHours?.en || 'Sunday – Thursday: 8:00 AM – 5:00 PM';
 
   return (
-    <div className="bg-stone-50 min-h-screen py-16">
+    <div className="bg-[#fbfbfd] min-h-screen py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-[#0e683d] uppercase tracking-[0.2em] mb-3">
             <span>{dict.nav.contact}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
           <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {isArabic ? 'تواصل مع مكتب التوريد التجاري في مسقط' : 'Connect With Our Muscat Supply Desk'}
           </h1>
-          <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
+          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-normal">
             {isArabic
               ? 'مكتب التوريد التجاري جاهز للإجابة على استفساراتكم حول توفر المنتجات، مواصفات التقطيع، وعروض أسعار الجملة للمطاعم والمنشآت في عمان.'
               : 'Our commercial team is ready to assist with product availability, cut parameters, standing delivery arrangements, and wholesale contracts in Oman.'}

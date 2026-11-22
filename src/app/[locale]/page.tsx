@@ -76,8 +76,8 @@ export default async function HomePage({ params }: HomePageProps) {
       />
 
       {/* 1. Hero Section */}
-      <section className="relative bg-[#0a1c3d] text-white overflow-hidden py-20 lg:py-28">
-        <div className="absolute inset-0 z-0 opacity-25">
+      <section className="relative bg-[#030b1e] text-white overflow-hidden py-24 lg:py-32 border-b border-[#0a1c3d]/60">
+        <div className="absolute inset-0 z-0 opacity-20">
           <Image
             src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80"
             alt="Cold storage food import warehouse"
@@ -85,35 +85,38 @@ export default async function HomePage({ params }: HomePageProps) {
             priority
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050f24] via-[#0a1c3d]/90 to-[#0a1c3d]/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030b1e] via-[#050f24]/90 to-[#030b1e]/70" />
         </div>
 
+        {/* Ambient Radial Glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#0e683d]/15 blur-[120px] rounded-full pointer-events-none" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center space-x-2 rtl:space-x-reverse bg-[#0e683d]/30 border border-[#14834e]/50 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-300 shadow-sm">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <div className="max-w-3xl space-y-7">
+            <div className="inline-flex items-center space-x-2.5 rtl:space-x-reverse bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold text-emerald-300 shadow-lg">
+              <span className="w-2 h-2 rounded-full bg-[#14834e] animate-pulse" />
               <span>{heroBadge}</span>
             </div>
 
-            <h1 className="font-serif font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight text-stone-50">
+            <h1 className="font-serif font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-white drop-shadow-sm">
               {heroTitle}
             </h1>
 
-            <p className="text-base sm:text-lg text-stone-200 leading-relaxed font-light">
+            <p className="text-base sm:text-xl text-stone-200 leading-relaxed font-normal max-w-2xl">
               {heroSubtitle}
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Link
                 href={`/${locale}/quote`}
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-lg hover:shadow-orange-950/40 transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-xl text-sm font-bold bg-gradient-to-r from-[#c84824] via-[#d95b36] to-[#b03c1b] text-white shadow-xl shadow-[#c84824]/25 hover:shadow-[#c84824]/40 hover:-translate-y-0.5 transition-all active:scale-[0.98]"
               >
                 <span>{dict.home.ctaPrimary}</span>
                 <ArrowIcon className="w-4 h-4 ml-2 mr-2" />
               </Link>
               <Link
                 href={`/${locale}/products`}
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-sm font-semibold bg-[#132c5e]/80 hover:bg-[#1e3a75] border border-white/20 text-stone-100 transition-colors"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/25 text-white backdrop-blur-md shadow-md hover:-translate-y-0.5 transition-all"
               >
                 {dict.home.ctaSecondary}
               </Link>
@@ -122,38 +125,46 @@ export default async function HomePage({ params }: HomePageProps) {
         </div>
       </section>
 
-      {/* 2. Key Pillars / Metrics */}
-      <section className="bg-white border-b border-stone-200 py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. Key Pillars / Metrics (Floating Luxury Bar) */}
+      <section className="-mt-12 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-[0_20px_50px_rgba(5,15,36,0.08)] p-6 sm:p-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/80 flex items-start space-x-3 rtl:space-x-reverse">
-              <Warehouse className="w-8 h-8 text-[#0a1c3d] shrink-0 mt-1" />
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-stone-200/60 flex items-start space-x-3.5 rtl:space-x-reverse group hover:-translate-y-0.5 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#0a1c3d]/10 flex items-center justify-center text-[#0a1c3d] shrink-0 mt-0.5">
+                <Warehouse className="w-6 h-6" />
+              </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0a1c3d]">{dict.home.statsYears}</h4>
-                <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'الوادي الكبير، مسقط' : 'Al Wadi Al Kabir'}</p>
+                <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsYears}</h4>
+                <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'الوادي الكبير، مسقط' : 'Al Wadi Al Kabir, Muscat'}</p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/80 flex items-start space-x-3 rtl:space-x-reverse">
-              <Thermometer className="w-8 h-8 text-[#0e683d] shrink-0 mt-1" />
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-stone-200/60 flex items-start space-x-3.5 rtl:space-x-reverse group hover:-translate-y-0.5 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#0e683d]/10 flex items-center justify-center text-[#0e683d] shrink-0 mt-0.5">
+                <Thermometer className="w-6 h-6" />
+              </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0a1c3d]">{dict.home.statsColdChain}</h4>
-                <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'تبريد وتجميد مراقب' : 'Digital Logged Storage'}</p>
+                <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsColdChain}</h4>
+                <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'حجرات مبردة مراقبة' : 'Monitored Storage'}</p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/80 flex items-start space-x-3 rtl:space-x-reverse">
-              <ShieldCheck className="w-8 h-8 text-[#c84824] shrink-0 mt-1" />
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-stone-200/60 flex items-start space-x-3.5 rtl:space-x-reverse group hover:-translate-y-0.5 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#c84824]/10 flex items-center justify-center text-[#c84824] shrink-0 mt-0.5">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0a1c3d]">{dict.home.statsSourcing}</h4>
+                <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsSourcing}</h4>
                 <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'موردون دوليون موثوقون' : 'Certified Producers'}</p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/80 flex items-start space-x-3 rtl:space-x-reverse">
-              <Truck className="w-8 h-8 text-[#0a1c3d] shrink-0 mt-1" />
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-stone-200/60 flex items-start space-x-3.5 rtl:space-x-reverse group hover:-translate-y-0.5 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#0a1c3d]/10 flex items-center justify-center text-[#0a1c3d] shrink-0 mt-0.5">
+                <Truck className="w-6 h-6" />
+              </div>
               <div>
-                <h4 className="font-bold text-sm text-[#0a1c3d]">{dict.home.statsDeliveries}</h4>
+                <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsDeliveries}</h4>
                 <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'جداول توريد للمطاعم' : 'Restaurant Supply'}</p>
               </div>
             </div>
@@ -162,41 +173,44 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
 
       {/* 3. Product Categories */}
-      <section className="py-20 bg-stone-50">
+      <section className="py-24 bg-[#fbfbfd]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="font-serif font-black text-2xl sm:text-4xl text-stone-900 tracking-tight">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#0e683d] block mb-2">
+              {isArabic ? 'قطاعات التوريد والمنتجات' : 'Commercial Food Classifications'}
+            </span>
+            <h2 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight">
               {dict.home.categoriesTitle}
             </h2>
-            <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+            <p className="mt-4 text-base text-stone-600 leading-relaxed font-normal">
               {dict.home.categoriesSubtitle}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
             {categories.map((cat) => (
               <Link
                 key={cat.slug}
                 href={`/${locale}/products?category=${cat.slug}`}
-                className="group relative h-72 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all"
+                className="group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-stone-200/80 hover:border-[#c84824]/50 hover:-translate-y-1"
               >
                 <Image
                   src={cat.imageUrl || 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'}
                   alt={isArabic ? cat.name.ar : cat.name.en}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030b1e] via-[#050f24]/50 to-transparent" />
                 <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                  <h3 className="font-serif font-bold text-xl mb-1 text-white group-hover:text-amber-400 transition-colors">
+                  <h3 className="font-serif font-bold text-2xl mb-1.5 text-white group-hover:text-[#f27449] transition-colors">
                     {isArabic ? cat.name.ar : cat.name.en}
                   </h3>
-                  <p className="text-xs text-stone-300 line-clamp-2">
+                  <p className="text-xs text-stone-300 line-clamp-2 leading-relaxed">
                     {isArabic ? cat.description.ar : cat.description.en}
                   </p>
-                  <div className="mt-3 inline-flex items-center space-x-1 rtl:space-x-reverse text-xs font-semibold text-amber-400">
+                  <div className="mt-3.5 inline-flex items-center space-x-1.5 rtl:space-x-reverse text-xs font-bold text-[#c84824] group-hover:text-white transition-colors">
                     <span>{dict.common.exploreProducts}</span>
-                    <ArrowIcon className="w-3.5 h-3.5" />
+                    <ArrowIcon className="w-3.5 h-3.5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                   </div>
                 </div>
               </Link>
@@ -207,14 +221,17 @@ export default async function HomePage({ params }: HomePageProps) {
 
       {/* 4. Featured Products Showcase */}
       {featuredProducts.length > 0 && (
-        <section className="py-20 bg-white border-t border-b border-stone-200">
+        <section className="py-24 bg-white border-t border-b border-stone-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-14 gap-4">
               <div>
-                <h2 className="font-serif font-black text-2xl sm:text-4xl text-stone-900 tracking-tight">
+                <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#0e683d] block mb-2">
+                  {isArabic ? 'تشكيلة مختارة' : 'Executive Chef Reserve'}
+                </span>
+                <h2 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight">
                   {isArabic ? 'منتجات مختارة للمطاعم' : 'Featured Commercial Selections'}
                 </h2>
-                <p className="mt-2 text-sm text-stone-600">
+                <p className="mt-3 text-base text-stone-600">
                   {isArabic
                     ? 'أبرز قطع اللحوم النيئة المطلوبة من قبل الطهاة ومسؤولي المشتريات في عمان'
                     : 'Popular raw meat and primal cuts requested by executive chefs in Oman'}
@@ -222,7 +239,7 @@ export default async function HomePage({ params }: HomePageProps) {
               </div>
               <Link
                 href={`/${locale}/products`}
-                className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-sm font-bold text-emerald-800 hover:text-emerald-950"
+                className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-sm font-bold text-[#c84824] hover:text-[#b03c1b] transition-colors"
               >
                 <span>{dict.common.exploreProducts}</span>
                 <ArrowIcon className="w-4 h-4" />
@@ -239,22 +256,22 @@ export default async function HomePage({ params }: HomePageProps) {
       )}
 
       {/* 5. Cold Storage & Chain Advantage */}
-      <section className="py-20 bg-[#0a1c3d] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="py-24 bg-[#030b1e] text-white relative overflow-hidden border-t border-[#0a1c3d]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div className="space-y-6">
-              <div className="inline-flex items-center space-x-2 rtl:space-x-reverse bg-[#0e683d] px-3.5 py-1.5 rounded-full text-xs text-white font-bold shadow-xs">
-                <Thermometer className="w-4 h-4 text-emerald-200" />
+              <div className="inline-flex items-center space-x-2.5 rtl:space-x-reverse bg-[#0e683d]/30 border border-[#14834e]/50 px-4 py-1.5 rounded-full text-xs text-emerald-300 font-bold shadow-md">
+                <Thermometer className="w-4 h-4 text-emerald-400" />
                 <span>{isArabic ? 'سلسلة تبريد معتمدة ومراقبة' : 'Certified Cold Chain Integrity'}</span>
               </div>
 
-              <h2 className="font-serif font-black text-3xl sm:text-4xl text-stone-50 leading-tight">
+              <h2 className="font-serif font-black text-3xl sm:text-5xl text-white leading-tight">
                 {isArabic
                   ? coldChainSection?.title?.ar || dict.home.coldChainTitle
                   : coldChainSection?.title?.en || dict.home.coldChainTitle}
               </h2>
 
-              <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-light">
+              <p className="text-base text-stone-300 leading-relaxed font-normal">
                 {isArabic
                   ? coldChainSection?.body?.ar || dict.home.coldChainDesc
                   : coldChainSection?.body?.en || dict.home.coldChainDesc}
@@ -262,7 +279,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
               <div className="space-y-3.5 pt-2 text-sm text-stone-200">
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <CheckCircle className="w-5 h-5 text-[#22c55e] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[#14834e] shrink-0 mt-0.5" />
                   <span>
                     {isArabic
                       ? 'مراقبة رقمية إلكترونية مستمرة لدرجات الحرارة 24/7'
@@ -270,7 +287,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   </span>
                 </div>
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <CheckCircle className="w-5 h-5 text-[#22c55e] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[#14834e] shrink-0 mt-0.5" />
                   <span>
                     {isArabic
                       ? 'حجرات تجميد وتبريد مخصصة ومستأجرة لضمان المعايير الصحية'
@@ -278,7 +295,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   </span>
                 </div>
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <CheckCircle className="w-5 h-5 text-[#22c55e] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[#14834e] shrink-0 mt-0.5" />
                   <span>
                     {isArabic
                       ? 'مركبات نقل مجهزة ومبردة لتوصيل الطلبات إلى المطابخ التجارية'
@@ -290,7 +307,7 @@ export default async function HomePage({ params }: HomePageProps) {
               <div className="pt-4">
                 <Link
                   href={`/${locale}/cold-storage`}
-                  className="inline-flex items-center space-x-2 rtl:space-x-reverse px-6 py-3 rounded-lg text-sm font-bold bg-[#c84824] text-white hover:bg-[#b03c1b] transition-colors shadow-md"
+                  className="inline-flex items-center space-x-2 rtl:space-x-reverse px-7 py-3.5 rounded-xl text-sm font-bold bg-[#c84824] text-white hover:bg-[#b03c1b] transition-all shadow-lg shadow-[#c84824]/20 hover:-translate-y-0.5"
                 >
                   <span>{isArabic ? 'معايير سلسلة التبريد' : 'View Cold Chain Standards'}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -298,7 +315,7 @@ export default async function HomePage({ params }: HomePageProps) {
               </div>
             </div>
 
-            <div className="relative h-96 lg:h-[480px] rounded-2xl overflow-hidden border border-[#132c5e] shadow-2xl">
+            <div className="relative h-96 lg:h-[500px] rounded-3xl overflow-hidden border border-[#132c5e] shadow-2xl">
               <Image
                 src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
                 alt="Cold storage facility in Muscat Oman"

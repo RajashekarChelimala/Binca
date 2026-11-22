@@ -32,19 +32,19 @@ export default async function QuotePage({ params, searchParams }: QuotePageProps
   const dict = getDictionary(locale);
 
   return (
-    <div className="bg-stone-50 min-h-screen py-16">
+    <div className="bg-[#fbfbfd] min-h-screen py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-[#0e683d] uppercase tracking-[0.2em] mb-3">
             <span>{dict.nav.requestQuote}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl lg:text-6xl text-[#0a1c3d] tracking-tight leading-tight">
             {dict.quoteForm.title}
           </h1>
-          <p className="mt-4 text-sm text-stone-600 leading-relaxed font-light">
+          <p className="mt-4 text-base text-stone-600 leading-relaxed font-normal">
             {dict.quoteForm.subtitle}
           </p>
         </div>

@@ -57,16 +57,16 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
   const activeCategory = categories.find((c) => c.slug === category);
 
   return (
-    <div className="py-12 bg-stone-50 min-h-screen">
+    <div className="py-16 bg-[#fbfbfd] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
-        <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold uppercase tracking-wider text-[#0e683d] mb-2">
+        <div className="max-w-3xl mb-12">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold uppercase tracking-[0.2em] text-[#0e683d] mb-3">
             <span>{dict.nav.products}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-4xl text-[#0a1c3d] tracking-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight">
             {activeCategory
               ? isArabic
                 ? activeCategory.name.ar
@@ -75,7 +75,7 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
                 ? 'كتالوج المنتجات المستوردة بالجملة'
                 : 'Commercial Wholesale Product Range'}
           </h1>
-          <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+          <p className="mt-4 text-base text-stone-600 leading-relaxed font-normal">
             {activeCategory
               ? isArabic
                 ? activeCategory.description.ar
@@ -87,14 +87,14 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
         </div>
 
         {/* Filter Controls & Search */}
-        <div className="bg-white rounded-xl border border-stone-200 p-4 shadow-sm mb-10 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+        <div className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm mb-12 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
           {/* Category Tabs */}
           <div className="flex items-center space-x-2 rtl:space-x-reverse overflow-x-auto pb-2 md:pb-0 text-xs font-semibold">
             <Link
               href={`/${locale}/products`}
-              className={`px-3.5 py-2 rounded-lg whitespace-nowrap transition-colors ${
+              className={`px-4 py-2.5 rounded-xl whitespace-nowrap transition-all font-bold ${
                 !category
-                  ? 'bg-[#0a1c3d] text-white shadow-sm'
+                  ? 'bg-[#0a1c3d] text-white shadow-md'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
               }`}
             >
@@ -104,9 +104,9 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
               <Link
                 key={cat.slug}
                 href={`/${locale}/products?category=${cat.slug}`}
-                className={`px-3.5 py-2 rounded-lg whitespace-nowrap transition-colors ${
+                className={`px-4 py-2.5 rounded-xl whitespace-nowrap transition-all font-bold ${
                   category === cat.slug
-                    ? 'bg-[#0a1c3d] text-white shadow-sm'
+                    ? 'bg-[#0a1c3d] text-white shadow-md'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                 }`}
               >
@@ -116,16 +116,16 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
           </div>
 
           {/* Search Bar */}
-          <form method="GET" action={`/${locale}/products`} className="relative min-w-[260px]">
+          <form method="GET" action={`/${locale}/products`} className="relative min-w-[280px]">
             {category && <input type="hidden" name="category" value={category} />}
             <input
               type="text"
               name="search"
               defaultValue={search || ''}
               placeholder={dict.common.search}
-              className="w-full pl-9 pr-4 rtl:pr-9 rtl:pl-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824]"
+              className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-2.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] bg-stone-50/50"
             />
-            <Search className="w-4 h-4 text-stone-400 absolute left-3 rtl:left-auto rtl:right-3 top-2.5" />
+            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 rtl:left-auto rtl:right-3.5 top-3" />
           </form>
         </div>
 

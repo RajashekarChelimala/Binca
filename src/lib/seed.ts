@@ -116,7 +116,7 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
           en: 'Tender carcass, primal cuts, chops, and shanks sourced from certified international pastures.',
           ar: 'ذبائح وقطع ضأن طازجة ومجمدة، ريش وفخوذ مستوردة من أفضل المراعي العالمية المعتمدة.',
         },
-        imageUrl: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1200&q=80',
         sortOrder: 2,
         isPublished: true,
       },
@@ -244,7 +244,7 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
         },
         images: [
           {
-            url: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1200&q=80',
+            url: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1200&q=80',
             altEn: 'Chilled imported lamb',
             altAr: 'لحم ضأن مستورد مبرد',
             isPrimary: true,

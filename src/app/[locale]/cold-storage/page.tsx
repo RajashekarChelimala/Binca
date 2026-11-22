@@ -44,19 +44,19 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
     : mainSection?.body?.en || 'Rather than claiming sprawling proprietary facilities, Binca International maintains dedicated leased commercial cold storage compartments within a certified, temperature-monitored facility in Al Wadi Al Kabir, Muscat, ensuring uncompromising freshness and municipal compliance.';
 
   return (
-    <div className="bg-stone-50 min-h-screen py-16">
+    <div className="bg-[#fbfbfd] min-h-screen py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-[#0e683d] uppercase tracking-[0.2em] mb-3">
             <span>{dict.nav.coldStorage}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
           </div>
-          <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
+          <h1 className="font-serif font-black text-3xl sm:text-5xl lg:text-6xl text-[#0a1c3d] tracking-tight leading-tight">
             {title}
           </h1>
-          <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
+          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed font-normal">
             {body}
           </p>
         </div>
@@ -64,27 +64,27 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
         {/* Temperature Zones Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {/* Chilled Zone */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0e683d]/40 transition-colors">
+          <div className="bg-white p-8 sm:p-10 rounded-3xl border border-stone-200/90 shadow-sm space-y-5 hover:border-[#0e683d]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0e683d] bg-[#eaf5ef] px-3 py-1 rounded-full border border-[#0e683d]/20">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0e683d] bg-[#0e683d]/10 px-3.5 py-1.5 rounded-full border border-[#0e683d]/20">
                 {isArabic ? 'منطقة التبريد' : 'Chilled Cold Room'}
               </span>
-              <span className="font-serif font-black text-2xl text-[#0e683d]">0°C to +2°C</span>
+              <span className="font-serif font-black text-2xl sm:text-3xl text-[#0e683d]">0°C to +2°C</span>
             </div>
-            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
+            <h3 className="font-serif font-bold text-2xl text-[#0a1c3d]">
               {isArabic ? 'اللحوم النيئة المبردة والذبائح' : 'Chilled Raw Meat & Fresh Carcasses'}
             </h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {isArabic
                 ? 'مخصصة للقطع المبردة الطازجة، لحوم الضأن المبردة، والريب آي والتندرلوين للحفاظ على أنسجة اللحم الطبيعية ونضارتها دون تجميد.'
                 : 'Maintained for fresh chilled primals, vacuum-packed cuts, and lamb carcasses to ensure optimal aging, moisture retention, and texture without freezing.'}
             </p>
-            <ul className="text-xs text-stone-600 space-y-2 pt-2 border-t border-stone-100">
-              <li className="flex items-center space-x-2 rtl:space-x-reverse">
+            <ul className="text-xs sm:text-sm text-stone-600 space-y-2.5 pt-3 border-t border-stone-100">
+              <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
                 <CheckCircle2 className="w-4 h-4 text-[#0e683d]" />
                 <span>{isArabic ? 'مراقبة الرطوبة والتهوية المعقمة' : 'Controlled relative humidity & positive air filtration'}</span>
               </li>
-              <li className="flex items-center space-x-2 rtl:space-x-reverse">
+              <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
                 <CheckCircle2 className="w-4 h-4 text-[#0e683d]" />
                 <span>{isArabic ? 'تجهيز سريع للطلبات اليومية' : 'Direct daily dispatch for kitchen prep shifts'}</span>
               </li>
@@ -92,27 +92,27 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
           </div>
 
           {/* Deep Freeze Zone */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#0a1c3d]/40 transition-colors">
+          <div className="bg-white p-8 sm:p-10 rounded-3xl border border-stone-200/90 shadow-sm space-y-5 hover:border-[#0a1c3d]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0a1c3d] bg-[#e8edf7] px-3 py-1 rounded-full border border-[#0a1c3d]/20">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0a1c3d] bg-[#0a1c3d]/10 px-3.5 py-1.5 rounded-full border border-[#0a1c3d]/20">
                 {isArabic ? 'منطقة التجميد العميق' : 'Deep Freeze Storage'}
               </span>
-              <span className="font-serif font-black text-2xl text-[#0a1c3d]">-18°C to -22°C</span>
+              <span className="font-serif font-black text-2xl sm:text-3xl text-[#0a1c3d]">-18°C to -22°C</span>
             </div>
-            <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">
+            <h3 className="font-serif font-bold text-2xl text-[#0a1c3d]">
               {isArabic ? 'المنتجات المجمدة والأسماك والدواجن' : 'Frozen Primals, Poultry & Seafood'}
             </h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {isArabic
                 ? 'حجرات تجميد عميق مخصصة ومستأجرة لحفظ الدواجن والمأكولات البحرية والقطع المجمدة لفترات التخزين مع الحفاظ التام على القيمة الغذائية والجودة.'
                 : 'Dedicated leased sub-zero commercial freezer space preserving bulk poultry, seafood, and frozen primals with zero crystallization breakdown.'}
             </p>
-            <ul className="text-xs text-stone-600 space-y-2 pt-2 border-t border-stone-100">
-              <li className="flex items-center space-x-2 rtl:space-x-reverse">
+            <ul className="text-xs sm:text-sm text-stone-600 space-y-2.5 pt-3 border-t border-stone-100">
+              <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
                 <CheckCircle2 className="w-4 h-4 text-[#0a1c3d]" />
                 <span>{isArabic ? 'أجهزة إنذار رقمية عند تغير الحرارة' : 'Redundant backup generators & instant telemetry alarms'}</span>
               </li>
-              <li className="flex items-center space-x-2 rtl:space-x-reverse">
+              <li className="flex items-center space-x-2.5 rtl:space-x-reverse">
                 <CheckCircle2 className="w-4 h-4 text-[#0a1c3d]" />
                 <span>{isArabic ? 'تنظيم طبلي قياسي لسهولة التتبع' : 'Standardized barcode pallet tracking'}</span>
               </li>
@@ -141,7 +141,7 @@ export default async function ColdStoragePage({ params }: ColdStoragePageProps) 
               <div className="pt-2">
                 <Link
                   href={`/${locale}/quote`}
-                  className="inline-flex items-center space-x-2 rtl:space-x-reverse px-6 py-3 rounded-lg text-xs font-bold bg-[#c84824] text-white hover:bg-[#b03c1b] transition-colors shadow"
+                  className="inline-flex items-center space-x-2 rtl:space-x-reverse px-8 py-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-[#c84824] to-[#b03c1b] hover:from-[#d95b36] hover:to-[#c84824] text-white shadow-xl shadow-[#c84824]/20 hover:-translate-y-0.5 transition-all"
                 >
                   <span>{dict.common.requestAQuote}</span>
                   <ArrowIcon className="w-3.5 h-3.5" />

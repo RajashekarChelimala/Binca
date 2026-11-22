@@ -145,9 +145,9 @@ export default function AdminLoginPage() {
             <Image
               src="/images/brand/binca-logo.png"
               alt="Binca International — Enjoy Our Service"
-              width={160}
-              height={40}
-              className="h-9 w-auto object-contain"
+              width={220}
+              height={121}
+              className="h-10 w-auto object-contain"
               priority
             />
           </div>
