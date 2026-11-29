@@ -114,10 +114,10 @@ export default function AdminMediaPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
             Cloudinary Media Library
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Store, optimize, and organize high-resolution food and cold-chain photography.
           </p>
         </div>
@@ -139,8 +139,8 @@ export default function AdminMediaPage() {
       </div>
 
       {/* Upload Box */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-4">
-        <h2 className="font-serif font-bold text-base text-stone-900">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 className="font-serif font-bold text-base text-slate-900">
           Upload New Image Asset
         </h2>
 
@@ -152,7 +152,7 @@ export default function AdminMediaPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-bold text-stone-700 uppercase mb-1">
+            <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
               Alt Text (English)
             </label>
             <input
@@ -160,12 +160,12 @@ export default function AdminMediaPage() {
               value={altEn}
               onChange={(e) => setAltEn(e.target.value)}
               placeholder="e.g. Chilled beef ribeye vacuum pack"
-              className="w-full p-2.5 rounded-lg border border-stone-300"
+              className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
           <div>
-            <label className="block font-bold text-stone-700 uppercase mb-1">
+            <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
               النص البديل (العربية)
             </label>
             <input
@@ -173,7 +173,7 @@ export default function AdminMediaPage() {
               value={altAr}
               onChange={(e) => setAltAr(e.target.value)}
               placeholder="مثال: لحم ريب آي بقري مبرد مفرغ من الهواء"
-              className="w-full p-2.5 rounded-lg border border-stone-300"
+              className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               dir="rtl"
             />
           </div>
@@ -186,7 +186,7 @@ export default function AdminMediaPage() {
             accept="image/*"
             onChange={handleFileUpload}
             disabled={uploading}
-            className="block w-full text-xs text-stone-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0a1c3d] file:text-white hover:file:bg-[#132c5e] cursor-pointer disabled:opacity-50"
+            className="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0a1c3d] file:text-white hover:file:bg-[#132c5e] cursor-pointer disabled:opacity-50"
           />
           {uploading && (
             <div className="flex items-center space-x-2 text-xs text-emerald-800 font-bold mt-2">
@@ -198,19 +198,19 @@ export default function AdminMediaPage() {
       </div>
 
       {/* Asset Grid */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
-        <h2 className="font-serif font-bold text-lg text-stone-900 mb-6">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+        <h2 className="font-serif font-bold text-lg text-slate-900 mb-6">
           Managed Media Library ({assets.length} items)
         </h2>
 
         {loading ? (
-          <div className="p-12 text-center text-xs text-stone-500">Loading media...</div>
+          <div className="p-12 text-center text-xs text-slate-500">Loading media...</div>
         ) : assets.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
             {assets.map((asset) => (
               <div
                 key={asset._id}
-                className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden shadow-sm hover:border-amber-400 transition-all flex flex-col justify-between"
+                className="group bg-stone-50 rounded-xl border border-slate-200/80 overflow-hidden shadow-sm hover:border-amber-400 transition-all flex flex-col justify-between"
               >
                 <div className="relative h-44 w-full bg-stone-100 overflow-hidden">
                   <Image
@@ -223,7 +223,7 @@ export default function AdminMediaPage() {
                 </div>
 
                 <div className="p-3.5 space-y-2 text-xs">
-                  <div className="text-[11px] font-mono text-stone-500 truncate" title={asset.publicId}>
+                  <div className="text-[11px] font-mono text-slate-500 truncate" title={asset.publicId}>
                     {asset.publicId}
                   </div>
                   <div className="flex justify-between text-[10px] text-stone-400">
@@ -232,7 +232,7 @@ export default function AdminMediaPage() {
                     <span>{Math.round(asset.bytes / 1024)} KB</span>
                   </div>
 
-                  <div className="pt-2 border-t border-stone-200 flex justify-between items-center">
+                  <div className="pt-2 border-t border-slate-200/80 flex justify-between items-center">
                     <button
                       type="button"
                       onClick={() => handleCopyUrl(asset.secureUrl, asset._id)}
@@ -265,7 +265,7 @@ export default function AdminMediaPage() {
             ))}
           </div>
         ) : (
-          <div className="p-12 text-center text-xs text-stone-500">
+          <div className="p-12 text-center text-xs text-slate-500">
             No media assets uploaded yet. Upload your first product photograph above.
           </div>
         )}

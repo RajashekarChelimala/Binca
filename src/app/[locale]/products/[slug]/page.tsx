@@ -93,23 +93,23 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="py-12 bg-stone-50 min-h-screen">
+      <div className="py-14 bg-[#fbfbfd] min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
-          <nav className="flex items-center space-x-2 rtl:space-x-reverse text-xs text-stone-500 mb-8">
-            <Link href={`/${locale}`} className="hover:text-stone-900 transition-colors">
+          <nav className="flex items-center space-x-2 rtl:space-x-reverse text-xs text-slate-500 mb-8">
+            <Link href={`/${locale}`} className="hover:text-slate-900 transition-colors">
               {dict.nav.home}
             </Link>
             <span>/</span>
-            <Link href={`/${locale}/products`} className="hover:text-stone-900 transition-colors">
+            <Link href={`/${locale}/products`} className="hover:text-slate-900 transition-colors">
               {dict.nav.products}
             </Link>
             <span>/</span>
-            <span className="text-stone-900 font-semibold truncate max-w-xs">{title}</span>
+            <span className="text-slate-900 font-semibold truncate max-w-xs">{title}</span>
           </nav>
 
           {/* Main Product Card Overview */}
-          <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm p-6 sm:p-10 mb-16">
+          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs p-6 sm:p-10 mb-16">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
               {/* Image Gallery */}
               <div className="space-y-4">

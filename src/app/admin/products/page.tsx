@@ -73,16 +73,16 @@ export default function AdminProductsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
             Commercial Products Catalog
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1">
-            Manage raw meat cuts, specifications, bilingual content, and publication status.
+          <p className="text-sm text-slate-600 mt-1">
+            Manage frozen Dim Sum, Gyoza, specifications, bilingual content, and publication status.
           </p>
         </div>
         <Link
           href="/admin/products/new"
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-sm transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Product</span>
@@ -90,15 +90,15 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filters & Search */}
-      <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
         <div className="flex items-center space-x-2 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setStatusFilter('all')}
-            className={`px-3 py-1.5 rounded-lg transition-colors ${
+            className={`px-3.5 py-2 rounded-xl transition-colors cursor-pointer ${
               statusFilter === 'all'
-                ? 'bg-[#0a1c3d] text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                ? 'bg-[#0a1c3d] text-white shadow-xs'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
             All Products
@@ -106,10 +106,10 @@ export default function AdminProductsPage() {
           <button
             type="button"
             onClick={() => setStatusFilter('published')}
-            className={`px-3 py-1.5 rounded-lg transition-colors ${
+            className={`px-3.5 py-2 rounded-xl transition-colors cursor-pointer ${
               statusFilter === 'published'
-                ? 'bg-[#0a1c3d] text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                ? 'bg-[#0a1c3d] text-white shadow-xs'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
             Published
@@ -117,10 +117,10 @@ export default function AdminProductsPage() {
           <button
             type="button"
             onClick={() => setStatusFilter('draft')}
-            className={`px-3 py-1.5 rounded-lg transition-colors ${
+            className={`px-3.5 py-2 rounded-xl transition-colors cursor-pointer ${
               statusFilter === 'draft'
-                ? 'bg-[#0a1c3d] text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                ? 'bg-[#0a1c3d] text-white shadow-xs'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
             Drafts
@@ -138,37 +138,37 @@ export default function AdminProductsPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by product name or cut..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            placeholder="Search by product name or packing..."
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
           />
-          <Search className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         </form>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-stone-500">Loading catalog...</div>
+          <div className="p-12 text-center text-xs text-slate-500">Loading catalog...</div>
         ) : products.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-50 text-stone-600 uppercase font-semibold border-b border-stone-200">
+              <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-200/80">
                 <tr>
-                  <th className="px-6 py-3.5">Product</th>
-                  <th className="px-6 py-3.5">Category</th>
-                  <th className="px-6 py-3.5">Cut / Origin</th>
-                  <th className="px-6 py-3.5">Availability</th>
-                  <th className="px-6 py-3.5">Status</th>
-                  <th className="px-6 py-3.5 text-right">Actions</th>
+                  <th className="px-6 py-4">Product</th>
+                  <th className="px-6 py-4">Category</th>
+                  <th className="px-6 py-4">Packing / Origin</th>
+                  <th className="px-6 py-4">Availability</th>
+                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-slate-100">
                 {products.map((prod) => {
                   const imgUrl =
                     prod.images?.[0]?.url ||
                     '/images/products/shumai.jpg';
                   return (
-                    <tr key={prod._id} className="hover:bg-stone-50/70 transition-colors">
+                    <tr key={prod._id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="px-6 py-4">
                         <div className="flex items-center space-x-3">
                           <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200">

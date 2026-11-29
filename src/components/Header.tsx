@@ -29,20 +29,20 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
       {/* Top Bar for B2B Trust & Direct Supply Hotline */}
       <div className="bg-[#050f24] text-stone-300 text-xs py-1.5 px-4 sm:px-8 border-b border-[#0a1c3d] flex justify-between items-center">
         <div className="flex items-center space-x-2 rtl:space-x-reverse">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#0e683d]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
           <span>{locale === 'ar' ? 'توريد تجاري بالجملة وسلسلة تبريد معتمدة — مسقط، سلطنة عمان' : 'B2B Wholesale Food Imports & Certified Cold Chain — Muscat, Oman'}</span>
         </div>
         <div className="flex items-center space-x-4 rtl:space-x-reverse">
           <a
             href={`tel:${phone.replace(/\s+/g, '')}`}
-            className="flex items-center space-x-1 rtl:space-x-reverse hover:text-[#c84824] transition-colors"
+            className="flex items-center space-x-1 rtl:space-x-reverse text-slate-200 hover:text-orange-400 transition-colors"
           >
-            <PhoneCall className="w-3 h-3 text-[#c84824]" />
+            <PhoneCall className="w-3 h-3 text-orange-400" />
             <span dir="ltr">{phone}</span>
           </a>
           <Link
             href="/admin"
-            className="text-stone-400 hover:text-stone-100 transition-colors hidden sm:inline"
+            className="text-slate-300 hover:text-white transition-colors hidden sm:inline"
           >
             {dict.nav.adminLogin}
           </Link>
@@ -70,7 +70,7 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[#0a1c3d] hover:text-[#c84824] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#c84824] hover:after:w-full after:transition-all"
+                className="text-[#0a1c3d] hover:text-[#c84824] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:start-0 after:w-0 after:h-0.5 after:bg-[#c84824] hover:after:w-full after:transition-all"
               >
                 {link.label}
               </Link>

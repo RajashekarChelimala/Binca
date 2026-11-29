@@ -119,41 +119,41 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
             Product Categories Management
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1">
-            Organize imported meats and wholesale lines into bilingual categories.
+          <p className="text-sm text-slate-600 mt-1">
+            Organize frozen Dim Sum, Gyoza, and wholesale lines into bilingual categories.
           </p>
         </div>
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors cursor-pointer"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-sm transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Category</span>
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-stone-500">Loading categories...</div>
+          <div className="p-12 text-center text-xs text-slate-500">Loading categories...</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-50 text-stone-600 uppercase font-semibold border-b border-stone-200">
+              <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-200/80">
                 <tr>
-                  <th className="px-6 py-3.5">Category</th>
-                  <th className="px-6 py-3.5">Slug</th>
-                  <th className="px-6 py-3.5">Order</th>
-                  <th className="px-6 py-3.5">Status</th>
-                  <th className="px-6 py-3.5 text-right">Actions</th>
+                  <th className="px-6 py-4">Category</th>
+                  <th className="px-6 py-4">Slug</th>
+                  <th className="px-6 py-4">Order</th>
+                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-slate-100">
                 {categories.map((cat) => (
-                  <tr key={cat._id} className="hover:bg-stone-50/70 transition-colors">
+                  <tr key={cat._id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center space-x-3">
                         {cat.imageUrl && (
@@ -202,30 +202,30 @@ export default function AdminCategoriesPage() {
 
       {/* Category Editor Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl">
-            <div className="flex justify-between items-center border-b border-stone-100 pb-3">
-              <h2 className="font-serif font-black text-xl text-stone-900">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200">
+            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <h2 className="font-serif font-bold text-xl text-slate-900">
                 {editingCategory ? 'Edit Category' : 'Create Category'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1 rounded text-stone-400 hover:text-stone-700"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {errorMsg && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-800 text-xs">
+              <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-red-800 text-xs">
                 {errorMsg}
               </div>
             )}
 
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                   Category Name (English) *
                 </label>
                 <input
@@ -241,13 +241,13 @@ export default function AdminCategoriesPage() {
                         : formData.slug,
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500"
-                  placeholder="e.g. Beef"
+                  className="w-full p-2.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  placeholder="e.g. Gyoza"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                   اسم الفئة (العربية) *
                 </label>
                 <input
@@ -257,14 +257,14 @@ export default function AdminCategoriesPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: { ...formData.name, ar: e.target.value } })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500"
-                  placeholder="مثال: لحوم الأبقار"
+                  className="w-full p-2.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  placeholder="مثال: جوزا"
                   dir="rtl"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                   URL Slug *
                 </label>
                 <input
@@ -272,27 +272,27 @@ export default function AdminCategoriesPage() {
                   required
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500"
-                  placeholder="beef"
+                  className="w-full p-2.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  placeholder="gyoza"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                   Cover Image URL
                 </label>
                 <input
                   type="text"
                   value={formData.imageUrl}
                   onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500"
+                  className="w-full p-2.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   placeholder="https://..."
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-stone-700 uppercase mb-1">
+                  <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                     Display Order
                   </label>
                   <input
@@ -301,23 +301,23 @@ export default function AdminCategoriesPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, sortOrder: parseInt(e.target.value || '0', 10) })
                     }
-                    className="w-full p-2.5 rounded-lg border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500"
+                    className="w-full p-2.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
 
-              <div className="pt-4 flex justify-end space-x-3">
+              <div className="pt-4 flex justify-end space-x-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-stone-300 text-stone-700 font-semibold"
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2 rounded-lg bg-[#c84824] hover:bg-[#b03c1b] text-white font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2 rounded-xl bg-[#c84824] hover:bg-[#b03c1b] text-white font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? 'Saving...' : 'Save Category'}
                 </button>

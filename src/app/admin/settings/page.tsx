@@ -109,10 +109,10 @@ export default function AdminSettingsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
             Global Business & SEO Settings
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Manage company details, contact information, Oman location, and default metadata.
           </p>
         </div>
@@ -146,18 +146,18 @@ export default function AdminSettingsPage() {
       )}
 
       {loading ? (
-        <div className="p-12 text-center text-xs text-stone-500">Loading settings...</div>
+        <div className="p-12 text-center text-xs text-slate-500">Loading settings...</div>
       ) : settings ? (
         <form onSubmit={handleSave} className="space-y-6">
           {/* 1. Contact & Location Information */}
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-4">
-            <h2 className="font-serif font-bold text-lg text-stone-900 border-b border-stone-100 pb-3">
+          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+            <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
               1. Business Contact & Location in Oman
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Telephone Hotline *
                 </label>
                 <input
@@ -170,13 +170,13 @@ export default function AdminSettingsPage() {
                       contact: { ...settings.contact, phone: e.target.value },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   dir="ltr"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   WhatsApp Commercial Number *
                 </label>
                 <input
@@ -189,13 +189,13 @@ export default function AdminSettingsPage() {
                       contact: { ...settings.contact, whatsapp: e.target.value },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   dir="ltr"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Public Contact Email *
                 </label>
                 <input
@@ -208,12 +208,12 @@ export default function AdminSettingsPage() {
                       contact: { ...settings.contact, email: e.target.value },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Inquiry Notification Dispatch Email *
                 </label>
                 <input
@@ -226,12 +226,12 @@ export default function AdminSettingsPage() {
                       contact: { ...settings.contact, inquiryNotificationEmail: e.target.value },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Street Address (English)
                 </label>
                 <input
@@ -246,12 +246,12 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   العنوان والشارع (العربية)
                 </label>
                 <input
@@ -266,13 +266,13 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   dir="rtl"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   City (English)
                 </label>
                 <input
@@ -287,12 +287,12 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   المدينة (العربية)
                 </label>
                 <input
@@ -307,7 +307,7 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   dir="rtl"
                 />
               </div>
@@ -315,14 +315,14 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* 2. Global SEO Defaults */}
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-4">
-            <h2 className="font-serif font-bold text-lg text-stone-900 border-b border-stone-100 pb-3">
+          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+            <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
               2. Global SEO & Social Sharing Defaults
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Default Title (English)
                 </label>
                 <input
@@ -337,12 +337,12 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   العنوان الافتراضي لمحركات البحث (العربية)
                 </label>
                 <input
@@ -357,13 +357,13 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   dir="rtl"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Default Meta Description (English)
                 </label>
                 <textarea
@@ -381,12 +381,12 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-stone-700 uppercase mb-1">
+                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1">
                   الوصف الافتراضي لمحركات البحث (العربية)
                 </label>
                 <textarea
@@ -404,7 +404,7 @@ export default function AdminSettingsPage() {
                       },
                     })
                   }
-                  className="w-full p-2.5 rounded-lg border border-stone-300"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   dir="rtl"
                 />
               </div>

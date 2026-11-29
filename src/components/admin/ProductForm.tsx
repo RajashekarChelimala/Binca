@@ -153,7 +153,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       <div className="flex items-center justify-between">
         <Link
           href="/admin/products"
-          className="inline-flex items-center space-x-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900"
+          className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Products</span>
@@ -185,14 +185,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       )}
 
       {/* 1. Basic Product Info & Category */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-sm">
-        <h2 className="font-serif font-bold text-lg text-stone-900 border-b border-stone-100 pb-3">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
           1. Names & Categorization (Bilingual)
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Product Name (English) *
             </label>
             <input
@@ -200,13 +200,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
               required
               value={formData.name.en}
               onChange={(e) => handleNameEnChange(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="e.g. Premium Beef Ribeye"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               اسم المنتج (العربية) *
             </label>
             <input
@@ -214,14 +214,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
               required
               value={formData.name.ar}
               onChange={(e) => handleNameArChange(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="مثال: ريب آي بقري فاخر"
               dir="rtl"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               URL Slug (English) *
             </label>
             <input
@@ -234,13 +234,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   slug: { ...prev.slug, en: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="premium-beef-ribeye"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               URL Slug (العربية)
             </label>
             <input
@@ -252,20 +252,20 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   slug: { ...prev.slug, ar: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="ريب-آي-بقري-فاخر"
               dir="rtl"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Product Category *
             </label>
             <select
               value={formData.categoryId}
               onChange={(e) => setFormData((prev) => ({ ...prev, categoryId: e.target.value }))}
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500 font-semibold"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 font-semibold"
             >
               {categories.map((c) => (
                 <option key={c._id} value={c._id}>
@@ -276,7 +276,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Availability Status
             </label>
             <select
@@ -287,7 +287,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   availabilityStatus: e.target.value as ProductFormData['availabilityStatus'],
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500 font-semibold"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 font-semibold"
             >
               <option value="in_stock">In Stock (موجود بالمخزن)</option>
               <option value="upon_request">Available Upon Request (متاح عند الطلب)</option>
@@ -300,7 +300,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         {/* Descriptions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Description (English)
             </label>
             <textarea
@@ -312,13 +312,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   description: { ...prev.description, en: e.target.value },
                 }))
               }
-              className="w-full p-3 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full p-3 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="Commercial description for restaurant buyers and chefs..."
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               الوصف (العربية)
             </label>
             <textarea
@@ -330,7 +330,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   description: { ...prev.description, ar: e.target.value },
                 }))
               }
-              className="w-full p-3 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full p-3 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="وصف تجاري لمسؤولي المشتريات والطهاة..."
               dir="rtl"
             />
@@ -339,14 +339,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       </div>
 
       {/* 2. Commercial Parameters (Cut, Origin, Packaging) */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-sm">
-        <h2 className="font-serif font-bold text-lg text-stone-900 border-b border-stone-100 pb-3">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
           2. Cut, Sourcing & Packaging Details
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Cut / Form (English)
             </label>
             <input
@@ -358,13 +358,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   cutForm: { ...prev.cutForm, en: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="e.g. Whole Primal / Trimmed"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               نوع القطع / الشكل (العربية)
             </label>
             <input
@@ -376,14 +376,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   cutForm: { ...prev.cutForm, ar: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="مثال: قطع رئيسية كاملة"
               dir="rtl"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Country of Origin (English)
             </label>
             <input
@@ -395,13 +395,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   originCountry: { ...prev.originCountry, en: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="e.g. Australia, Brazil, New Zealand"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               بلد المنشأ (العربية)
             </label>
             <input
@@ -413,14 +413,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   originCountry: { ...prev.originCountry, ar: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="مثال: أستراليا، البرازيل، نيوزيلندا"
               dir="rtl"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
               Packaging & Cold Storage Specs (English)
             </label>
             <input
@@ -432,7 +432,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                   packagingStorage: { ...prev.packagingStorage, en: e.target.value },
                 }))
               }
-              className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+              className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
               placeholder="e.g. Vacuum packed, 18-20kg master carton, stored at 0°C to 2°C"
             />
           </div>
@@ -440,13 +440,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       </div>
 
       {/* 3. Primary Image URL */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-sm">
-        <h2 className="font-serif font-bold text-lg text-stone-900 border-b border-stone-100 pb-3">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-6 shadow-sm">
+        <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
           3. Product Imagery
         </h2>
 
         <div>
-          <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             Primary Image URL (Cloudinary or Direct Hosted Image) *
           </label>
           <input
@@ -459,16 +459,16 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 images: [{ ...prev.images[0], url: e.target.value, isPrimary: true }],
               }))
             }
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:ring-2 focus:ring-amber-500"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
             placeholder="https://res.cloudinary.com/... or https://images.unsplash.com/..."
           />
         </div>
       </div>
 
       {/* 4. Specifications List Builder */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="flex justify-between items-center border-b border-stone-100 pb-3">
-          <h2 className="font-serif font-bold text-lg text-stone-900">
+          <h2 className="font-serif font-bold text-lg text-slate-900">
             4. Detailed Specifications Table
           </h2>
           <button
@@ -485,10 +485,10 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
           {formData.specifications.map((spec, idx) => (
             <div
               key={idx}
-              className="p-4 bg-stone-50 rounded-xl border border-stone-200 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+              className="p-4 bg-stone-50 rounded-xl border border-slate-200/80 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
             >
               <div>
-                <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 mb-1">
                   Label (English)
                 </label>
                 <input
@@ -499,13 +499,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                     newSpecs[idx].labelEn = e.target.value;
                     setFormData({ ...formData, specifications: newSpecs });
                   }}
-                  className="w-full p-2 text-xs rounded border border-stone-300"
+                  className="w-full p-2 text-xs rounded border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   placeholder="e.g. Storage"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 mb-1">
                   Value (English)
                 </label>
                 <input
@@ -516,13 +516,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                     newSpecs[idx].valueEn = e.target.value;
                     setFormData({ ...formData, specifications: newSpecs });
                   }}
-                  className="w-full p-2 text-xs rounded border border-stone-300"
+                  className="w-full p-2 text-xs rounded border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   placeholder="e.g. 0°C Chilled"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                <label className="block text-[11px] font-bold text-slate-600 mb-1">
                   المسمى (العربية)
                 </label>
                 <input
@@ -533,7 +533,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                     newSpecs[idx].labelAr = e.target.value;
                     setFormData({ ...formData, specifications: newSpecs });
                   }}
-                  className="w-full p-2 text-xs rounded border border-stone-300"
+                  className="w-full p-2 text-xs rounded border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                   placeholder="مثال: التخزين"
                   dir="rtl"
                 />
@@ -541,7 +541,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
 
               <div className="flex items-center space-x-2">
                 <div className="flex-1">
-                  <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
                     القيمة (العربية)
                   </label>
                   <input
@@ -552,7 +552,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                       newSpecs[idx].valueAr = e.target.value;
                       setFormData({ ...formData, specifications: newSpecs });
                     }}
-                    className="w-full p-2 text-xs rounded border border-stone-300"
+                    className="w-full p-2 text-xs rounded border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                     placeholder="مثال: 0° مئوية مبرد"
                     dir="rtl"
                   />
@@ -571,8 +571,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       </div>
 
       {/* 5. Publishing Controls */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4 shadow-sm">
-        <h2 className="font-serif font-bold text-lg text-stone-900 border-b border-stone-100 pb-3">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-4 shadow-sm">
+        <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
           5. Publication & Visibility
         </h2>
 
@@ -584,7 +584,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
               onChange={(e) => setFormData({ ...formData, isPublished: e.target.checked })}
               className="w-4 h-4 text-[#c84824] rounded border-stone-300 focus:ring-[#c84824]"
             />
-            <span className="text-xs font-bold text-stone-800">
+            <span className="text-xs font-bold text-slate-800">
               Published to Public Website
             </span>
           </label>
@@ -596,7 +596,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
               onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
               className="w-4 h-4 text-[#c84824] rounded border-stone-300 focus:ring-[#c84824]"
             />
-            <span className="text-xs font-bold text-stone-800">
+            <span className="text-xs font-bold text-slate-800">
               Featured on Homepage Showcase
             </span>
           </label>

@@ -74,11 +74,11 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
   ];
 
   return (
-    <div className="bg-stone-50 min-h-screen py-16">
+    <div className="bg-[#fbfbfd] min-h-screen py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-semibold text-[#0e683d] uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-[#0e683d] uppercase tracking-[0.2em] mb-3">
             <span>{dict.nav.industries}</span>
             <span>•</span>
             <span>{dict.common.bincaInternational}</span>
@@ -86,7 +86,7 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
           <h1 className="font-serif font-black text-3xl sm:text-5xl text-[#0a1c3d] tracking-tight leading-tight">
             {title}
           </h1>
-          <p className="mt-4 text-base text-stone-600 leading-relaxed font-light">
+          <p className="mt-4 text-base text-slate-600 leading-relaxed font-normal">
             {body}
           </p>
         </div>
@@ -98,17 +98,17 @@ export default async function IndustriesPage({ params }: IndustriesPageProps) {
             return (
               <div
                 key={i}
-                className="bg-white p-8 sm:p-10 rounded-2xl border border-stone-200 shadow-sm space-y-4 hover:border-[#c84824] transition-colors"
+                className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/80 shadow-xs space-y-4 hover:border-[#c84824]/60 hover:shadow-md transition-all"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#eaf5ef] border border-[#0e683d]/20 flex items-center justify-center text-[#0e683d]">
                   <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-serif font-bold text-xl text-[#0a1c3d]">{seg.title}</h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{seg.desc}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{seg.desc}</p>
                 <div className="pt-2">
                   <Link
                     href={`/${locale}/quote`}
-                    className="inline-flex items-center space-x-1 rtl:space-x-reverse text-xs font-bold text-[#c84824] hover:text-[#b03c1b]"
+                    className="inline-flex items-center space-x-1.5 rtl:space-x-reverse text-xs font-bold text-[#c84824] hover:text-[#b03c1b]"
                   >
                     <span>{dict.common.requestAQuote}</span>
                     <ArrowIcon className="w-3.5 h-3.5" />

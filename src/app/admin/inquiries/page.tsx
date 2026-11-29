@@ -148,7 +148,7 @@ function InquiriesManager() {
     contacted: 'bg-blue-100 text-blue-800 border-blue-300',
     quotation_sent: 'bg-amber-100 text-amber-800 border-amber-300',
     converted: 'bg-purple-100 text-purple-800 border-purple-300',
-    closed: 'bg-stone-200 text-stone-700 border-stone-300',
+    closed: 'bg-stone-200 text-slate-700 border-stone-300',
   };
 
   return (
@@ -156,10 +156,10 @@ function InquiriesManager() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
             Commercial Inquiries CRM
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Track quotation requests, assign customer statuses, and log internal notes.
           </p>
         </div>
@@ -178,7 +178,7 @@ function InquiriesManager() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
         {/* Status Tabs */}
         <div className="flex items-center space-x-1.5 overflow-x-auto text-xs font-semibold">
           {['all', 'new', 'contacted', 'quotation_sent', 'converted', 'closed'].map((st) => (
@@ -189,7 +189,7 @@ function InquiriesManager() {
               className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors uppercase text-[11px] ${
                 statusFilter === st
                   ? 'bg-[#0a1c3d] text-white font-bold'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                  : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
               }`}
             >
               {st.replace('_', ' ')}
@@ -204,20 +204,20 @@ function InquiriesManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by company, customer, phone..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
           />
           <Search className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
         </form>
       </div>
 
       {/* Main Table */}
-      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-stone-500">Loading inquiries...</div>
+          <div className="p-12 text-center text-xs text-slate-500">Loading inquiries...</div>
         ) : inquiries.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-50 text-stone-600 uppercase font-semibold border-b border-stone-200">
+              <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-200/80">
                 <tr>
                   <th className="px-6 py-3.5">Company / Customer</th>
                   <th className="px-6 py-3.5">Contact Details</th>
@@ -227,24 +227,24 @@ function InquiriesManager() {
                   <th className="px-6 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-slate-100">
                 {inquiries.map((inq) => (
-                  <tr key={inq._id} className="hover:bg-stone-50/70 transition-colors">
+                  <tr key={inq._id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="font-bold text-stone-900">{inq.companyName}</div>
-                      <div className="text-[11px] text-stone-500">{inq.customerName}</div>
+                      <div className="font-bold text-slate-900">{inq.companyName}</div>
+                      <div className="text-[11px] text-slate-500">{inq.customerName}</div>
                       <div className="text-[10px] text-emerald-800 font-medium">{inq.countryOrArea}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-stone-800">{inq.phone}</div>
-                      <div className="text-[11px] text-stone-500">{inq.email}</div>
+                      <div className="font-medium text-slate-800">{inq.phone}</div>
+                      <div className="text-[11px] text-slate-500">{inq.email}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-bold text-stone-800">
+                      <div className="font-bold text-slate-800">
                         {inq.productOrCategoryInterest || 'General Inquiry'}
                       </div>
                       {inq.estimatedQuantity && (
-                        <div className="text-[11px] text-stone-500">
+                        <div className="text-[11px] text-slate-500">
                           Qty: {inq.estimatedQuantity}
                         </div>
                       )}
@@ -258,7 +258,7 @@ function InquiriesManager() {
                         {inq.status.replace('_', ' ')}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-stone-500 whitespace-nowrap">
+                    <td className="px-6 py-4 text-slate-500 whitespace-nowrap">
                       {new Date(inq.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
@@ -283,7 +283,7 @@ function InquiriesManager() {
             </table>
           </div>
         ) : (
-          <div className="p-12 text-center text-xs text-stone-500">
+          <div className="p-12 text-center text-xs text-slate-500">
             No inquiries match your criteria.
           </div>
         )}
@@ -293,58 +293,58 @@ function InquiriesManager() {
       {selectedInquiry && (
         <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex justify-end">
           <div className="w-full max-w-xl bg-white h-full shadow-2xl overflow-y-auto p-6 sm:p-8 space-y-6">
-            <div className="flex justify-between items-center border-b border-stone-200 pb-4">
+            <div className="flex justify-between items-center border-b border-slate-200/80 pb-4">
               <div>
                 <span className="text-xs uppercase tracking-wider font-semibold text-emerald-800 block">
                   Inquiry Review
                 </span>
-                <h2 className="font-serif font-black text-xl text-stone-900">
+                <h2 className="font-serif font-black text-xl text-slate-900">
                   {selectedInquiry.companyName}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedInquiry(null)}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100"
+                className="p-1.5 rounded-lg text-stone-400 hover:text-slate-700 hover:bg-stone-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Customer Details Box */}
-            <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-2 text-xs">
+            <div className="bg-stone-50 p-4 rounded-xl border border-slate-200/80 space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-stone-500">Contact Person:</span>
-                <span className="font-bold text-stone-900">{selectedInquiry.customerName}</span>
+                <span className="text-slate-500">Contact Person:</span>
+                <span className="font-bold text-slate-900">{selectedInquiry.customerName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Email:</span>
+                <span className="text-slate-500">Email:</span>
                 <a href={`mailto:${selectedInquiry.email}`} className="text-emerald-800 font-semibold hover:underline">
                   {selectedInquiry.email}
                 </a>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Telephone / WhatsApp:</span>
+                <span className="text-slate-500">Telephone / WhatsApp:</span>
                 <a href={`tel:${selectedInquiry.phone}`} className="text-emerald-800 font-semibold hover:underline">
                   {selectedInquiry.phone}
                 </a>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Area:</span>
-                <span className="font-medium text-stone-800">{selectedInquiry.countryOrArea}</span>
+                <span className="text-slate-500">Area:</span>
+                <span className="font-medium text-slate-800">{selectedInquiry.countryOrArea}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Submitted:</span>
-                <span className="text-stone-600">{new Date(selectedInquiry.createdAt).toLocaleString()}</span>
+                <span className="text-slate-500">Submitted:</span>
+                <span className="text-slate-600">{new Date(selectedInquiry.createdAt).toLocaleString()}</span>
               </div>
             </div>
 
             {/* Requested Product / Requirements */}
             <div className="space-y-2 text-xs">
-              <span className="font-bold uppercase tracking-wider text-stone-700 block">
+              <span className="font-bold uppercase tracking-wider text-slate-700 block">
                 Requirements & Request Body
               </span>
-              <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2 text-stone-800">
+              <div className="p-4 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2 text-slate-800">
                 <p>
                   <strong>Product / Interest:</strong> {selectedInquiry.productOrCategoryInterest || 'None specified'}
                 </p>
@@ -360,7 +360,7 @@ function InquiriesManager() {
                 )}
                 <div className="pt-2 border-t border-amber-200/60">
                   <strong>Customer Message:</strong>
-                  <p className="mt-1 whitespace-pre-wrap leading-relaxed text-stone-700">
+                  <p className="mt-1 whitespace-pre-wrap leading-relaxed text-slate-700">
                     {selectedInquiry.message}
                   </p>
                 </div>
@@ -368,17 +368,17 @@ function InquiriesManager() {
             </div>
 
             {/* CRM Status & Notes Editor */}
-            <div className="space-y-4 pt-2 border-t border-stone-200 text-xs">
-              <span className="font-bold uppercase tracking-wider text-stone-800 block">
+            <div className="space-y-4 pt-2 border-t border-slate-200/80 text-xs">
+              <span className="font-bold uppercase tracking-wider text-slate-800 block">
                 Update Status & Record Audit Note
               </span>
 
               <div>
-                <label className="block text-stone-600 font-semibold mb-1">Inquiry Status</label>
+                <label className="block text-slate-600 font-semibold mb-1">Inquiry Status</label>
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-xs font-semibold focus:ring-2 focus:ring-amber-500"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-xs font-semibold focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="new">NEW (Unreviewed)</option>
                   <option value="contacted">CONTACTED (Follow-up Initiated)</option>
@@ -389,7 +389,7 @@ function InquiriesManager() {
               </div>
 
               <div>
-                <label className="block text-stone-600 font-semibold mb-1">
+                <label className="block text-slate-600 font-semibold mb-1">
                   Status Change Note (Added to Audit Trail)
                 </label>
                 <input
@@ -397,12 +397,12 @@ function InquiriesManager() {
                   value={statusNote}
                   onChange={(e) => setStatusNote(e.target.value)}
                   placeholder="e.g., Called restaurant manager, sent price sheet for 500kg Ribeye"
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-xs focus:ring-2 focus:ring-amber-500"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block text-stone-600 font-semibold mb-1">
+                <label className="block text-slate-600 font-semibold mb-1">
                   Internal Notes & Account History
                 </label>
                 <textarea
@@ -410,7 +410,7 @@ function InquiriesManager() {
                   value={internalNotes}
                   onChange={(e) => setInternalNotes(e.target.value)}
                   placeholder="Record customer preferences, target cuts, standing schedule notes..."
-                  className="w-full p-2.5 rounded-lg border border-stone-300 text-xs focus:ring-2 focus:ring-amber-500"
+                  className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 text-xs focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
@@ -426,17 +426,17 @@ function InquiriesManager() {
 
             {/* Audit Trail History */}
             {selectedInquiry.statusHistory && selectedInquiry.statusHistory.length > 0 && (
-              <div className="pt-4 border-t border-stone-200 text-xs space-y-2">
-                <span className="font-bold text-stone-700 block">Status Change History</span>
+              <div className="pt-4 border-t border-slate-200/80 text-xs space-y-2">
+                <span className="font-bold text-slate-700 block">Status Change History</span>
                 <div className="space-y-2">
                   {selectedInquiry.statusHistory.map((h, i) => (
                     <div key={i} className="p-2.5 bg-stone-50 rounded-lg border border-stone-100 text-[11px]">
-                      <div className="flex justify-between font-bold text-stone-800">
+                      <div className="flex justify-between font-bold text-slate-800">
                         <span className="uppercase">{h.status.replace('_', ' ')}</span>
                         <span className="text-stone-400 font-normal">{new Date(h.timestamp).toLocaleString()}</span>
                       </div>
-                      <div className="text-stone-500 mt-0.5">By: {h.changedBy}</div>
-                      {h.note && <div className="text-stone-700 italic mt-1">{h.note}</div>}
+                      <div className="text-slate-500 mt-0.5">By: {h.changedBy}</div>
+                      {h.note && <div className="text-slate-700 italic mt-1">{h.note}</div>}
                     </div>
                   ))}
                 </div>
@@ -451,7 +451,7 @@ function InquiriesManager() {
 
 export default function AdminInquiriesPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-stone-500">Loading inquiries...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500">Loading inquiries...</div>}>
       <InquiriesManager />
     </Suspense>
   );

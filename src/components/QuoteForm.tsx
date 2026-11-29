@@ -105,7 +105,7 @@ export function QuoteForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6">
+    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
       {errorMsg && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start space-x-3 rtl:space-x-reverse text-red-800 text-sm">
           <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
@@ -116,7 +116,7 @@ export function QuoteForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.fullName} <span className="text-red-500">*</span>
           </label>
           <input
@@ -124,14 +124,14 @@ export function QuoteForm({
             required
             value={formData.customerName}
             onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'مثال: أحمد المعمري' : 'e.g. John Smith'}
           />
         </div>
 
         {/* Company / Restaurant Name */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.companyName} <span className="text-red-500">*</span>
           </label>
           <input
@@ -139,14 +139,14 @@ export function QuoteForm({
             required
             value={formData.companyName}
             onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'اسم المطعم أو المنشأة' : 'e.g. Grand Muscat Hotel & Kitchen'}
           />
         </div>
 
         {/* Business Email */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.businessEmail} <span className="text-red-500">*</span>
           </label>
           <input
@@ -154,14 +154,14 @@ export function QuoteForm({
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder="procurement@company.com"
           />
         </div>
 
         {/* Telephone / WhatsApp */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.phone} <span className="text-red-500">*</span>
           </label>
           <input
@@ -169,7 +169,7 @@ export function QuoteForm({
             required
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder="+968 9XXXXXXX"
             dir="ltr"
           />
@@ -177,56 +177,56 @@ export function QuoteForm({
 
         {/* Area / City */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.area}
           </label>
           <input
             type="text"
             value={formData.countryOrArea}
             onChange={(e) => setFormData({ ...formData, countryOrArea: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'مسقط، صحار، صلالة، إلخ' : 'Muscat, Sohar, Salalah, etc.'}
           />
         </div>
 
         {/* Product / Category Interest */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.productInterest}
           </label>
           <input
             type="text"
             value={formData.productOrCategoryInterest}
             onChange={(e) => setFormData({ ...formData, productOrCategoryInterest: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={locale === 'ar' ? 'لحوم بقر، ضأن، دواجن، مأكولات بحرية' : 'Beef Ribeye, Lamb Carcass, Poultry, etc.'}
           />
         </div>
 
         {/* Estimated Volume */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.quantity}
           </label>
           <input
             type="text"
             value={formData.estimatedQuantity}
             onChange={(e) => setFormData({ ...formData, estimatedQuantity: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={dict.quoteForm.quantityPlaceholder}
           />
         </div>
 
         {/* Preferred Packaging */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
             {dict.quoteForm.packaging}
           </label>
           <input
             type="text"
             value={formData.preferredPackaging}
             onChange={(e) => setFormData({ ...formData, preferredPackaging: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
             placeholder={dict.quoteForm.packagingPlaceholder}
           />
         </div>
@@ -234,7 +234,7 @@ export function QuoteForm({
 
       {/* Message */}
       <div>
-        <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
           {dict.quoteForm.message} <span className="text-red-500">*</span>
         </label>
         <textarea
@@ -242,13 +242,13 @@ export function QuoteForm({
           rows={4}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full px-4 py-3 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+          className="w-full px-4 py-3 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
           placeholder={dict.quoteForm.messagePlaceholder}
         />
       </div>
 
       {/* Privacy Consent */}
-      <div className="flex items-start space-x-3 rtl:space-x-reverse text-xs text-stone-600">
+      <div className="flex items-start space-x-3 rtl:space-x-reverse text-xs text-slate-600">
         <input
           type="checkbox"
           id="consentPrivacy"
