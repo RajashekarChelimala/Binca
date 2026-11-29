@@ -2,16 +2,16 @@
 
 import { Suspense, useState } from 'react';
 import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { ShieldCheck, Lock, Mail, Loader2, AlertCircle } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { ShieldCheck, Lock, Mail, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get('redirect') || '/admin';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -50,53 +50,76 @@ function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-8 space-y-5">
+    <form onSubmit={handleSubmit} className="p-8 sm:p-9 space-y-5 bg-white">
       {errorMsg && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-3.5 flex items-start space-x-2.5 text-xs text-red-800">
+        <div
+          role="alert"
+          className="bg-red-50 border border-red-200 rounded-xl p-3.5 flex items-start space-x-2.5 text-xs font-medium text-red-800"
+        >
           <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+        <label
+          htmlFor="admin-email"
+          className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2"
+        >
           Administrator Email
         </label>
         <div className="relative">
           <input
+            id="admin-email"
+            name="email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
+            className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0a1c3d]/20 focus:border-[#0a1c3d] transition-colors"
             placeholder="admin@bincainternational.com"
           />
-          <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
+          <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3 pointer-events-none" />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+        <label
+          htmlFor="admin-password"
+          className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2"
+        >
           Master Password
         </label>
         <div className="relative">
           <input
-            type="password"
+            id="admin-password"
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c84824] focus:border-[#c84824]"
-            placeholder="••••••••••••"
+            className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0a1c3d]/20 focus:border-[#0a1c3d] transition-colors"
+            placeholder="Enter your password"
           />
-          <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
+          <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3 pointer-events-none" />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            className="absolute right-3 top-2.5 p-0.5 text-slate-500 hover:text-slate-800 focus:outline-none cursor-pointer"
+          >
+            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 
-      <div className="pt-2">
+      <div className="pt-1">
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 rounded-lg text-sm font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white transition-colors shadow-md disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
+          className="w-full py-3 rounded-xl text-sm font-semibold bg-[#c84824] hover:bg-[#b03c1b] text-white transition-all shadow-sm hover:shadow disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
         >
           {loading ? (
             <>
@@ -110,24 +133,28 @@ function LoginForm() {
       </div>
 
       {/* Demo Credentials Quick-Fill Helper */}
-      <div className="bg-stone-50 border border-stone-200 rounded-lg p-3 text-xs text-stone-600 space-y-1.5">
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
         <div className="flex justify-between items-center">
-          <span className="font-bold text-stone-800">Sample Credentials:</span>
+          <span className="font-semibold text-slate-900">Sample Credentials</span>
           <button
             type="button"
             onClick={handleFillDemo}
-            className="text-[11px] font-bold text-[#0e683d] hover:text-[#0a1c3d] underline cursor-pointer"
+            className="text-xs font-semibold text-[#0e683d] hover:text-[#0a4c2c] underline underline-offset-2 cursor-pointer"
           >
             Auto-fill
           </button>
         </div>
-        <div className="font-mono text-[11px] text-stone-700 select-all">
-          <div>Email: <strong>admin@bincainternational.com</strong></div>
-          <div>Password: <strong>BincaOman2026!Secure</strong></div>
+        <div className="font-mono text-[11px] text-slate-700 select-all space-y-0.5">
+          <div>
+            Email: <strong className="text-slate-900">admin@bincainternational.com</strong>
+          </div>
+          <div>
+            Password: <strong className="text-slate-900">BincaOman2026!Secure</strong>
+          </div>
         </div>
       </div>
 
-      <div className="pt-4 text-center border-t border-stone-100 flex items-center justify-center space-x-2 text-xs text-stone-400">
+      <div className="pt-4 text-center border-t border-slate-100 flex items-center justify-center space-x-2 text-xs font-medium text-slate-600">
         <ShieldCheck className="w-4 h-4 text-[#0e683d]" />
         <span>Encrypted Server-Side Session Auth</span>
       </div>
@@ -137,11 +164,11 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen bg-[#050f24] flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#132c5e] overflow-hidden">
+    <div className="min-h-screen bg-[#030b1e] flex flex-col justify-center items-center p-4 sm:p-6">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
         {/* Header */}
-        <div className="bg-[#050f24] p-8 text-center text-white space-y-3 border-b border-[#132c5e]">
-          <div className="bg-white rounded-xl p-3 inline-block shadow-md">
+        <div className="bg-[#050f24] px-8 py-7 text-center text-white space-y-3 border-b border-white/10">
+          <div className="bg-white rounded-xl px-4 py-2.5 inline-block shadow-sm">
             <Image
               src="/images/brand/binca-logo.png"
               alt="Binca International — Enjoy Our Service"
@@ -151,12 +178,18 @@ export default function AdminLoginPage() {
               priority
             />
           </div>
-          <p className="text-xs text-[#0e683d] font-bold uppercase tracking-wider">
+          <p className="text-[11px] text-emerald-300 font-semibold uppercase tracking-[0.18em]">
             Commercial Admin CMS Portal
           </p>
         </div>
 
-        <Suspense fallback={<div className="p-8 text-center text-xs text-stone-500">Loading portal...</div>}>
+        <Suspense
+          fallback={
+            <div className="p-8 text-center text-xs font-medium text-slate-600 bg-white">
+              Loading portal...
+            </div>
+          }
+        >
           <LoginForm />
         </Suspense>
       </div>

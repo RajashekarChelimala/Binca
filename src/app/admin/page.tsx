@@ -73,25 +73,25 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Title */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-2 border-b border-slate-200/80">
         <div>
-          <h1 className="font-serif font-black text-2xl sm:text-3xl text-stone-900 tracking-tight">
-            Commercial Overview & Operations
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+            Commercial Overview &amp; Operations
           </h1>
-          <p className="text-xs sm:text-sm text-stone-500 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Real-time inquiries, catalog publication status, and operational metrics.
           </p>
         </div>
         <div className="flex items-center space-x-3">
           <Link
             href="/admin/products/new"
-            className="px-4 py-2 rounded-lg text-xs font-bold bg-[#0a1c3d] hover:bg-[#132c5e] text-white shadow transition-colors"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#0a1c3d] hover:bg-[#132c5e] text-white shadow-sm transition-colors"
           >
             + Add New Product
           </Link>
           <Link
             href="/admin/inquiries"
-            className="px-4 py-2 rounded-lg text-xs font-bold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow transition-colors"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#c84824] hover:bg-[#b03c1b] text-white shadow-sm transition-colors"
           >
             View All Inquiries
           </Link>
@@ -100,53 +100,53 @@ export default function AdminDashboardPage() {
 
       {/* Primary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
-          <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+          <div className="flex justify-between items-center text-xs font-semibold uppercase tracking-wider text-slate-500">
             <span>Total Inquiries</span>
             <Inbox className="w-4 h-4 text-[#0a1c3d]" />
           </div>
-          <div className="text-3xl font-serif font-black text-stone-900">
+          <div className="text-3xl font-serif font-bold text-slate-900">
             {loading ? '...' : stats?.totalInquiries ?? 0}
           </div>
-          <div className="text-xs text-[#0e683d] font-semibold flex items-center space-x-1">
+          <div className="text-xs text-[#0e683d] font-semibold flex items-center space-x-1.5">
             <TrendingUp className="w-3.5 h-3.5" />
             <span>{stats?.newInquiries ?? 0} new waiting review</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
-          <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+          <div className="flex justify-between items-center text-xs font-semibold uppercase tracking-wider text-slate-500">
             <span>Active Products</span>
             <Package className="w-4 h-4 text-[#0a1c3d]" />
           </div>
-          <div className="text-3xl font-serif font-black text-stone-900">
+          <div className="text-3xl font-serif font-bold text-slate-900">
             {loading ? '...' : stats?.publishedProducts ?? 0}
           </div>
-          <div className="text-xs text-stone-500">
+          <div className="text-xs text-slate-600">
             {stats?.draftProducts ?? 0} drafts unpublished
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
-          <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+          <div className="flex justify-between items-center text-xs font-semibold uppercase tracking-wider text-slate-500">
             <span>Product Categories</span>
             <Layers className="w-4 h-4 text-[#0a1c3d]" />
           </div>
-          <div className="text-3xl font-serif font-black text-stone-900">
+          <div className="text-3xl font-serif font-bold text-slate-900">
             {loading ? '...' : stats?.totalCategories ?? 0}
           </div>
-          <div className="text-xs text-stone-500">B2B product classifications</div>
+          <div className="text-xs text-slate-600">B2B product classifications</div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-2">
-          <div className="flex justify-between items-center text-xs font-semibold uppercase text-stone-500">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+          <div className="flex justify-between items-center text-xs font-semibold uppercase tracking-wider text-slate-500">
             <span>Media Library</span>
             <ImageIcon className="w-4 h-4 text-[#0a1c3d]" />
           </div>
-          <div className="text-3xl font-serif font-black text-stone-900">
+          <div className="text-3xl font-serif font-bold text-slate-900">
             {loading ? '...' : stats?.totalMediaAssets ?? 0}
           </div>
-          <div className="text-xs text-stone-500">Cloudinary managed assets</div>
+          <div className="text-xs text-slate-600">Cloudinary managed assets</div>
         </div>
       </div>
 
