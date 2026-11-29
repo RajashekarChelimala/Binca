@@ -47,7 +47,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       description: { en: '', ar: '' },
       images: [
         {
-          url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+          url: '/images/products/shumai.jpg',
           altEn: '',
           altAr: '',
           isPrimary: true,

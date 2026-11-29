@@ -76,7 +76,7 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: settings.seoDefaults?.ogImageUrl || 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+          url: settings.seoDefaults?.ogImageUrl || '/images/products/shumai.jpg',
           width: 1200,
           height: 630,
           alt: title,

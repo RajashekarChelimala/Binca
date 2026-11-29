@@ -14,7 +14,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized to trigger database seed' }, { status: 401 });
     }
 
-    const result = await seedInitialData(false);
+    const force = request.nextUrl.searchParams.get('force') === 'true';
+    const result = await seedInitialData(force);
     return NextResponse.json({ success: true, ...result });
   } catch (error: unknown) {
     console.error('Seed error:', error);

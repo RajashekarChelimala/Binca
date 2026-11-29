@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
       console.warn('Cloudinary not configured. Generating simulated local asset for dev.');
       uploadResult = {
         publicId: `binca_local_${Date.now()}`,
-        secureUrl: `https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80`,
+        secureUrl: `/images/products/shumai.jpg`,
         format: file.type.split('/')[1] || 'jpg',
         bytes: buffer.byteLength,
         width: 1200,

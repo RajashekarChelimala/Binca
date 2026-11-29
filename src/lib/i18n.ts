@@ -212,7 +212,7 @@ export const dictionaries: Record<Locale, Translations> = {
       statsDeliveries: 'Scheduled Commercial Supply',
       categoriesTitle: 'Wholesale Product Range',
       categoriesSubtitle:
-        'Internationally sourced raw meat cuts and specialized food products handled under strict food safety and cold storage standards.',
+        'Authentic frozen Dim Sum, Gyoza, Shumai, Hargao, Momos, and Prawn Tempura maintained under strict cold-storage standards.',
       coldChainTitle: 'Certified Cold Chain & Temperature Control',
       coldChainSubtitle:
         'Dedicated commercial freezer space ensuring food safety from port arrival to restaurant delivery.',
@@ -331,7 +331,7 @@ export const dictionaries: Record<Locale, Translations> = {
       statsDeliveries: 'توريد دوري للمطاعم',
       categoriesTitle: 'مجموعة المنتجات بالجملة',
       categoriesSubtitle:
-        'تشكيلة مختارة من اللحوم النيئة والأغذية المستوردة بعناية، مخزنة وموزعة بأعلى معايير السلامة والتبريد.',
+        'تشكيلة مختارة من الجوزا والشوماي والهارغاو والموموز وتيمبورا الروبيان المجمدة وفق أعلى معايير السلامة والتبريد.',
       coldChainTitle: 'تخزين مبرد معتمد وتحكم حراري دقيق',
       coldChainSubtitle:
         'حجرات تجميد مخصصة تضمن سلامة الغذاء من منافذ الدخول الدولية حتى مطبخ العميل.',

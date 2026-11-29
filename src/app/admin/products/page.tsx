@@ -166,7 +166,7 @@ export default function AdminProductsPage() {
                 {products.map((prod) => {
                   const imgUrl =
                     prod.images?.[0]?.url ||
-                    'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80';
+                    '/images/products/shumai.jpg';
                   return (
                     <tr key={prod._id} className="hover:bg-stone-50/70 transition-colors">
                       <td className="px-6 py-4">

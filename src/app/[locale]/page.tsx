@@ -79,8 +79,8 @@ export default async function HomePage({ params }: HomePageProps) {
       <section className="relative bg-[#030b1e] text-white overflow-hidden py-24 lg:py-32 border-b border-[#0a1c3d]/60">
         <div className="absolute inset-0 z-0 opacity-20">
           <Image
-            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80"
-            alt="Cold storage food import warehouse"
+            src={heroSection?.imageUrl || '/images/products/chicken-gyoza.jpg'}
+            alt="Binca International SPC — Authentic Frozen Dim Sum & Gyoza"
             fill
             priority
             className="object-cover"
@@ -195,7 +195,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 className="group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-stone-200/80 hover:border-[#c84824]/50 hover:-translate-y-1"
               >
                 <Image
-                  src={cat.imageUrl || 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'}
+                  src={cat.imageUrl || '/images/products/shumai.jpg'}
                   alt={isArabic ? cat.name.ar : cat.name.en}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -233,8 +233,8 @@ export default async function HomePage({ params }: HomePageProps) {
                 </h2>
                 <p className="mt-3 text-base text-stone-600">
                   {isArabic
-                    ? 'أبرز قطع اللحوم النيئة المطلوبة من قبل الطهاة ومسؤولي المشتريات في عمان'
-                    : 'Popular raw meat and primal cuts requested by executive chefs in Oman'}
+                    ? 'تشكيلة الجوزا والشوماي والهارغاو والموموز وتيمبورا الروبيان المطلوبة من مطاعم وفنادق عمان'
+                    : 'Chef-trusted Dim Sum, Gyoza, Hargao, Momos & Prawn Tempura requested by restaurants across Oman'}
                 </p>
               </div>
               <Link

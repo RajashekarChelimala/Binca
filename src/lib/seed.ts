@@ -16,18 +16,18 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
       {},
       {
         companyName: {
-          en: 'Binca International',
-          ar: 'بينكا إنترناشيونال',
+          en: 'Binca International SPC',
+          ar: 'بينكا إنترناشيونال ش.م.م',
         },
         tagline: {
-          en: 'Premium International Food Import & Cold Chain Supply in Oman',
-          ar: 'استيراد الأغذية الدولية الفاخرة وسلسلة التبريد المعتمدة في سلطنة عمان',
+          en: 'Enjoy Our Service — Frozen Dim Sum, Gyoza & B2B Food Supply in Oman',
+          ar: 'استمتع بخدمتنا — توريد الديم سوم والجوزا والأغذية المجمدة في سلطنة عمان',
         },
         contact: {
-          email: 'info@bincainternational.com',
-          inquiryNotificationEmail: 'inquiries@bincainternational.com',
+          email: 'binca.tirupati@hotmail.com',
+          inquiryNotificationEmail: 'binca.tirupati@hotmail.com',
           phone: '+968 9202 3673',
-          whatsapp: '+968 9202 3673',
+          whatsapp: '+968 9202 3674',
           address: {
             en: 'Way No. 6527, Block 165, Al Wadi Al Kabir, Mutrah',
             ar: 'سكة رقم 6527، مجمع 165، الوادي الكبير، مطرح',
@@ -50,17 +50,19 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
           ar: 'الأحد – الخميس: 8:00 صباحاً – 5:00 مساءً',
         },
         branding: {
-          primaryColor: '#0d3826',
+          primaryColor: '#050f24',
+          logoUrl: '/images/brand/binca-logo.png',
         },
         seoDefaults: {
           metaTitle: {
-            en: 'Binca International | Raw Meat & Food Import Supply in Oman',
-            ar: 'بينكا إنترناشيونال | توريد واستيراد اللحوم والأغذية في عمان',
+            en: 'Binca International SPC | Frozen Dim Sum, Gyoza & Foodservice Supply in Oman',
+            ar: 'بينكا إنترناشيونال ش.م.م | توريد الديم سوم والجوزا والأغذية المجمدة في عمان',
           },
           metaDescription: {
-            en: 'Binca International imports premium raw meat and food products, utilizing certified leased commercial cold storage to supply restaurants and commercial buyers across Oman.',
-            ar: 'تستورد بينكا إنترناشيونال أجود أنواع اللحوم النيئة والمنتجات الغذائية مع توفير حجرات تجميد مبردة معتمدة ومخصصة لتوريد المطاعم والشركات في سلطنة عمان.',
+            en: 'Binca International SPC supplies authentic frozen Gyoza, Shumai, Hargao Prawn Dumplings, Momos, and Prawn Tempura to restaurants and hospitality buyers across Oman.',
+            ar: 'توريد الجوزا والشوماي وفطائر الروبيان (هارغاو) والموموز وتيمبورا الروبيان المجمدة للمطاعم والفنادق في سلطنة عمان.',
           },
+          ogImageUrl: '/images/products/shumai.jpg',
         },
       },
       { upsert: true, returnDocument: 'after' }
@@ -85,70 +87,75 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
 
   // 3. Categories
   const categoryCount = await ProductCategory.countDocuments();
-  let beefCat = await ProductCategory.findOne({ slug: 'beef' });
-  let lambCat = await ProductCategory.findOne({ slug: 'lamb-mutton' });
-  let poultryCat = await ProductCategory.findOne({ slug: 'poultry' });
-  let seafoodCat = await ProductCategory.findOne({ slug: 'seafood' });
+  let gyozaCat = await ProductCategory.findOne({ slug: 'gyoza' });
+  let dimSumCat = await ProductCategory.findOne({ slug: 'dim-sum-dumplings' });
+  let momosCat = await ProductCategory.findOne({ slug: 'momos' });
+  let tempuraCat = await ProductCategory.findOne({ slug: 'tempura-appetizers' });
 
   if (categoryCount === 0 || force) {
-    beefCat = await ProductCategory.findOneAndUpdate(
-      { slug: 'beef' },
+    if (force) {
+      await ProductCategory.deleteMany({ slug: { $in: ['beef', 'lamb-mutton', 'poultry', 'seafood'] } });
+      await Product.deleteMany({ 'slug.en': { $in: ['imported-beef-ribeye', 'imported-beef-tenderloin', 'chilled-lamb-carcass-cuts'] } });
+    }
+
+    gyozaCat = await ProductCategory.findOneAndUpdate(
+      { slug: 'gyoza' },
       {
-        slug: 'beef',
-        name: { en: 'Beef', ar: 'لحوم الأبقار' },
+        slug: 'gyoza',
+        name: { en: 'Gyoza', ar: 'جوزا (Gyoza)' },
         description: {
-          en: 'Prime imported beef cuts, chilled and frozen primal selections for culinary and steakhouse excellence.',
-          ar: 'قطع لحم بقري مستوردة فاخرة، مبردة ومجمدة لتلبية متطلبات المطاعم الراقية ومحلات المشاوي.',
+          en: 'Authentic frozen Japanese-style dumplings available in Duck, Chicken, Shrimp, Vegetable, and Beef varieties for restaurants.',
+          ar: 'فطائر جوزا يابانية مجمدة متوفرة بنكهات البط والدجاج والروبيان والخضروات واللحم البقري للمطاعم.',
         },
-        imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: '/images/products/chicken-gyoza.jpg',
         sortOrder: 1,
         isPublished: true,
       },
       { upsert: true, returnDocument: 'after' }
     );
 
-    lambCat = await ProductCategory.findOneAndUpdate(
-      { slug: 'lamb-mutton' },
+    dimSumCat = await ProductCategory.findOneAndUpdate(
+      { slug: 'dim-sum-dumplings' },
       {
-        slug: 'lamb-mutton',
-        name: { en: 'Lamb & Mutton', ar: 'لحوم الضأن والغنم' },
+        slug: 'dim-sum-dumplings',
+        name: { en: 'Shumai & Hargao', ar: 'شوماي وهارغاو' },
         description: {
-          en: 'Tender carcass, primal cuts, chops, and shanks sourced from certified international pastures.',
-          ar: 'ذبائح وقطع ضأن طازجة ومجمدة، ريش وفخوذ مستوردة من أفضل المراعي العالمية المعتمدة.',
+          en: 'Hand-crafted Shumai (Chicken, Seafood, Vegetarian) and crystal-skin Hargao Prawn Dumplings packed for commercial foodservice.',
+          ar: 'شوماي فاخر (دجاج، مأكولات بحرية، خضروات) وفطائر روبيان هارغاو معبأة لخدمات المطاعم والفنادق.',
         },
-        imageUrl: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: '/images/products/shumai.jpg',
         sortOrder: 2,
         isPublished: true,
       },
       { upsert: true, returnDocument: 'after' }
     );
 
-    poultryCat = await ProductCategory.findOneAndUpdate(
-      { slug: 'poultry' },
+    momosCat = await ProductCategory.findOneAndUpdate(
+      { slug: 'momos' },
       {
-        slug: 'poultry',
-        name: { en: 'Poultry', ar: 'الدواجن' },
+        slug: 'momos',
+        name: { en: 'Steamed Momos', ar: 'موموز مطهو على البخار' },
         description: {
-          en: 'Wholesale whole chicken and specialized cuts for high-volume restaurants and institutional catering.',
-          ar: 'دواجن كاملة ومقطعات متنوعة لتوريد المطاعم الكبرى وشركات التموين والإعاشة.',
+          en: 'Delicate pleated Momos in Chicken and Vegetarian fillings, flash-frozen for rapid steaming and consistent kitchen yield.',
+          ar: 'فطائر موموز مطوية بعناية بحشوة الدجاج والخضروات، مجمدة سريعاً لسهولة التحضير في المطابخ التجارية.',
         },
-        imageUrl: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: '/images/products/momos.jpg',
         sortOrder: 3,
         isPublished: true,
       },
       { upsert: true, returnDocument: 'after' }
     );
 
-    seafoodCat = await ProductCategory.findOneAndUpdate(
-      { slug: 'seafood' },
+    tempuraCat = await ProductCategory.findOneAndUpdate(
+      { slug: 'tempura-appetizers' },
       {
-        slug: 'seafood',
-        name: { en: 'Seafood', ar: 'المأكولات البحرية' },
+        slug: 'tempura-appetizers',
+        name: { en: 'Prawn Tempura', ar: 'تيمبورا الروبيان' },
         description: {
-          en: 'Quality frozen ocean fish, fillets, and specialty seafood preserved via immediate flash-freezing.',
-          ar: 'أسماك وفيليه بحري ومأكولات بحرية مجمدة بجودة عالية ومحفوظة بتقنيات التجميد السريع.',
+          en: 'Crispy golden panko-coated Prawn Tempura ready for deep-frying and Asian hospitality menus.',
+          ar: 'روبيان تيمبورا مقرمش مغلف بالبانكو الذهبي جاهز للقلي والتقديم في المطاعم والفنادق.',
         },
-        imageUrl: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: '/images/products/prawn-tempura.jpg',
         sortOrder: 4,
         isPublished: true,
       },
@@ -158,115 +165,193 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
 
   // 4. Products
   const productCount = await Product.countDocuments();
-  if ((productCount === 0 || force) && beefCat && lambCat) {
-    await Product.findOneAndUpdate(
-      { 'slug.en': 'imported-beef-ribeye' },
+  if ((productCount === 0 || force) && gyozaCat && dimSumCat && momosCat && tempuraCat) {
+    const bincaProducts = [
       {
-        slug: { en: 'imported-beef-ribeye', ar: 'ريب-آي-بقري-مستورد' },
-        name: { en: 'Premium Imported Beef Ribeye', ar: 'ريب آي بقري فاخر مستورد' },
-        categoryId: beefCat._id,
+        slug: { en: 'duck-gyoza', ar: 'جوزا-بط' },
+        name: { en: 'Duck Gyoza', ar: 'جوزا البط' },
+        categoryId: gyozaCat._id,
         description: {
-          en: 'Heavily marbled, tender ribeye primal cuts tailored for high-end restaurants and steakhouses in Oman.',
-          ar: 'قطع ريب آي رخامية عالية الجودة تتميز بطراوتها، مخصصة للمطاعم الراقية ومطابخ الفنادق في عمان.',
+          en: 'Rich, savory seasoned duck filling wrapped in a delicate gyoza pastry. Ideal for pan-searing or steaming in hospitality menus.',
+          ar: 'حشوة بط غنية ومتبلة بعناية في عجينة جوزا رقيقة، مثالية للتحمير أو الطهي على البخار في قوائم المطاعم.',
         },
-        images: [
-          {
-            url: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80',
-            altEn: 'Fresh beef ribeye cut',
-            altAr: 'قطع ريب آي بقري طازج',
-            isPrimary: true,
-          },
-        ],
-        originCountry: { en: 'Verified Global Exporters', ar: 'موردون دوليون معتمدون' },
-        cutForm: { en: 'Chilled Primal / Cut to Order', ar: 'قطع رئيسية مبردة / حسب الطلب' },
-        packagingStorage: {
-          en: 'Vacuum sealed in master cartons, stored at 0°C to 2°C',
-          ar: 'تغليف مفرغ من الهواء في كراتين رئيسية، يحفظ بدرجة 0 إلى 2 مئوية',
-        },
+        images: [{ url: '/images/products/duck-gyoza.jpg', altEn: 'Duck Gyoza', altAr: 'جوزا البط', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: '25g × 40 pcs × 5 pkt', ar: '25 جم × 40 قطعة × 5 عبوات' },
+        packagingStorage: { en: '200 pcs in 1 carton | Frozen -18°C', ar: '200 قطعة في الكرتون | مجمد -18° م' },
         specifications: [
-          { labelEn: 'Average Weight', labelAr: 'متوسط الوزن', valueEn: '2.5kg - 3.8kg per primal', valueAr: '2.5 إلى 3.8 كجم للقطعة' },
-          { labelEn: 'Storage Condition', labelAr: 'طريقة التخزين', valueEn: 'Chilled / Cold Storage', valueAr: 'مبرد في غرف التبريد' },
-          { labelEn: 'Minimum Order', labelAr: 'الحد الأدنى للطلب', valueEn: 'Wholesale cartons', valueAr: 'كراتين بالجملة' },
+          { labelEn: 'Packing', labelAr: 'التعبئة', valueEn: '25gr * 40pcs * 5pkt', valueAr: '25 جم × 40 قطعة × 5 عبوات' },
+          { labelEn: 'Carton Quantity', labelAr: 'الكمية بالكرتون', valueEn: '200 pcs in 1 ctn', valueAr: '200 قطعة في الكرتون' },
+          { labelEn: 'Origin', labelAr: 'المنشأ', valueEn: 'UAE', valueAr: 'الإمارات' },
         ],
         availabilityStatus: 'in_stock',
         isFeatured: true,
         isPublished: true,
         sortOrder: 1,
       },
-      { upsert: true }
-    );
-
-    await Product.findOneAndUpdate(
-      { 'slug.en': 'imported-beef-tenderloin' },
       {
-        slug: { en: 'imported-beef-tenderloin', ar: 'تندرلوين-بقري-مستورد' },
-        name: { en: 'Imported Beef Tenderloin (Filet Mignon)', ar: 'فيليه تندرلوين بقري مستورد' },
-        categoryId: beefCat._id,
+        slug: { en: 'chicken-shumai', ar: 'شوماي-دجاج-ومأكولات-بحرية' },
+        name: { en: 'Shumai (Chicken / Seafood / Veg)', ar: 'شوماي (دجاج / مأكولات بحرية / خضار)' },
+        categoryId: dimSumCat._id,
         description: {
-          en: 'Ultra-tender whole beef tenderloin, defatted and vacuum packed for culinary precision and consistent yield.',
-          ar: 'فيليه لحم بقري كامل فائق الطراوة، منزوع الدهن ومفرغ من الهواء لدقة الطهي وثبات الإنتاجية للمطاعم.',
+          en: 'Classic open-topped dim sum dumplings available in Chicken, Seafood, and Vegetarian varieties for commercial steaming.',
+          ar: 'فطائر شوماي ديم سوم كلاسيكية متوفرة بحشوة الدجاج والمأكولات البحرية والخضروات للطهي التجاري على البخار.',
         },
-        images: [
-          {
-            url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
-            altEn: 'Beef tenderloin cut for restaurants',
-            altAr: 'قطع تندرلوين بقري للمطاعم',
-            isPrimary: true,
-          },
-        ],
-        originCountry: { en: 'Verified International Pastures', ar: 'مراعي عالمية معتمدة' },
-        cutForm: { en: 'Whole Tenderloin, Chain Off', ar: 'فيليه كامل منزوع الحبل' },
-        packagingStorage: {
-          en: 'Individually vacuum packed, master case 18-20kg',
-          ar: 'مغلف فردياً بتفريغ الهواء، كرتون رئيسي 18-20 كجم',
-        },
+        images: [{ url: '/images/products/shumai.jpg', altEn: 'Shumai Dim Sum', altAr: 'شوماي ديم سوم', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: '20g × 50 pcs × 5 pkt', ar: '20 جم × 50 قطعة × 5 عبوات' },
+        packagingStorage: { en: '250 pcs in 1 carton | Frozen -18°C', ar: '250 قطعة في الكرتون | مجمد -18° م' },
         specifications: [
-          { labelEn: 'Yield Grade', labelAr: 'درجة الجودة', valueEn: 'Premium Foodservice Grade', valueAr: 'درجة ممتازة لخدمات الأغذية' },
-          { labelEn: 'Storage', labelAr: 'التخزين', valueEn: '-18°C Frozen or 0°C Chilled', valueAr: 'مجمد -18° م أو مبرد 0° م' },
+          { labelEn: 'Packing', labelAr: 'التعبئة', valueEn: '20gr * 50pcs * 5pkt', valueAr: '20 جم × 50 قطعة × 5 عبوات' },
+          { labelEn: 'Carton Quantity', labelAr: 'الكمية بالكرتون', valueEn: '250 pcs in 1 ctn', valueAr: '250 قطعة في الكرتون' },
+          { labelEn: 'Variants', labelAr: 'الأنواع', valueEn: 'Seafood | Chicken | Vegetarian', valueAr: 'مأكولات بحرية | دجاج | خضروات' },
+          { labelEn: 'Origin', labelAr: 'المنشأ', valueEn: 'UAE', valueAr: 'الإمارات' },
         ],
         availabilityStatus: 'in_stock',
         isFeatured: true,
         isPublished: true,
         sortOrder: 2,
       },
-      { upsert: true }
-    );
-
-    await Product.findOneAndUpdate(
-      { 'slug.en': 'chilled-lamb-carcass-cuts' },
       {
-        slug: { en: 'chilled-lamb-carcass-cuts', ar: 'قطع-لحم-ضأن-مبردة' },
-        name: { en: 'Chilled Lamb Carcass & Primal Cuts', ar: 'ذبائح وقطع لحم ضأن مبردة' },
-        categoryId: lambCat._id,
+        slug: { en: 'prawn-dumplings-hargao', ar: 'فطائر-الروبيان-هارغاو' },
+        name: { en: 'Prawn Dumplings (Hargao)', ar: 'فطائر الروبيان (هارغاو)' },
+        categoryId: dimSumCat._id,
         description: {
-          en: 'Freshly imported lamb carcasses, 6-way cuts, and individual bone-in legs and shoulders for food businesses.',
-          ar: 'ذبائح ضأن مستوردة طازجة مبردة، مقطعة إلى 6 أجزاء أو أفخاذ وأكتاف كاملة لتلبية احتياجات المطاعم والملاحم.',
+          en: 'Signature translucent pleated crystal prawn dumplings crafted with succulent whole shrimp filling for fine Asian dining.',
+          ar: 'فطائر روبيان هارغاو الكريستالية المطوية بعناية والمحشوة بالروبيان الطازج للمطاعم الآسيوية الفاخرة.',
         },
-        images: [
-          {
-            url: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1200&q=80',
-            altEn: 'Chilled imported lamb',
-            altAr: 'لحم ضأن مستورد مبرد',
-            isPrimary: true,
-          },
-        ],
-        originCountry: { en: 'Verified Pasture Imports', ar: 'استيراد من مراعي معتمدة' },
-        cutForm: { en: 'Whole Carcass / 6-Way Cut / Shanks', ar: 'ذبائح كاملة / 6 قطع / موزات' },
-        packagingStorage: {
-          en: 'Stockinette / hygienic shroud wrap, strict 0°C to 2°C handling',
-          ar: 'تغليف صحي معقم، ضبط صارم للحرارة بين 0 إلى 2 مئوية',
-        },
+        images: [{ url: '/images/products/hargao-prawn-dumplings.jpg', altEn: 'Prawn Dumplings Hargao', altAr: 'فطائر الروبيان هارغاو', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: '20g × 100 pcs × 4 pkt', ar: '20 جم × 100 قطعة × 4 عبوات' },
+        packagingStorage: { en: '400 pcs in 1 carton | Frozen -18°C', ar: '400 قطعة في الكرتون | مجمد -18° م' },
         specifications: [
-          { labelEn: 'Weight Range', labelAr: 'نطاق الوزن', valueEn: '14kg - 20kg per carcass', valueAr: '14 إلى 20 كجم للذبيحة' },
-          { labelEn: 'Compliance', labelAr: 'الاشتراطات', valueEn: 'Strict cold-chain logistics', valueAr: 'سلسلة تبريد معتمدة وصارمة' },
+          { labelEn: 'Packing', labelAr: 'التعبئة', valueEn: '20gr * 100pcs * 4pkt', valueAr: '20 جم × 100 قطعة × 4 عبوات' },
+          { labelEn: 'Carton Quantity', labelAr: 'الكمية بالكرتون', valueEn: '400 pcs in 1 ctn', valueAr: '400 قطعة في الكرتون' },
+          { labelEn: 'Origin', labelAr: 'المنشأ', valueEn: 'UAE', valueAr: 'الإمارات' },
         ],
         availabilityStatus: 'in_stock',
         isFeatured: true,
         isPublished: true,
         sortOrder: 3,
       },
-      { upsert: true }
-    );
+      {
+        slug: { en: 'vegetable-gyoza', ar: 'جوزا-خضروات' },
+        name: { en: 'Vegetable Gyoza', ar: 'جوزا الخضروات' },
+        categoryId: gyozaCat._id,
+        description: {
+          en: 'Vibrant green-wrapper vegetable gyoza packed with finely diced garden vegetables and aromatic Asian herbs.',
+          ar: 'جوزا خضروات بعجينة خضراء مميزة محشوة بتشكيلة من الخضروات الطازجة والأعشاب الآسيوية العطرية.',
+        },
+        images: [{ url: '/images/products/veg-gyoza.jpg', altEn: 'Vegetable Gyoza', altAr: 'جوزا الخضروات', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: '25g × 40 pcs × 5 pkt', ar: '25 جم × 40 قطعة × 5 عبوات' },
+        packagingStorage: { en: '200 pcs in 1 carton | Frozen -18°C', ar: '200 قطعة في الكرتون | مجمد -18° م' },
+        specifications: [
+          { labelEn: 'Packing', labelAr: 'التعبئة', valueEn: '25gr * 40pcs * 5pkt', valueAr: '25 جم × 40 قطعة × 5 عبوات' },
+          { labelEn: 'Carton Quantity', labelAr: 'الكمية بالكرتون', valueEn: '200 pcs in 1 ctn', valueAr: '200 قطعة في الكرتون' },
+          { labelEn: 'Origin', labelAr: 'المنشأ', valueEn: 'UAE', valueAr: 'الإمارات' },
+        ],
+        availabilityStatus: 'in_stock',
+        isFeatured: true,
+        isPublished: true,
+        sortOrder: 4,
+      },
+      {
+        slug: { en: 'shrimp-gyoza', ar: 'جوزا-روبيان' },
+        name: { en: 'Shrimp & Seafood Gyoza', ar: 'جوزا الروبيان والمأكولات البحرية' },
+        categoryId: gyozaCat._id,
+        description: {
+          en: 'Juicy shrimp and seafood gyoza crafted for steaming, pan-frying, or serving in soy-ginger broth.',
+          ar: 'جوزا الروبيان والمأكولات البحرية الطرية، مثالية للطهي على البخار أو التحمير أو التقديم مع صلصة الصويا والزنجبيل.',
+        },
+        images: [{ url: '/images/products/shrimp-gyoza.jpg', altEn: 'Shrimp Gyoza', altAr: 'جوزا الروبيان', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: '20g × 40 pcs × 4 pkt', ar: '20 جم × 40 قطعة × 4 عبوات' },
+        packagingStorage: { en: '160 pcs in 1 carton | Frozen -18°C', ar: '160 قطعة في الكرتون | مجمد -18° م' },
+        specifications: [
+          { labelEn: 'Packing', labelAr: 'التعبئة', valueEn: '20gr * 40pcs * 4pkt', valueAr: '20 جم × 40 قطعة × 4 عبوات' },
+          { labelEn: 'Carton Quantity', labelAr: 'الكمية بالكرتون', valueEn: '160 pcs in ctn', valueAr: '160 قطعة في الكرتون' },
+          { labelEn: 'Origin', labelAr: 'المنشأ', valueEn: 'UAE', valueAr: 'الإمارات' },
+        ],
+        availabilityStatus: 'in_stock',
+        isFeatured: true,
+        isPublished: true,
+        sortOrder: 5,
+      },
+      {
+        slug: { en: 'chicken-gyoza', ar: 'جوزا-دجاج' },
+        name: { en: 'Chicken Gyoza (Also in Beef)', ar: 'جوزا الدجاج (ومنه اللحم البقري)' },
+        categoryId: gyozaCat._id,
+        description: {
+          en: 'Tender minced chicken gyoza seasoned with ginger, garlic, and spring onion. Also available in Beef Gyoza.',
+          ar: 'جوزا الدجاج المفروم المتبل بالزنجبيل والثوم والبصل الأخضر، متوفر أيضاً بنكهة اللحم البقري.',
+        },
+        images: [{ url: '/images/products/chicken-gyoza.jpg', altEn: 'Chicken Gyoza', altAr: 'جوزا الدجاج', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: '25g × 40 pcs × 5 pkt', ar: '25 جم × 40 قطعة × 5 عبوات' },
+        packagingStorage: { en: '200 pcs in 1 carton | Frozen -18°C', ar: '200 قطعة في الكرتون | مجمد -18° م' },
+        specifications: [
+          { labelEn: 'Packing', labelAr: 'التعبئة', valueEn: '25gr * 40pcs * 5pkt', valueAr: '25 جم × 40 قطعة × 5 عبوات' },
+          { labelEn: 'Carton Quantity', labelAr: 'الكمية بالكرتون', valueEn: '200 pcs in 1 ctn', valueAr: '200 قطعة في الكرتون' },
+          { labelEn: 'Available Variants', labelAr: 'النكهات المتوفرة', valueEn: 'Chicken | Beef | Duck | Seafood', valueAr: 'دجاج | لحم بقري | بط | مأكولات بحرية' },
+          { labelEn: 'Origin', labelAr: 'المنشأ', valueEn: 'UAE', valueAr: 'الإمارات' },
+        ],
+        availabilityStatus: 'in_stock',
+        isFeatured: true,
+        isPublished: true,
+        sortOrder: 6,
+      },
+      {
+        slug: { en: 'steamed-momos', ar: 'موموز-دجاج-وخضروات' },
+        name: { en: 'Momos (Chicken / Vegetarian)', ar: 'موموز (دجاج / خضروات)' },
+        categoryId: momosCat._id,
+        description: {
+          en: 'Traditional round-pleated Momos available in Chicken and Vegetarian fillings, ideal for bamboo-steamer service.',
+          ar: 'فطائر موموز تقليدية مطوية بدقة ومتوفرة بحشوة الدجاج والخضروات، مثالية للتقديم في سلال البخار.',
+        },
+        images: [{ url: '/images/products/momos.jpg', altEn: 'Steamed Momos', altAr: 'موموز مطهو على البخار', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات العربية المتحدة' },
+        cutForm: { en: 'Chicken | Vegetarian', ar: 'دجاج | خضروات' },
+        packagingStorage: { en: 'Commercial Foodservice Carton | Frozen -18°C', ar: 'كرتون تجاري لخدمات الأغذية | مجمد -18° م' },
+        specifications: [
+          { labelEn: 'Variants', labelAr: 'الأنواع', valueEn: 'Chicken | Vegetarian', valueAr: 'دجاج | خضروات' },
+          { labelEn: 'Storage', labelAr: 'التخزين', valueEn: 'Frozen -18°C', valueAr: 'مجمد -18° م' },
+        ],
+        availabilityStatus: 'in_stock',
+        isFeatured: true,
+        isPublished: true,
+        sortOrder: 7,
+      },
+      {
+        slug: { en: 'prawn-tempura', ar: 'تيمبورا-الروبيان' },
+        name: { en: 'Prawn Tempura', ar: 'تيمبورا الروبيان' },
+        categoryId: tempuraCat._id,
+        description: {
+          en: 'Straightened tail-on prawns coated in light, crunchy golden panko breading for crisp restaurant appetizers and sushi rolls.',
+          ar: 'روبيان مفرود بالذيل مغلف بطبقة بانكو ذهبية مقرمشة وخفيفة للمقبلات ولفائف السوشي في المطاعم.',
+        },
+        images: [{ url: '/images/products/prawn-tempura.jpg', altEn: 'Crispy Prawn Tempura', altAr: 'تيمبورا الروبيان المقرمش', isPrimary: true }],
+        originCountry: { en: 'Verified International Imports', ar: 'استيراد دولي معتمد' },
+        cutForm: { en: 'Tail-on Breaded Prawn', ar: 'روبيان مغلف بالبقسماط مع الذيل' },
+        packagingStorage: { en: 'Frozen -18°C Commercial Pack', ar: 'عبوة تجارية مجمدة -18° م' },
+        specifications: [
+          { labelEn: 'Preparation', labelAr: 'التحضير', valueEn: 'Deep-fry directly from frozen', valueAr: 'يقلى مباشرة من التجميد' },
+          { labelEn: 'Storage', labelAr: 'التخزين', valueEn: 'Frozen -18°C', valueAr: 'مجمد -18° م' },
+        ],
+        availabilityStatus: 'in_stock',
+        isFeatured: true,
+        isPublished: true,
+        sortOrder: 8,
+      },
+    ];
+
+    for (const item of bincaProducts) {
+      await Product.findOneAndUpdate(
+        { 'slug.en': item.slug.en },
+        item,
+        { upsert: true }
+      );
+    }
   }
 
   // 5. Page Contents (Home, About, Cold Storage, Industries, Contact, Quote, Privacy, Terms)
@@ -289,15 +374,15 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
             ar: 'استيراد الأغذية العالمية وسلسلة إمداد مبردة متكاملة',
           },
           subtitle: {
-            en: 'Supplying Oman’s finest restaurants, hotels, and food service businesses with verified raw meat and commercial food imports.',
-            ar: 'توريد أجود اللحوم النيئة والمنتجات الغذائية المستوردة لكبرى مطاعم وفنادق سلطنة عمان.',
+            en: 'Supplying Oman’s finest restaurants, hotels, and hospitality kitchens with authentic frozen Gyoza, Shumai, Hargao, Momos, and Prawn Tempura.',
+            ar: 'توريد أجود أنواع الجوزا والشوماي والهارغاو والموموز وتيمبورا الروبيان المجمدة لكبرى مطاعم وفنادق سلطنة عمان.',
           },
           primaryCtaLabel: { en: 'Request a Quote', ar: 'طلب تسعيرة تجارية' },
           primaryCtaUrl: '/quote',
           secondaryCtaLabel: { en: 'Explore Products', ar: 'تصفح المنتجات' },
           secondaryCtaUrl: '/products',
           badge: { en: 'Muscat, Sultanate of Oman', ar: 'مسقط، سلطنة عمان' },
-          imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80',
+          imageUrl: '/images/products/chicken-gyoza.jpg',
           isVisible: true,
           sortOrder: 1,
         },

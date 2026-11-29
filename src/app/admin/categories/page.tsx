@@ -53,7 +53,7 @@ export default function AdminCategoriesPage() {
       slug: '',
       name: { en: '', ar: '' },
       description: { en: '', ar: '' },
-      imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/images/products/shumai.jpg',
       sortOrder: categories.length + 1,
       isPublished: true,
     });

@@ -81,8 +81,8 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
                 ? activeCategory.description.ar
                 : activeCategory.description.en
               : isArabic
-                ? 'استكشف تشكيلتنا الموثوقة من اللحوم النيئة والمنتجات الغذائية المستوردة المحفوظة في مخازن التبريد بمسقط.'
-                : 'Explore our verified range of raw meats and food imports maintained under continuous cold-storage conditions in Muscat.'}
+                ? 'استكشف تشكيلتنا الموثوقة من الجوزا والشوماي والهارغاو والموموز وتيمبورا الروبيان المحفوظة في مخازن التبريد بمسقط.'
+                : 'Explore our verified range of frozen Gyoza, Shumai, Hargao Prawn Dumplings, Momos, and Prawn Tempura maintained under continuous cold-storage conditions in Muscat.'}
           </p>
         </div>
 

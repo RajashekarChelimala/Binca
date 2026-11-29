@@ -69,7 +69,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
   const primaryImage =
     product.images?.find((img) => img.isPrimary) || product.images?.[0] || {
-      url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+      url: '/images/products/shumai.jpg',
     };
 
   // Schema.org Product structured data

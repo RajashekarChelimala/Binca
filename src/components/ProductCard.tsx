@@ -22,7 +22,7 @@ export function ProductCard({ product, locale }: ProductCardProps) {
 
   const primaryImage =
     product.images?.find((img) => img.isPrimary) || product.images?.[0] || {
-      url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+      url: '/images/products/shumai.jpg',
       altEn: title,
       altAr: title,
     };

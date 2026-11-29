@@ -36,6 +36,7 @@ export function Footer({ locale, settings }: FooterProps) {
                 alt="Binca International — Enjoy Our Service"
                 width={220}
                 height={121}
+                loading="eager"
                 className="h-11 w-auto object-contain"
               />
             </Link>
@@ -94,23 +95,23 @@ export function Footer({ locale, settings }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href={`/${locale}/products?category=beef`} className="hover:text-[#c84824] transition-colors">
-                  {locale === 'ar' ? 'لحوم الأبقار المستوردة' : 'Imported Beef Cuts'}
+                <Link href={`/${locale}/products?category=gyoza`} className="hover:text-[#c84824] transition-colors">
+                  {locale === 'ar' ? 'جوزا (Gyoza)' : 'Gyoza'}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products?category=lamb-mutton`} className="hover:text-[#c84824] transition-colors">
-                  {locale === 'ar' ? 'لحوم الضأن والغنم' : 'Lamb & Mutton Carcasses'}
+                <Link href={`/${locale}/products?category=dim-sum-dumplings`} className="hover:text-[#c84824] transition-colors">
+                  {locale === 'ar' ? 'شوماي وهارغاو' : 'Shumai & Hargao'}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products?category=poultry`} className="hover:text-[#c84824] transition-colors">
-                  {locale === 'ar' ? 'الدواجن المجمدة والمبردة' : 'Commercial Poultry'}
+                <Link href={`/${locale}/products?category=momos`} className="hover:text-[#c84824] transition-colors">
+                  {locale === 'ar' ? 'موموز مطهو على البخار' : 'Steamed Momos'}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/products?category=seafood`} className="hover:text-[#c84824] transition-colors">
-                  {locale === 'ar' ? 'المأكولات البحرية والأسماك' : 'Imported Seafood'}
+                <Link href={`/${locale}/products?category=tempura-appetizers`} className="hover:text-[#c84824] transition-colors">
+                  {locale === 'ar' ? 'تيمبورا الروبيان' : 'Prawn Tempura'}
                 </Link>
               </li>
             </ul>
