@@ -212,30 +212,32 @@ export default function AdminProductsPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right space-x-2">
-                        <Link
-                          href={`/en/products/${prod.slug.en}`}
-                          target="_blank"
-                          className="p-1.5 text-stone-400 hover:text-stone-700 inline-block"
-                          title="View on public site"
-                        >
-                          <Eye className="w-4 h-4" />
-                        </Link>
-                        <Link
-                          href={`/admin/products/${prod._id}`}
-                          className="p-1.5 text-stone-600 hover:text-[#c84824] inline-block"
-                          title="Edit Product"
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(prod._id, prod.name.en)}
-                          className="p-1.5 text-stone-400 hover:text-red-600 inline-block"
-                          title="Delete Product"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                      <td className="px-6 py-4 text-right">
+                        <div className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap">
+                          <Link
+                            href={`/en/products/${prod.slug.en}`}
+                            target="_blank"
+                            className="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                            title="View on public site"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </Link>
+                          <Link
+                            href={`/admin/products/${prod._id}`}
+                            className="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-600 hover:text-[#c84824] hover:bg-orange-50 transition-colors"
+                            title="Edit Product"
+                          >
+                            <Edit2 className="w-4 h-4" />
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(prod._id, prod.name.en)}
+                            className="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                            title="Delete Product"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
