@@ -85,4 +85,22 @@ describe('Zod Validations', () => {
       expect(ProductCategorySchema.safeParse(valid).success).toBe(true);
     });
   });
+
+  describe('ProductSchemaValidation', () => {
+    it('accepts local relative image paths and https URLs', () => {
+      const valid = {
+        slug: { en: 'duck-gyoza', ar: 'جوزا-بط' },
+        name: { en: 'Duck Gyoza', ar: 'جوزا البط' },
+        categoryId: '6b0bd0d0f76c386dc1696a96',
+        description: { en: 'Duck gyoza', ar: 'جوزا البط' },
+        images: [{ url: '/images/products/duck-gyoza.jpg', isPrimary: true }],
+        originCountry: { en: 'UAE', ar: 'الإمارات' },
+        cutForm: { en: '25g x 40pcs', ar: '25 جم' },
+        packagingStorage: { en: '200 pcs/ctn', ar: '200 قطعة' },
+        specifications: [],
+        availabilityStatus: 'out_of_stock',
+      };
+      expect(ProductSchemaValidation.safeParse(valid).success).toBe(true);
+    });
+  });
 });

@@ -52,6 +52,13 @@ export const ProductCategorySchema = z.object({
   isPublished: z.boolean().default(true),
 });
 
+const imageUrlSchema = z
+  .string()
+  .min(1, 'Image URL is required')
+  .refine((val) => val.startsWith('/') || /^https?:\/\/.+/i.test(val), {
+    message: 'Invalid URL (must be an http/https URL or local path starting with /)',
+  });
+
 // Product Schema
 export const ProductSchemaValidation = z.object({
   slug: z.object({
@@ -62,7 +69,13 @@ export const ProductSchemaValidation = z.object({
     en: z.string().min(2),
     ar: z.string().min(2),
   }),
-  categoryId: z.string().min(1, 'Category is required'),
+  categoryId: z.preprocess(
+    (val) =>
+      typeof val === 'object' && val !== null && '_id' in val
+        ? String((val as { _id: unknown })._id)
+        : val,
+    z.string().min(1, 'Category is required')
+  ),
   description: z.object({
     en: z.string().default(''),
     ar: z.string().default(''),
@@ -70,7 +83,7 @@ export const ProductSchemaValidation = z.object({
   images: z
     .array(
       z.object({
-        url: z.string().url(),
+        url: imageUrlSchema,
         publicId: z.string().optional().default(''),
         altEn: z.string().optional().default(''),
         altAr: z.string().optional().default(''),
