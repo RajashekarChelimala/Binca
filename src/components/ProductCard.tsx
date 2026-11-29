@@ -28,10 +28,10 @@ export function ProductCard({ product, locale }: ProductCardProps) {
     };
 
   const availabilityBadgeColors: Record<string, string> = {
-    in_stock: 'bg-[#0e683d]/10 text-[#0e683d] border-[#0e683d]/25 backdrop-blur-md',
-    upon_request: 'bg-[#c84824]/10 text-[#c84824] border-[#c84824]/25 backdrop-blur-md',
-    seasonal: 'bg-[#0a1c3d]/10 text-[#0a1c3d] border-[#0a1c3d]/25 backdrop-blur-md',
-    out_of_stock: 'bg-stone-200 text-stone-700 border-stone-300',
+    in_stock: 'bg-[#0e683d]/95 text-white border-white/25 backdrop-blur-sm shadow-md',
+    upon_request: 'bg-[#c84824]/95 text-white border-white/25 backdrop-blur-sm shadow-md',
+    seasonal: 'bg-[#0a1c3d]/95 text-white border-white/25 backdrop-blur-sm shadow-md',
+    out_of_stock: 'bg-slate-700/95 text-white border-white/25 backdrop-blur-sm shadow-md',
   };
 
   const statusLabel =
