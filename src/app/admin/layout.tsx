@@ -12,6 +12,8 @@ import {
   Image as ImageIcon,
   FileEdit,
   Settings,
+  Users,
+  Activity,
   LogOut,
   ExternalLink,
   Menu,
@@ -66,6 +68,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/media', label: 'Media Library', icon: ImageIcon },
     { href: '/admin/content', label: 'Website Content', icon: FileEdit },
     { href: '/admin/settings', label: 'Site Settings & SEO', icon: Settings },
+    ...(adminUser?.role === 'superadmin'
+      ? [
+          { href: '/admin/users', label: 'Team & Admins', icon: Users },
+          { href: '/admin/system', label: 'System & Audit', icon: Activity },
+        ]
+      : []),
   ];
 
   return (
@@ -158,10 +166,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* User profile & actions */}
         <div className="p-4 border-t border-white/10 space-y-3 bg-[#030b1e]/40">
           {adminUser && (
-            <div className="px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-              <span className="text-xs font-semibold text-white block truncate">
-                {adminUser.name}
-              </span>
+            <div className="px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-white block truncate">
+                  {adminUser.name}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0">
+                  {adminUser.role === 'superadmin' ? 'Dev' : 'Owner'}
+                </span>
+              </div>
               <span className="text-[11px] text-slate-300 block truncate mt-0.5">
                 {adminUser.email}
               </span>

@@ -5,6 +5,7 @@ import { LOCALES, Locale, getDir } from '@/lib/i18n';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { getSiteSettings } from '@/lib/cms-client';
+import { ensureSuperAdmin } from '@/lib/bootstrap';
 import '@/app/globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -116,6 +117,7 @@ export default async function LocaleLayout({ children, params }: RootLayoutProps
 
   const locale = rawLocale as Locale;
   const dir = getDir(locale);
+  await ensureSuperAdmin();
   const settings = await getSiteSettings();
 
   return (

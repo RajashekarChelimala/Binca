@@ -12,16 +12,16 @@ export async function getSiteSettings(): Promise<Partial<ISiteSettings>> {
   try {
     const isConnected = await isDatabaseConnected();
     if (!isConnected) {
-      return getFallbackSiteSettings();
+      return {};
     }
     const settings = await SiteSettings.findOne().lean();
     if (settings) {
       return JSON.parse(JSON.stringify(settings));
     }
-    return getFallbackSiteSettings();
+    return {};
   } catch (error) {
     console.error('Failed to get site settings from database:', error);
-    return getFallbackSiteSettings();
+    return {};
   }
 }
 
@@ -161,57 +161,4 @@ export async function getRelatedProducts(categoryId: string | any, excludeProduc
     console.error('Failed to get related products:', error);
     return [];
   }
-}
-
-function getFallbackSiteSettings(): Partial<ISiteSettings> {
-  return {
-    companyName: {
-      en: 'Binca International',
-      ar: 'بينكا إنترناشيونال',
-    },
-    tagline: {
-      en: 'Premium International Food Import & Cold Chain Supply in Oman',
-      ar: 'استيراد الأغذية الدولية الفاخرة وسلسلة التبريد المعتمدة في سلطنة عمان',
-    },
-    contact: {
-      email: 'info@bincainternational.com',
-      inquiryNotificationEmail: 'inquiries@bincainternational.com',
-      phone: '+968 9202 3673',
-      whatsapp: '+968 9202 3673',
-      address: {
-        en: 'Way No. 6527, Block 165, Al Wadi Al Kabir, Mutrah',
-        ar: 'سكة رقم 6527، مجمع 165، الوادي الكبير، مطرح',
-      },
-      city: {
-        en: 'Muscat',
-        ar: 'مسقط',
-      },
-      country: {
-        en: 'Sultanate of Oman',
-        ar: 'سلطنة عمان',
-      },
-      coordinates: {
-        lat: 23.5786,
-        lng: 58.5529,
-      },
-      googleMapsEmbedUrl: '',
-    },
-    businessHours: {
-      en: 'Sunday – Thursday: 8:00 AM – 5:00 PM',
-      ar: 'الأحد – الخميس: 8:00 صباحاً – 5:00 مساءً',
-    },
-    branding: {
-      primaryColor: '#0d3826',
-    },
-    seoDefaults: {
-      metaTitle: {
-        en: 'Binca International | Raw Meat & Food Import Supply in Oman',
-        ar: 'بينكا إنترناشيونال | توريد واستيراد اللحوم والأغذية في عمان',
-      },
-      metaDescription: {
-        en: 'Binca International imports premium raw meat and food products, utilizing certified leased commercial cold storage to supply restaurants and commercial buyers across Oman.',
-        ar: 'تستورد بينكا إنترناشيونال أجود أنواع اللحوم النيئة والمنتجات الغذائية مع توفير حجرات تجميد مبردة معتمدة ومخصصة لتوريد المطاعم والشركات في سلطنة عمان.',
-      },
-    },
-  } as Partial<ISiteSettings>;
 }

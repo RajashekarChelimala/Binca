@@ -43,12 +43,6 @@ function LoginForm() {
     }
   };
 
-  const handleFillDemo = () => {
-    setEmail('admin@bincainternational.com');
-    setPassword('BincaOman2026!Secure');
-    setErrorMsg(null);
-  };
-
   return (
     <form onSubmit={handleSubmit} className="p-8 sm:p-9 space-y-5 bg-white">
       {errorMsg && (
@@ -130,28 +124,6 @@ function LoginForm() {
             <span>Sign In to Dashboard</span>
           )}
         </button>
-      </div>
-
-      {/* Demo Credentials Quick-Fill Helper */}
-      <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
-        <div className="flex justify-between items-center">
-          <span className="font-semibold text-slate-900">Sample Credentials</span>
-          <button
-            type="button"
-            onClick={handleFillDemo}
-            className="text-xs font-semibold text-[#0e683d] hover:text-[#0a4c2c] underline underline-offset-2 cursor-pointer"
-          >
-            Auto-fill
-          </button>
-        </div>
-        <div className="font-mono text-[11px] text-slate-700 select-all space-y-0.5">
-          <div>
-            Email: <strong className="text-slate-900">admin@bincainternational.com</strong>
-          </div>
-          <div>
-            Password: <strong className="text-slate-900">BincaOman2026!Secure</strong>
-          </div>
-        </div>
       </div>
 
       <div className="pt-4 text-center border-t border-slate-100 flex items-center justify-center space-x-2 text-xs font-medium text-slate-600">

@@ -94,3 +94,22 @@ export async function verifySessionFromRequest(request: NextRequest): Promise<Ad
   if (!token) return null;
   return verifyAdminToken(token);
 }
+
+/**
+ * Require any authenticated admin (superadmin or admin)
+ */
+export async function requireAdmin(): Promise<AdminSessionPayload | null> {
+  const admin = await getCurrentAdmin();
+  if (!admin) return null;
+  if (admin.role !== 'superadmin' && admin.role !== 'admin') return null;
+  return admin;
+}
+
+/**
+ * Require superadmin (developer) role
+ */
+export async function requireSuperAdmin(): Promise<AdminSessionPayload | null> {
+  const admin = await getCurrentAdmin();
+  if (!admin || admin.role !== 'superadmin') return null;
+  return admin;
+}

@@ -3,8 +3,7 @@ import { SiteSettings } from '@/models/SiteSettings';
 import { PageContent } from '@/models/PageContent';
 import { ProductCategory } from '@/models/ProductCategory';
 import { Product } from '@/models/Product';
-import { AdminUser } from '@/models/AdminUser';
-import { hashPassword } from '@/lib/auth';
+import { ensureSuperAdmin } from '@/lib/bootstrap';
 
 export async function seedInitialData(force: boolean = false): Promise<{ message: string }> {
   await connectToDatabase();
@@ -69,21 +68,8 @@ export async function seedInitialData(force: boolean = false): Promise<{ message
     );
   }
 
-  // 2. Admin User Bootstrap
-  const adminCount = await AdminUser.countDocuments();
-  if (adminCount === 0) {
-    const defaultEmail = process.env.ADMIN_BOOTSTRAP_EMAIL || 'admin@bincainternational.com';
-    const defaultPassword = process.env.ADMIN_BOOTSTRAP_PASSWORD || 'BincaOman2026!Secure';
-    const passwordHash = await hashPassword(defaultPassword);
-
-    await AdminUser.create({
-      email: defaultEmail,
-      name: 'Binca Master Administrator',
-      passwordHash,
-      role: 'superadmin',
-      isActive: true,
-    });
-  }
+  // 2. Superadmin Bootstrap (from environment variables only)
+  await ensureSuperAdmin();
 
   // 3. Categories
   const categoryCount = await ProductCategory.countDocuments();

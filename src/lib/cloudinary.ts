@@ -1,19 +1,49 @@
 import { v2 as cloudinary } from 'cloudinary';
 
-// Configure Cloudinary from environment variables
+function parseCloudinaryConfig() {
+  if (
+    process.env.CLOUDINARY_CLOUD_NAME &&
+    process.env.CLOUDINARY_API_KEY &&
+    process.env.CLOUDINARY_API_SECRET
+  ) {
+    return {
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+      api_key: process.env.CLOUDINARY_API_KEY,
+      api_secret: process.env.CLOUDINARY_API_SECRET,
+    };
+  }
+
+  const rawUrl = process.env.CLOUDINARY_URL;
+  if (rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol === 'cloudinary:' && parsed.hostname && parsed.username && parsed.password) {
+        return {
+          cloud_name: parsed.hostname,
+          api_key: decodeURIComponent(parsed.username),
+          api_secret: decodeURIComponent(parsed.password),
+        };
+      }
+    } catch {
+      // Invalid CLOUDINARY_URL format
+    }
+  }
+
+  return { cloud_name: '', api_key: '', api_secret: '' };
+}
+
+// Configure Cloudinary from environment variables (supports CLOUDINARY_URL or individual vars)
+const parsedConfig = parseCloudinaryConfig();
 cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
-  api_key: process.env.CLOUDINARY_API_KEY || '',
-  api_secret: process.env.CLOUDINARY_API_SECRET || '',
+  cloud_name: parsedConfig.cloud_name,
+  api_key: parsedConfig.api_key,
+  api_secret: parsedConfig.api_secret,
   secure: true,
 });
 
 export const isCloudinaryConfigured = (): boolean => {
-  return Boolean(
-    process.env.CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_SECRET
-  );
+  const cfg = parseCloudinaryConfig();
+  return Boolean(cfg.cloud_name && cfg.api_key && cfg.api_secret);
 };
 
 export interface UploadResult {

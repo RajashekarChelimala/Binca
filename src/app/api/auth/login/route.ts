@@ -4,6 +4,7 @@ import { AdminUser } from '@/models/AdminUser';
 import { verifyPassword, signAdminToken, setAdminSessionCookie, COOKIE_NAME } from '@/lib/auth';
 import { AdminLoginSchema } from '@/lib/validations';
 import { recordAuditLog } from '@/lib/audit';
+import { ensureSuperAdmin } from '@/lib/bootstrap';
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,6 +20,7 @@ export async function POST(request: NextRequest) {
 
     const { email, password } = result.data;
     await connectToDatabase();
+    await ensureSuperAdmin();
 
     const admin = await AdminUser.findOne({ email: email.toLowerCase() });
 
