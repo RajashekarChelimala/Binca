@@ -24,7 +24,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const isLoginPage = pathname === '/admin/login';
   const [adminUser, setAdminUser] = useState<{ name: string; email: string; role: string } | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string>('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((res) => res.json())
+      .then((data) => {
+        setLogoUrl(data?.settings?.branding?.logoUrl || '/icon-192.png');
+      })
+      .catch(() => setLogoUrl('/icon-192.png'));
+  }, []);
 
   useEffect(() => {
     if (!isLoginPage) {
@@ -81,14 +91,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Mobile Top Header */}
       <div className="md:hidden bg-[#050f24] text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10">
         <div className="flex items-center space-x-3">
-          <div className="h-9 px-2.5 py-1 bg-white rounded-lg flex items-center shadow-sm">
-            <Image
-              src="/images/brand/binca-logo.png"
-              alt="Binca International"
-              width={160}
-              height={88}
-              className="h-7 w-auto object-contain"
-            />
+          <div className="h-9 px-2.5 py-1 bg-white rounded-lg flex items-center justify-center min-w-[72px] shadow-sm">
+            {logoUrl ? (
+              <Image
+                src={logoUrl}
+                alt="Binca International"
+                width={160}
+                height={88}
+                className="h-7 w-auto object-contain"
+              />
+            ) : (
+              <div className="h-5 w-14 bg-slate-100 animate-pulse rounded" />
+            )}
           </div>
           <span className="font-semibold tracking-wider text-xs uppercase text-slate-200">
             CMS Portal
@@ -113,20 +127,24 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="overflow-y-auto">
           {/* Brand header */}
           <div className="px-6 py-6 border-b border-white/10 hidden md:block">
-            <div className="bg-white rounded-xl px-3.5 py-2.5 inline-block shadow-sm">
-              <Image
-                src="/images/brand/binca-logo.png"
-                alt="Binca International — Enjoy Our Service"
-                width={220}
-                height={121}
-                className="h-10 w-auto object-contain"
-                priority
-              />
+            <div className="bg-white rounded-xl px-3.5 py-2.5 inline-flex items-center justify-center min-h-[56px] min-w-[130px] shadow-sm">
+              {logoUrl ? (
+                <Image
+                  src={logoUrl}
+                  alt="Binca International — Enjoy Our Service"
+                  width={220}
+                  height={121}
+                  className="h-10 w-auto object-contain"
+                  priority
+                />
+              ) : (
+                <div className="h-8 w-24 bg-slate-100 animate-pulse rounded" />
+              )}
             </div>
             <div className="mt-3.5 flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-[11px] text-emerald-300 font-semibold tracking-[0.14em] uppercase">
-                Oman CMS Portal
+                CMS Portal
               </span>
             </div>
           </div>

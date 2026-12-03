@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { ShieldCheck, Lock, Mail, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
@@ -135,20 +135,35 @@ function LoginForm() {
 }
 
 export default function AdminLoginPage() {
+  const [logoUrl, setLogoUrl] = useState<string>('');
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((res) => res.json())
+      .then((data) => {
+        setLogoUrl(data?.settings?.branding?.logoUrl || '/icon-192.png');
+      })
+      .catch(() => setLogoUrl('/icon-192.png'));
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#030b1e] flex flex-col justify-center items-center p-4 sm:p-6">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
         {/* Header */}
         <div className="bg-[#050f24] px-8 py-7 text-center text-white space-y-3 border-b border-white/10">
-          <div className="bg-white rounded-xl px-4 py-2.5 inline-block shadow-sm">
-            <Image
-              src="/images/brand/binca-logo.png"
-              alt="Binca International — Enjoy Our Service"
-              width={220}
-              height={121}
-              className="h-10 w-auto object-contain"
-              priority
-            />
+          <div className="bg-white rounded-xl px-4 py-2.5 inline-flex items-center justify-center min-h-[56px] min-w-[140px] shadow-sm">
+            {logoUrl ? (
+              <Image
+                src={logoUrl}
+                alt="Binca International — Enjoy Our Service"
+                width={220}
+                height={121}
+                className="h-10 w-auto object-contain"
+                priority
+              />
+            ) : (
+              <div className="h-8 w-28 bg-slate-100 animate-pulse rounded" />
+            )}
           </div>
           <p className="text-[11px] text-emerald-300 font-semibold uppercase tracking-[0.18em]">
             Commercial Admin CMS Portal

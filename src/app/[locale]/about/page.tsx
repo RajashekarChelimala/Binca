@@ -139,7 +139,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
             <div className="relative h-80 rounded-2xl overflow-hidden border border-[#132c5e]">
               <Image
-                src="/images/products/hargao-prawn-dumplings.jpg"
+                src={overviewSection?.imageUrl || 'https://res.cloudinary.com/ntvgha2p/image/upload/v1796265672/binca/products/hargao-prawn-dumplings.jpg'}
                 alt="Binca food inspection"
                 fill
                 className="object-cover"
