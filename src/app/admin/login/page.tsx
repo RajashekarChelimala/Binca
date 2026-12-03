@@ -11,21 +11,11 @@ import {
   AlertCircle,
   Eye,
   EyeOff,
-  Users,
-  TrendingUp,
-  Globe,
   Sparkles,
+  Layers,
+  Cloud,
+  Globe,
 } from 'lucide-react';
-
-interface VisitorSummary {
-  todayPageViews: number;
-  todayUniqueVisitors: number;
-  thisMonthViews: number;
-  lastMonthViews: number;
-  monthlyGrowthPct: number;
-  totalPageViews: number;
-  totalUniqueVisitors: number;
-}
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -157,7 +147,6 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   const [logoUrl, setLogoUrl] = useState<string>('');
-  const [visitors, setVisitors] = useState<VisitorSummary | null>(null);
 
   useEffect(() => {
     fetch('/api/settings', { cache: 'no-store' })
@@ -166,14 +155,25 @@ export default function AdminLoginPage() {
         setLogoUrl(data?.settings?.branding?.logoUrl || '/icon-192.png');
       })
       .catch(() => setLogoUrl('/icon-192.png'));
-
-    fetch('/api/analytics/visit', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.summary) setVisitors(data.summary);
-      })
-      .catch(() => {});
   }, []);
+
+  const capabilities = [
+    {
+      icon: Layers,
+      title: 'Bilingual Catalog & CMS',
+      desc: 'Publish products, categories & SEO in English and Arabic.',
+    },
+    {
+      icon: Cloud,
+      title: 'Cloudinary Media CDN',
+      desc: 'Direct image uploads & instant global asset optimization.',
+    },
+    {
+      icon: Globe,
+      title: 'B2B Inquiry & Analytics',
+      desc: 'Track restaurant quotations and daily/monthly traffic.',
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-[#030b1e] relative overflow-hidden flex items-center justify-center p-4 sm:p-8">
@@ -182,7 +182,7 @@ export default function AdminLoginPage() {
       <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-[#c84824]/15 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-[#050f24]/90 backdrop-blur-xl">
-        {/* Left Brand & Live Traffic Showcase */}
+        {/* Left Brand & Platform Capabilities Showcase */}
         <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between text-white border-b lg:border-b-0 lg:border-r border-white/10 space-y-8">
           <div className="space-y-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
@@ -198,55 +198,27 @@ export default function AdminLoginPage() {
             </p>
           </div>
 
-          {/* Live Visitors Counter Card */}
-          <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                <Globe className="w-4 h-4 text-emerald-400" />
-                <span>Live Storefront Traffic</span>
-              </div>
-              <span className="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-emerald-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Active</span>
-              </span>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[#030b1e]/70 border border-white/10 p-3">
-                <div className="text-[11px] text-slate-400 font-medium">Today</div>
-                <div className="text-xl font-bold text-white mt-0.5">
-                  {visitors ? visitors.todayPageViews.toLocaleString() : '—'}
+          {/* Platform Highlights */}
+          <div className="space-y-3 pt-2">
+            {capabilities.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <div
+                  key={cap.title}
+                  className="flex items-start space-x-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08]"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#0e683d]/25 border border-emerald-400/20 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-emerald-300" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-white">{cap.title}</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                      {cap.desc}
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="rounded-xl bg-[#030b1e]/70 border border-white/10 p-3">
-                <div className="text-[11px] text-slate-400 font-medium">This Month</div>
-                <div className="text-xl font-bold text-white mt-0.5">
-                  {visitors ? visitors.thisMonthViews.toLocaleString() : '—'}
-                </div>
-              </div>
-              <div className="rounded-xl bg-[#030b1e]/70 border border-white/10 p-3">
-                <div className="text-[11px] text-slate-400 font-medium">Total Visits</div>
-                <div className="text-xl font-bold text-white mt-0.5">
-                  {visitors ? visitors.totalPageViews.toLocaleString() : '—'}
-                </div>
-              </div>
-            </div>
-
-            {visitors && (
-              <div className="flex items-center justify-between text-xs text-slate-300 pt-1">
-                <span className="inline-flex items-center space-x-1.5">
-                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                  <span>{visitors.totalUniqueVisitors.toLocaleString()} unique daily visitors</span>
-                </span>
-                <span className="inline-flex items-center space-x-1 text-emerald-300 font-semibold">
-                  <TrendingUp className="w-3.5 h-3.5" />
-                  <span>
-                    {visitors.monthlyGrowthPct >= 0 ? '+' : ''}
-                    {visitors.monthlyGrowthPct}% vs last mo
-                  </span>
-                </span>
-              </div>
-            )}
+              );
+            })}
           </div>
         </div>
 
