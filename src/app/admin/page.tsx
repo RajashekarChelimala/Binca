@@ -12,7 +12,29 @@ import {
   Building,
   CheckCircle2,
   TrendingUp,
+  Users,
+  BarChart3,
 } from 'lucide-react';
+
+interface VisitorPoint {
+  label: string;
+  pageViews: number;
+  uniqueVisitors: number;
+}
+
+interface VisitorAnalytics {
+  summary: {
+    todayPageViews: number;
+    todayUniqueVisitors: number;
+    thisMonthViews: number;
+    lastMonthViews: number;
+    monthlyGrowthPct: number;
+    totalPageViews: number;
+    totalUniqueVisitors: number;
+  };
+  dailySeries?: VisitorPoint[];
+  monthlySeries?: VisitorPoint[];
+}
 
 interface DashboardStats {
   totalInquiries: number;
@@ -45,20 +67,21 @@ interface RecentInquiry {
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [recentInquiries, setRecentInquiries] = useState<RecentInquiry[]>([]);
+  const [analytics, setAnalytics] = useState<VisitorAnalytics | null>(null);
+  const [chartView, setChartView] = useState<'daily' | 'monthly'>('daily');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/stats')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.stats) {
-          setStats(data.stats);
-        }
-        if (data.recentInquiries) {
-          setRecentInquiries(data.recentInquiries);
-        }
+    Promise.all([
+      fetch('/api/stats').then((r) => r.json()),
+      fetch('/api/analytics/visit').then((r) => r.json()),
+    ])
+      .then(([statsData, visitData]) => {
+        if (statsData?.stats) setStats(statsData.stats);
+        if (statsData?.recentInquiries) setRecentInquiries(statsData.recentInquiries);
+        if (visitData?.summary) setAnalytics(visitData);
       })
-      .catch((err) => console.error('Failed to load stats:', err))
+      .catch((err) => console.error('Failed to load dashboard data:', err))
       .finally(() => setLoading(false));
   }, []);
 
@@ -149,6 +172,101 @@ export default function AdminDashboardPage() {
           <div className="text-xs text-slate-600">Cloudinary managed assets</div>
         </div>
       </div>
+
+      {/* Visitor Analytics & Monthly Comparison */}
+      {analytics && (
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div className="flex items-center space-x-2">
+                <BarChart3 className="w-4 h-4 text-[#0e683d]" />
+                <h2 className="font-serif font-bold text-lg text-slate-900">
+                  Website Visitors &amp; Monthly Comparison
+                </h2>
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Today: <strong className="text-slate-900">{analytics.summary.todayPageViews}</strong> views (
+                {analytics.summary.todayUniqueVisitors} unique) · This Month:{' '}
+                <strong className="text-slate-900">{analytics.summary.thisMonthViews}</strong> vs Last Month:{' '}
+                <strong className="text-slate-900">{analytics.summary.lastMonthViews}</strong>{' '}
+                <span
+                  className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ml-1 ${
+                    analytics.summary.monthlyGrowthPct >= 0
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-red-50 text-red-700'
+                  }`}
+                >
+                  {analytics.summary.monthlyGrowthPct >= 0 ? '+' : ''}
+                  {analytics.summary.monthlyGrowthPct}%
+                </span>
+              </p>
+            </div>
+
+            <div className="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setChartView('daily')}
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  chartView === 'daily' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Daily (14d)
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartView('monthly')}
+                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  chartView === 'monthly' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Monthly (6m)
+              </button>
+            </div>
+          </div>
+
+          {(() => {
+            const points =
+              chartView === 'daily' ? analytics.dailySeries || [] : analytics.monthlySeries || [];
+            const maxVal = Math.max(1, ...points.map((p) => p.pageViews));
+            return (
+              <div className="space-y-3">
+                <div className="h-44 flex items-end gap-2 sm:gap-3 pt-4">
+                  {points.map((pt) => {
+                    const heightPct = Math.max(4, Math.round((pt.pageViews / maxVal) * 100));
+                    return (
+                      <div
+                        key={pt.label}
+                        className="flex-1 flex flex-col items-center justify-end h-full group"
+                        title={`${pt.label}: ${pt.pageViews} views (${pt.uniqueVisitors} unique)`}
+                      >
+                        <span className="text-[10px] font-semibold text-slate-500 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {pt.pageViews}
+                        </span>
+                        <div className="w-full max-w-[36px] bg-slate-100 rounded-t-lg overflow-hidden flex items-end h-32">
+                          <div
+                            style={{ height: `${heightPct}%` }}
+                            className="w-full bg-gradient-to-t from-[#0a1c3d] to-[#0e683d] group-hover:from-[#c84824] group-hover:to-[#e07248] transition-all rounded-t-lg"
+                          />
+                        </div>
+                        <span className="text-[10px] text-slate-500 mt-1.5 truncate max-w-full">
+                          {pt.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                  <span className="inline-flex items-center space-x-1.5">
+                    <Users className="w-3.5 h-3.5 text-[#0e683d]" />
+                    <span>Total All-Time Views: <strong className="text-slate-800">{analytics.summary.totalPageViews.toLocaleString()}</strong></span>
+                  </span>
+                  <span>Unique Daily Visitors: <strong className="text-slate-800">{analytics.summary.totalUniqueVisitors.toLocaleString()}</strong></span>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
 
       {/* Inquiry Status Breakdown */}
       {stats && (

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Layers, Plus, Edit2, Trash2, X, Loader2, AlertCircle, Save } from 'lucide-react';
+import { ImageUploadField } from '@/components/admin/ImageUploadField';
 
 interface CategoryItem {
   _id: string;
@@ -277,18 +278,12 @@ export default function AdminCategoriesPage() {
                 />
               </div>
 
-              <div>
-                <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Cover Image URL
-                </label>
-                <input
-                  type="text"
-                  value={formData.imageUrl}
-                  onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
-                  placeholder="https://..."
-                />
-              </div>
+              <ImageUploadField
+                label="Category Cover Image"
+                value={formData.imageUrl}
+                folder="binca/categories"
+                onChange={(url) => setFormData({ ...formData, imageUrl: url })}
+              />
 
               <div className="grid grid-cols-2 gap-3">
                 <div>

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Trash2, ArrowLeft, Loader2, AlertCircle, Save } from 'lucide-react';
 import Link from 'next/link';
+import { ImageUploadField } from '@/components/admin/ImageUploadField';
 
 interface CategoryOption {
   _id: string;
@@ -439,30 +440,31 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         </div>
       </div>
 
-      {/* 3. Primary Image URL */}
+      {/* 3. Product Imagery */}
       <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-6 shadow-sm">
         <h2 className="font-serif font-bold text-lg text-slate-900 border-b border-stone-100 pb-3">
           3. Product Imagery
         </h2>
 
-        <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider tracking-wider mb-2">
-            Primary Image URL (Cloudinary or Direct Hosted Image) *
-          </label>
-          <input
-            type="text"
-            required
-            value={formData.images[0]?.url || ''}
-            onChange={(e) =>
-              setFormData((prev) => ({
-                ...prev,
-                images: [{ ...prev.images[0], url: e.target.value, isPrimary: true }],
-              }))
-            }
-            className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
-            placeholder="https://res.cloudinary.com/... or https://images.unsplash.com/..."
-          />
-        </div>
+        <ImageUploadField
+          label="Primary Product Image"
+          value={formData.images[0]?.url || ''}
+          folder="binca/products"
+          required
+          onChange={(url, publicId) =>
+            setFormData((prev) => ({
+              ...prev,
+              images: [
+                {
+                  ...prev.images[0],
+                  url,
+                  publicId: publicId ?? prev.images[0]?.publicId ?? '',
+                  isPrimary: true,
+                },
+              ],
+            }))
+          }
+        />
       </div>
 
       {/* 4. Specifications List Builder */}

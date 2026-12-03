@@ -5,6 +5,8 @@ import { ProductCard } from '@/components/ProductCard';
 import { Search, Filter, ShieldAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic';
+
 interface ProductsPageProps {
   params: Promise<{ locale: Locale }>;
   searchParams: Promise<{ category?: string; search?: string }>;

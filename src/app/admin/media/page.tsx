@@ -89,7 +89,12 @@ export default function AdminMediaPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this media asset?')) return;
+    if (
+      !confirm(
+        'Delete this image from Cloudinary and the Media Library? (Your products and categories will NOT be deleted, though any item still using this image URL will need a new image.)'
+      )
+    )
+      return;
 
     try {
       const res = await fetch(`/api/media/${id}`, { method: 'DELETE' });

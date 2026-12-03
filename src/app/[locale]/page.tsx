@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { Locale, getDictionary } from '@/lib/i18n';
 import { getPageContent, getPublishedProducts, getPublishedCategories } from '@/lib/cms-client';
 import { ProductCard } from '@/components/ProductCard';
+
+export const dynamic = 'force-dynamic';
 import {
   Thermometer,
   Truck,
