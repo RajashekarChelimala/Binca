@@ -32,7 +32,7 @@ export function Footer({ locale, settings }: FooterProps) {
           <div className="space-y-4">
             <Link href={`/${locale}`} className="inline-block bg-white p-2.5 rounded-xl shadow-sm">
               <Image
-                src="/images/brand/binca-logo.png"
+                src={settings?.branding?.logoUrl || '/images/brand/binca-logo.png'}
                 alt="Binca International — Enjoy Our Service"
                 width={220}
                 height={121}

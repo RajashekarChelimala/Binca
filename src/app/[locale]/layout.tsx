@@ -127,7 +127,7 @@ export default async function LocaleLayout({ children, params }: RootLayoutProps
       className={`${plusJakarta.variable} ${playfair.variable} ${cairo.variable} scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col bg-[#fbfbfd] text-stone-900 antialiased selection:bg-[#c84824] selection:text-white font-sans">
-        <Header locale={locale} phone={settings.contact?.phone} />
+        <Header locale={locale} phone={settings.contact?.phone} logoUrl={settings.branding?.logoUrl} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} settings={settings} />
       </body>

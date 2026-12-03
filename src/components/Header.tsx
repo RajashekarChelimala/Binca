@@ -10,9 +10,10 @@ import { Menu, X, PhoneCall, ShieldCheck } from 'lucide-react';
 interface HeaderProps {
   locale: Locale;
   phone?: string;
+  logoUrl?: string;
 }
 
-export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
+export function Header({ locale, phone = '+968 9202 3673', logoUrl }: HeaderProps) {
   const dict = getDictionary(locale);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -55,7 +56,7 @@ export function Header({ locale, phone = '+968 9202 3673' }: HeaderProps) {
           {/* Logo with Authentic Brand Artwork */}
           <Link href={`/${locale}`} className="flex items-center space-x-3 rtl:space-x-reverse group py-1.5">
             <Image
-              src="/images/brand/binca-logo.png"
+              src={logoUrl || '/images/brand/binca-logo.png'}
               alt="Binca International — Enjoy Our Service"
               width={260}
               height={143}
