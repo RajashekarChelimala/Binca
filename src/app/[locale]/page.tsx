@@ -129,13 +129,13 @@ export default async function HomePage({ params }: HomePageProps) {
 
       {/* 2. Key Pillars / Metrics (Floating Luxury Bar) */}
       <section className="-mt-12 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-[0_20px_50px_rgba(5,15,36,0.08)] p-6 sm:p-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-stone-200/90 shadow-[0_20px_50px_rgba(5,15,36,0.08)] p-4 sm:p-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             <div className="p-4 rounded-xl bg-stone-50/80 border border-stone-200/60 flex items-start space-x-3.5 rtl:space-x-reverse group hover:-translate-y-0.5 transition-all">
               <div className="w-11 h-11 rounded-xl bg-[#0a1c3d]/10 flex items-center justify-center text-[#0a1c3d] shrink-0 mt-0.5">
                 <Warehouse className="w-6 h-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsYears}</h4>
                 <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'الوادي الكبير، مسقط' : 'Al Wadi Al Kabir, Muscat'}</p>
               </div>
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: HomePageProps) {
               <div className="w-11 h-11 rounded-xl bg-[#0e683d]/10 flex items-center justify-center text-[#0e683d] shrink-0 mt-0.5">
                 <Thermometer className="w-6 h-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsColdChain}</h4>
                 <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'حجرات مبردة مراقبة' : 'Monitored Storage'}</p>
               </div>
@@ -155,7 +155,7 @@ export default async function HomePage({ params }: HomePageProps) {
               <div className="w-11 h-11 rounded-xl bg-[#c84824]/10 flex items-center justify-center text-[#c84824] shrink-0 mt-0.5">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsSourcing}</h4>
                 <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'موردون دوليون موثوقون' : 'Certified Producers'}</p>
               </div>
@@ -165,7 +165,7 @@ export default async function HomePage({ params }: HomePageProps) {
               <div className="w-11 h-11 rounded-xl bg-[#0a1c3d]/10 flex items-center justify-center text-[#0a1c3d] shrink-0 mt-0.5">
                 <Truck className="w-6 h-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-bold text-sm text-[#0a1c3d] tracking-tight">{dict.home.statsDeliveries}</h4>
                 <p className="text-xs text-stone-500 mt-0.5">{isArabic ? 'جداول توريد للمطاعم' : 'Restaurant Supply'}</p>
               </div>

@@ -28,22 +28,29 @@ export function Header({ locale, phone = '+968 9202 3673', logoUrl }: HeaderProp
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm text-stone-900 transition-all">
       {/* Top Bar for B2B Trust & Direct Supply Hotline */}
-      <div className="bg-[#050f24] text-stone-300 text-xs py-1.5 px-4 sm:px-8 border-b border-[#0a1c3d] flex justify-between items-center">
-        <div className="flex items-center space-x-2 rtl:space-x-reverse">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          <span>{locale === 'ar' ? 'توريد تجاري بالجملة وسلسلة تبريد معتمدة — مسقط، سلطنة عمان' : 'B2B Wholesale Food Imports & Certified Cold Chain — Muscat, Oman'}</span>
+      <div className="bg-[#050f24] text-stone-300 text-[11px] sm:text-xs py-2 px-3 sm:px-8 border-b border-[#0a1c3d] flex justify-between items-center gap-2">
+        <div className="flex items-center space-x-1.5 rtl:space-x-reverse min-w-0">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <span className="truncate sm:hidden">
+            {locale === 'ar' ? 'مسقط، سلطنة عمان' : 'Muscat, Oman'}
+          </span>
+          <span className="hidden sm:inline truncate">
+            {locale === 'ar'
+              ? 'توريد تجاري بالجملة وسلسلة تبريد معتمدة — مسقط، سلطنة عمان'
+              : 'B2B Wholesale Food Imports & Certified Cold Chain — Muscat, Oman'}
+          </span>
         </div>
-        <div className="flex items-center space-x-4 rtl:space-x-reverse">
+        <div className="flex items-center space-x-3 sm:space-x-4 rtl:space-x-reverse shrink-0">
           <a
             href={`tel:${phone.replace(/\s+/g, '')}`}
-            className="flex items-center space-x-1 rtl:space-x-reverse text-slate-200 hover:text-orange-400 transition-colors"
+            className="flex items-center space-x-1 rtl:space-x-reverse text-slate-200 hover:text-orange-400 transition-colors whitespace-nowrap"
           >
-            <PhoneCall className="w-3 h-3 text-orange-400" />
+            <PhoneCall className="w-3 h-3 text-orange-400 shrink-0" />
             <span dir="ltr">{phone}</span>
           </a>
           <Link
             href="/admin"
-            className="text-slate-300 hover:text-white transition-colors hidden sm:inline"
+            className="text-slate-300 hover:text-white transition-colors whitespace-nowrap"
           >
             {dict.nav.adminLogin}
           </Link>
@@ -119,13 +126,20 @@ export function Header({ locale, phone = '+968 9202 3673', logoUrl }: HeaderProp
               </Link>
             ))}
           </nav>
-          <div className="pt-2 border-t border-stone-200">
+          <div className="pt-2 border-t border-stone-200 space-y-2">
             <Link
               href={`/${locale}/quote`}
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center block px-4 py-3 rounded-lg text-base font-bold bg-[#c84824] text-white hover:bg-[#b03c1b] transition-colors shadow"
             >
               {dict.nav.requestQuote}
+            </Link>
+            <Link
+              href="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full text-center block px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 text-[#0a1c3d] hover:bg-slate-50 transition-colors"
+            >
+              {dict.nav.adminLogin}
             </Link>
           </div>
         </div>
