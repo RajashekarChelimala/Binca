@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local scratch scripts & screenshots
+/scratch
+
+# images hosted on Cloudinary
+/public/images
