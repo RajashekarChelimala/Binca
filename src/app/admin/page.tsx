@@ -230,32 +230,34 @@ export default function AdminDashboardPage() {
             const maxVal = Math.max(1, ...points.map((p) => p.pageViews));
             return (
               <div className="space-y-3">
-                <div className="h-44 flex items-end gap-2 sm:gap-3 pt-4">
-                  {points.map((pt) => {
-                    const heightPct = Math.max(4, Math.round((pt.pageViews / maxVal) * 100));
-                    return (
-                      <div
-                        key={pt.label}
-                        className="flex-1 flex flex-col items-center justify-end h-full group"
-                        title={`${pt.label}: ${pt.pageViews} views (${pt.uniqueVisitors} unique)`}
-                      >
-                        <span className="text-[10px] font-semibold text-slate-500 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                          {pt.pageViews}
-                        </span>
-                        <div className="w-full max-w-[36px] bg-slate-100 rounded-t-lg overflow-hidden flex items-end h-32">
-                          <div
-                            style={{ height: `${heightPct}%` }}
-                            className="w-full bg-gradient-to-t from-[#0a1c3d] to-[#0e683d] group-hover:from-[#c84824] group-hover:to-[#e07248] transition-all rounded-t-lg"
-                          />
+                <div className="w-full overflow-x-auto pb-1">
+                  <div className="h-44 min-w-[480px] sm:min-w-0 flex items-end gap-1.5 sm:gap-3 pt-4">
+                    {points.map((pt) => {
+                      const heightPct = Math.max(4, Math.round((pt.pageViews / maxVal) * 100));
+                      return (
+                        <div
+                          key={pt.label}
+                          className="flex-1 min-w-[26px] flex flex-col items-center justify-end h-full group"
+                          title={`${pt.label}: ${pt.pageViews} views (${pt.uniqueVisitors} unique)`}
+                        >
+                          <span className="text-[10px] font-semibold text-slate-500 mb-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            {pt.pageViews}
+                          </span>
+                          <div className="w-full max-w-[36px] bg-slate-100 rounded-t-lg overflow-hidden flex items-end h-32">
+                            <div
+                              style={{ height: `${heightPct}%` }}
+                              className="w-full bg-gradient-to-t from-[#0a1c3d] to-[#0e683d] group-hover:from-[#c84824] group-hover:to-[#e07248] transition-all rounded-t-lg"
+                            />
+                          </div>
+                          <span className="text-[10px] text-slate-500 mt-1.5 whitespace-nowrap">
+                            {pt.label}
+                          </span>
                         </div>
-                        <span className="text-[10px] text-slate-500 mt-1.5 truncate max-w-full">
-                          {pt.label}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-100">
                   <span className="inline-flex items-center space-x-1.5">
                     <Users className="w-3.5 h-3.5 text-[#0e683d]" />
                     <span>Total All-Time Views: <strong className="text-slate-800">{analytics.summary.totalPageViews.toLocaleString()}</strong></span>
